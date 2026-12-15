@@ -1,0 +1,2952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0A2463" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ganesh Cars" />
+  <title>Ganesh Cars Arena Sales App</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- html2canvas for PNG Capture -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <!-- jsPDF & AutoTable for A4 Landscape PDF Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #E2E8F0;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    .tamil-text {
+      font-family: 'Noto Sans Tamil', 'Inter', sans-serif;
+      line-height: 1.65;
+    }
+    .navy-grad {
+      background: linear-gradient(135deg, #051338 0%, #0A2463 55%, #1648A8 100%);
+    }
+    .card-shadow {
+      box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    }
+    .module-btn {
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .module-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Official Dealership Quotation & Proforma Paper Styling */
+    .quote-paper {
+      background: #FFFFFF;
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      position: relative;
+    }
+    .pi-flex-row {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: 25px;
+      border-bottom: 1px solid #000000;
+      background-color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      color: #000000;
+    }
+    .pi-flex-row .pi-col-l {
+      width: 45%;
+      height: 100%;
+      min-height: 25px;
+      border-right: 1px solid #000000;
+      padding: 2px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: left;
+      line-height: 1.2;
+    }
+    .pi-flex-row .pi-col-r {
+      width: 55%;
+      height: 100%;
+      min-height: 25px;
+      padding: 2px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .pi-row-peach {
+      background-color: #f8ebe6 !important;
+      min-height: 29px !important;
+      font-size: 13.5px !important;
+      font-weight: 800 !important;
+    }
+    .pi-row-peach .pi-col-l, .pi-row-peach .pi-col-r {
+      min-height: 29px !important;
+    }
+    .pi-row-green {
+      background-color: #e4efe0 !important;
+      min-height: 29px !important;
+      font-size: 13.5px !important;
+      font-weight: 800 !important;
+    }
+    .pi-row-green .pi-col-l, .pi-row-green .pi-col-r {
+      min-height: 29px !important;
+    }
+    .pi-bottom-row {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: 24px;
+      border-bottom: 1px solid #000000;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .pi-bottom-row > div:first-child {
+      width: 45%;
+      min-height: 24px;
+      border-right: 1px solid #000000;
+      padding: 2px 8px;
+      display: flex;
+      align-items: center;
+    }
+    .pi-bottom-row > div:last-child {
+      width: 55%;
+      min-height: 24px;
+      padding: 2px 8px;
+      display: flex;
+      align-items: center;
+    }
+    .quote-table th, .quote-table td {
+      border: 1px solid #1E293B;
+      padding: 5px 7px;
+      font-size: 11px;
+      line-height: 1.3;
+      vertical-align: middle !important;
+    }
+    .excel-table th, .excel-table td {
+      border: 1px solid #CBD5E1;
+      padding: 7px 10px;
+      font-size: 12px;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .excel-table th {
+      background-color: #0A2463;
+      color: #FFFFFF;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .excel-table tr:nth-child(even) td {
+      background-color: #F8FAFC;
+    }
+
+    ::-webkit-scrollbar { height: 6px; width: 6px; }
+    ::-webkit-scrollbar-track { background: #E2E8F0; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 4px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col max-w-lg mx-auto bg-slate-100 shadow-2xl">
+
+  <!-- ==================== TOP NAVY-BLUE & GOLD HEADER ==================== -->
+  <header id="appMainHeader" class="navy-grad text-white px-3.5 pt-3 pb-3.5 rounded-b-2xl shadow-lg sticky top-0 z-40 transition-all">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 cursor-pointer min-w-0" onclick="navigate('home')">
+        <div id="headerLogoBox" class="shrink-0 bg-gradient-to-b from-blue-900 to-slate-950 border border-amber-400/70 rounded-xl p-1.5 shadow-md transition-all">
+          <svg id="headerLogoSvg" width="76" height="34" viewBox="0 0 180 82" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ganesh 29 Years Logo">
+            <path d="M10 35C12 24 22 15 40 15C57 15 67 21 74 28L85 32C88 33 90 35 90 38" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+            <text x="8" y="53" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="16.5" letter-spacing="0.5">GANESH</text>
+            <line x1="95" y1="12" x2="95" y2="62" stroke="#FBBF24" stroke-width="2"/>
+            <text x="101" y="45" fill="#FBBF24" font-family="Arial, sans-serif" font-weight="900" font-size="31">29</text>
+            <text x="139" y="25" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="7.5">YEARS OF</text>
+            <text x="139" y="34" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="7.5">SETTING THE</text>
+            <rect x="138" y="37" width="40" height="11" rx="2" fill="#F59E0B"/>
+            <text x="140" y="45" fill="#051338" font-family="Arial, sans-serif" font-weight="900" font-size="6.4">BENCHMARK.</text>
+            <path d="M88 64Q132 52 174 58" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="min-w-0">
+          <h1 id="headerTitleText" class="text-sm sm:text-base font-black tracking-tight leading-tight text-white truncate">GANESH CARS PVT LTD</h1>
+          <p id="headerSubText" class="text-[10.5px] font-semibold text-amber-300 tracking-wide truncate">Ganesh Cars Arena Sales App</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="headerHomeBtn" onclick="navigate('home')" class="hidden bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px] px-2.5 py-1 rounded-lg shadow transition">
+          ← Home
+        </button>
+        <button id="headerSyncBtn" onclick="syncGoogleSheet(true)" title="Sync Live Google Sheet" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold p-1.5 rounded-lg transition">
+          <svg id="syncSpinner" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="headerSyncBar" class="mt-2 pt-1.5 border-t border-white/15 flex items-center justify-between text-[10px] text-blue-100">
+      <span id="syncStatusText" class="font-semibold">● Live Sheet Ready</span>
+      <span id="syncTimeText" class="text-amber-200 font-medium">Auto-Sync Active</span>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 p-3 space-y-3">
+
+    <!-- ==================== VIEW 0: HOME DASHBOARD ==================== -->
+    <section id="view-home" class="space-y-3">
+
+      <!-- 1. EXECUTIVE QUICK PROFILE BAR -->
+      <div class="bg-white rounded-2xl p-3 card-shadow border border-slate-200">
+        <div class="flex items-center justify-between cursor-pointer" onclick="toggleExecProfile()">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-xl bg-blue-950 text-amber-300 flex items-center justify-center text-xs font-black shrink-0">ID</span>
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-slate-900 truncate" id="execSummaryLabel">Set Executive Profile (Tap Edit)</p>
+              <p class="text-[10px] text-slate-500 truncate">Auto-fills Proforma Invoice, E-Brochure &amp; PDF Reports</p>
+            </div>
+          </div>
+          <span id="execToggleIcon" class="text-[11px] font-extrabold text-blue-900 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-lg shrink-0">Edit ▼</span>
+        </div>
+
+        <div id="execProfileForm" class="hidden mt-3 pt-3 border-t border-slate-100 space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Executive Name</label>
+              <input type="text" id="profExecName" oninput="saveExecProfile()" placeholder="e.g. Karthik S" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Executive Mobile</label>
+              <input type="tel" id="profExecMobile" oninput="saveExecProfile()" placeholder="e.g. 9876543210" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Team Leader Name</label>
+              <input type="text" id="profTlName" oninput="saveExecProfile()" placeholder="TL Name" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-600 mb-0.5">TL Contact No</label>
+              <input type="tel" id="profTlMobile" oninput="saveExecProfile()" placeholder="TL Mobile" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Cluster Manager Name</label>
+              <input type="text" id="profCmName" oninput="saveExecProfile()" placeholder="CM Name" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-600 mb-0.5">CM Contact No</label>
+              <input type="tel" id="profCmMobile" oninput="saveExecProfile()" placeholder="CM Mobile" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold text-blue-950 uppercase">Proforma Logos &amp; Stamp (Optional)</span>
+              <button type="button" onclick="resetBrandAssets()" class="text-[10px] font-bold text-rose-600 underline">Reset Default</button>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 text-[10px]">
+              <label class="bg-white border border-slate-300 rounded-lg p-1.5 text-center font-bold text-slate-700 cursor-pointer hover:border-blue-600">
+                <span>Maruti Logo</span>
+                <input type="file" accept="image/*" onchange="uploadBrandAsset('msLogo', this)" class="hidden" />
+              </label>
+              <label class="bg-white border border-slate-300 rounded-lg p-1.5 text-center font-bold text-slate-700 cursor-pointer hover:border-blue-600">
+                <span>Ganesh Logo</span>
+                <input type="file" accept="image/*" onchange="uploadBrandAsset('gcLogo', this)" class="hidden" />
+              </label>
+              <label class="bg-white border border-slate-300 rounded-lg p-1.5 text-center font-bold text-slate-700 cursor-pointer hover:border-blue-600">
+                <span>Round Stamp</span>
+                <input type="file" accept="image/*" onchange="uploadBrandAsset('gcStamp', this)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. ARENA SALES MODULES GRID -->
+      <div>
+        <div class="flex items-center justify-between mb-2 px-1">
+          <h2 class="text-xs font-black uppercase tracking-wider text-slate-700">Ganesh Cars Arena Sales App</h2>
+          <span class="text-[10px] font-extrabold text-blue-900 bg-blue-100 px-2 py-0.5 rounded-full" id="historyBadgeCount">0 Saved Leads</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="navigate('rough')" class="module-btn bg-white p-3.5 rounded-2xl card-shadow border border-slate-200 text-left flex items-start gap-2.5 hover:border-blue-600">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-900 flex items-center justify-center shrink-0 font-black text-lg border border-blue-200">₹</div>
+            <div>
+              <h3 class="text-xs font-extrabold text-slate-900 leading-snug">1. Rough Quotation</h3>
+              <p class="text-[10px] text-slate-500 mt-0.5 leading-tight">Clean Quote, PNG &amp; Auto-Save</p>
+            </div>
+          </button>
+
+          <button onclick="navigate('proforma')" class="module-btn bg-white p-3.5 rounded-2xl card-shadow border border-slate-200 text-left flex items-start gap-2.5 hover:border-blue-600">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-900 flex items-center justify-center shrink-0 font-black text-sm border border-indigo-200">PI</div>
+            <div>
+              <h3 class="text-xs font-extrabold text-slate-900 leading-snug">2. Proforma Invoice</h3>
+              <p class="text-[10px] text-slate-500 mt-0.5 leading-tight">Official Stamp &amp; PNB Bank</p>
+            </div>
+          </button>
+
+          <button onclick="navigate('bestcar')" class="module-btn bg-white p-3.5 rounded-2xl card-shadow border border-slate-200 text-left flex items-start gap-2.5 hover:border-blue-600">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 font-black text-base border border-amber-200">★</div>
+            <div>
+              <h3 class="text-xs font-extrabold text-slate-900 leading-snug">3. Best My Car</h3>
+              <p class="text-[10px] text-slate-500 mt-0.5 leading-tight">Variant Features + Tamil Pitch</p>
+            </div>
+          </button>
+
+          <button onclick="navigate('comparison')" class="module-btn bg-white p-3.5 rounded-2xl card-shadow border border-slate-200 text-left flex items-start gap-2.5 hover:border-blue-600">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0 font-black text-sm border border-emerald-200">VS</div>
+            <div>
+              <h3 class="text-xs font-extrabold text-slate-900 leading-snug">4. Comparison</h3>
+              <p class="text-[10px] text-slate-500 mt-0.5 leading-tight">Auto Model, Rivals + Tamil Notes</p>
+            </div>
+          </button>
+
+          <button onclick="navigate('brochure')" class="module-btn bg-white p-3.5 rounded-2xl card-shadow border border-slate-200 text-left flex items-start gap-2.5 hover:border-blue-600">
+            <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-800 flex items-center justify-center shrink-0 font-black text-sm border border-sky-200">EB</div>
+            <div>
+              <h3 class="text-xs font-extrabold text-slate-900 leading-snug">5. Car E-Brochure</h3>
+              <p class="text-[10px] text-slate-500 mt-0.5 leading-tight">Feature Matrix &amp; Color Gallery</p>
+            </div>
+          </button>
+
+          <button onclick="navigate('stock')" class="module-btn bg-white p-3.5 rounded-2xl card-shadow border border-slate-200 text-left flex items-start gap-2.5 hover:border-blue-600">
+            <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-800 flex items-center justify-center shrink-0 font-black text-xs border border-purple-200">STK</div>
+            <div>
+              <h3 class="text-xs font-extrabold text-slate-900 leading-snug">6. Stock Details</h3>
+              <p class="text-[10px] text-slate-500 mt-0.5 leading-tight">Live 7-Column Yard &amp; Transit</p>
+            </div>
+          </button>
+
+          <button onclick="navigate('about')" class="module-btn bg-white p-3.5 rounded-2xl card-shadow border border-slate-200 text-left flex items-start gap-2.5 hover:border-blue-600">
+            <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-800 flex items-center justify-center shrink-0 font-black text-sm border border-rose-200">GC</div>
+            <div>
+              <h3 class="text-xs font-extrabold text-slate-900 leading-snug">7. About Ganesh Cars</h3>
+              <p class="text-[10px] text-slate-500 mt-0.5 leading-tight">Vellore Showroom &amp; Maps Link</p>
+            </div>
+          </button>
+
+          <button onclick="navigate('history')" class="module-btn bg-white p-3.5 rounded-2xl card-shadow border border-slate-200 text-left flex items-start gap-2.5 hover:border-blue-600">
+            <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-800 flex items-center justify-center shrink-0 font-black text-xs border border-teal-200">LOG</div>
+            <div>
+              <h3 class="text-xs font-extrabold text-slate-900 leading-snug">8. Customer History</h3>
+              <p class="text-[10px] text-slate-500 mt-0.5 leading-tight">9-Col Excel, Tap-to-Call &amp; PDF</p>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. CREATED BY CREDIT -->
+      <div class="pt-1">
+        <div class="bg-white border border-amber-300 rounded-2xl px-4 py-3 card-shadow text-center">
+          <p class="text-[10px] font-extrabold uppercase tracking-widest text-amber-700">Created By</p>
+          <p class="text-sm font-black text-blue-950 mt-0.5">B. Ramesh</p>
+          <p class="text-[11px] font-bold text-slate-700">Asst. General Manager, Vellore</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 1: ROUGH QUOTATION ==================== -->
+    <section id="view-rough" class="hidden space-y-3">
+      <div id="rqOutputWrapper" class="space-y-2.5">
+        <div id="rqCaptureCard" class="quote-paper p-4 rounded-xl border-2 border-slate-800 shadow-md">
+          <div class="flex items-center justify-between border-b-2 border-slate-800 pb-2.5 mb-3">
+            <div>
+              <h3 class="text-base font-black text-slate-900 tracking-wide uppercase">QUOTATION</h3>
+              <p class="text-[10.5px] font-semibold text-slate-500">On-Road Price Estimate</p>
+            </div>
+            <div class="text-right">
+              <p class="text-[11px] font-extrabold text-slate-800" id="rqOutDate"></p>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 p-3 rounded-lg border border-slate-300 mb-3 space-y-2 text-[11.5px]">
+            <div class="space-y-1 border-b border-slate-200 pb-2">
+              <p class="font-extrabold text-slate-950 break-words leading-snug" id="rqOutCustLine">Customer Name: -</p>
+              <p class="font-semibold text-slate-800 break-words leading-snug" id="rqOutAddrLine">Address: -</p>
+              <p class="font-bold text-slate-900" id="rqOutMobLine">Mobile: -</p>
+            </div>
+            <div class="pt-0.5 space-y-0.5">
+              <p class="font-bold text-slate-700">Model: <span class="font-black text-slate-950" id="rqOutModel"></span></p>
+              <p class="font-bold text-slate-700 break-words leading-snug">Variant: <span class="font-black text-slate-950" id="rqOutVariant"></span></p>
+            </div>
+          </div>
+
+          <table class="w-full border-collapse text-[11.5px]">
+            <thead>
+              <tr class="bg-slate-800 text-white">
+                <th class="text-left py-2 px-2.5 border border-slate-800 font-bold" style="vertical-align:middle;">Particulars</th>
+                <th class="text-center py-2 px-2.5 border border-slate-800 font-bold w-32" style="vertical-align:middle;">Amount (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="rqOutTableBody"></tbody>
+          </table>
+
+          <div class="mt-2.5 text-[9.5px] text-slate-500">
+            <span>* Prices &amp; statutory taxes prevailing at the time of delivery will apply.</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="shareQuoteWithDirectWA('rqCaptureCard', 'Quotation', 'rq')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">
+            Share to WhatsApp
+          </button>
+          <button onclick="downloadCardAsPNG('rqCaptureCard', 'Quotation')" class="bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">
+            Download PNG
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-3.5 card-shadow border border-slate-200 space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <h2 class="text-sm font-black text-blue-950">Edit Rough Quotation</h2>
+          <span class="text-[10px] bg-slate-100 text-slate-800 font-bold px-2 py-0.5 rounded border border-slate-300">No Dealership Branding</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] font-bold text-slate-700">Select Model *</label>
+            <select id="rqModel" onchange="onModelChange('rq')" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs bg-white font-bold"></select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-700">Select Variant *</label>
+            <select id="rqVariant" onchange="onVariantChange('rq')" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs bg-white font-bold"></select>
+          </div>
+        </div>
+
+        <div class="bg-amber-50/80 border border-amber-300 rounded-xl p-2.5 space-y-2">
+          <p class="text-[10px] font-extrabold uppercase text-amber-950">Customer Details (Optional • Synced &amp; Saved)</p>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-700">Customer Name</label>
+              <input type="text" id="rqCustName" oninput="syncCustomerFields('rq')" placeholder="Full Name (Optional)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-700">Contact Number</label>
+              <input type="tel" id="rqCustMobile" oninput="syncCustomerFields('rq')" placeholder="10-Digit Mobile (Optional)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-700">Customer Address (Press Enter for new line)</label>
+            <textarea id="rqCustAddr" rows="2" oninput="autoExpandTextarea(this); syncCustomerFields('rq')" placeholder="Door No, Street, Area, City (Optional)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700 resize-none overflow-hidden leading-snug"></textarea>
+          </div>
+        </div>
+
+        <div id="rqCostInputs" class="grid grid-cols-2 gap-2 text-xs"></div>
+
+        <button onclick="generateQuotePreview('rq')" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-extrabold text-xs py-3 rounded-xl shadow-md">
+          Update Rough Quotation &amp; Save to History
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 2: PROFORMA INVOICE ==================== -->
+    <section id="view-proforma" class="hidden space-y-3">
+      <div id="piOutputWrapper" class="space-y-2.5">
+        <div class="overflow-x-auto rounded-xl shadow-lg border border-slate-400 bg-white">
+          <div id="piCaptureCard" class="quote-paper w-[620px] min-w-[620px] mx-auto border-2 border-black bg-white">
+            <!-- Subtle Centered GANESH Car Watermark -->
+            <div class="pointer-events-none select-none absolute left-[41%] top-[35%] -translate-x-1/2 -translate-y-1/2 opacity-[0.22] z-0 flex flex-col items-center">
+              <svg width="165" height="44" viewBox="0 0 180 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 37 C22 36 30 33 42 21 C56 9 86 7 118 11 C138 14 152 21 164 31 L148 34 L168 36" stroke="#64748B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span style="font-size:23px;font-weight:900;letter-spacing:6px;color:#64748B;line-height:1;margin-top:1px;">GANESH</span>
+            </div>
+
+            <div class="relative z-10">
+              <!-- 1. Dealership Header -->
+              <div class="flex items-center justify-between border-b border-black bg-white px-2.5 py-2">
+                <div id="piLeftLogoContainer" style="width:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;">
+                  <svg width="36" height="32" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="piSuzukiSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f1f5f9"/>
+                        <stop offset="45%" stop-color="#94a3b8"/>
+                        <stop offset="70%" stop-color="#e2e8f0"/>
+                        <stop offset="100%" stop-color="#475569"/>
+                      </linearGradient>
+                    </defs>
+                    <polygon points="50,4 82,25 56,43 82,60 50,86 18,65 44,47 18,30" fill="url(#piSuzukiSilver)" stroke="#475569" stroke-width="1.5"/>
+                    <polyline points="29,31 50,18 68,30 43,46 69,62 50,74 30,61" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.9"/>
+                  </svg>
+                  <div style="font-weight:900;font-size:10.5px;color:#1a2d6d;letter-spacing:0.4px;margin-top:2px;line-height:1.1;">MARUTI SUZUKI</div>
+                  <div style="font-weight:700;font-size:10px;color:#64748b;letter-spacing:1.8px;margin-top:2px;line-height:1.1;">ARENA</div>
+                </div>
+
+                <div style="flex:1;text-align:center;padding:0 4px;">
+                  <div style="font-size:16px;font-weight:800;color:#000000;line-height:1.25;">GANESH CARS PVT LTD</div>
+                  <div style="font-size:11px;font-weight:700;color:#000000;line-height:1.3;">NO.32 NEW BYE PASS ROAD,VELLORE - 632004</div>
+                  <div style="font-size:11px;font-weight:700;color:#000000;line-height:1.3;">GST:33AADCG0632L1ZV</div>
+                  <div style="font-size:11px;font-weight:700;color:#000000;line-height:1.3;">PAN:AADCG0632L</div>
+                </div>
+
+                <div id="piRightLogoContainer" style="width:125px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;">
+                  <svg width="108" height="34" viewBox="0 0 180 48" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 37 C22 36 30 33 42 21 C56 9 86 7 118 11 C138 14 152 21 164 31 L148 34 L168 36" fill="none" stroke="#163e9c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <div style="font-weight:900;font-size:14px;color:#163e9c;letter-spacing:1.5px;margin-top:0px;line-height:1;">GANESH</div>
+                </div>
+              </div>
+
+              <!-- 2. Navy Proforma Invoice Banner -->
+              <div style="background-color:#1b4978;color:#ffffff;height:28px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;border-bottom:1px solid #000000;letter-spacing:0.3px;">
+                Proforma Invoice
+              </div>
+
+              <!-- 3. Customer Name, Date (Green Box) & Address Grid -->
+              <div style="display:flex;width:100%;border-bottom:1px solid #000000;">
+                <div style="width:45%;border-right:1px solid #000000;padding:6px 8px;min-height:82px;display:flex;flex-direction:column;justify-content:flex-start;gap:4px;">
+                  <div style="font-size:11px;font-weight:700;">Customer Name &amp; Address :</div>
+                  <div id="piOutCustNameDisp" style="font-size:11.5px;font-weight:800;text-transform:uppercase;line-height:1.3;word-break:break-word;">-</div>
+                  <div id="piOutCustAddrDisp" style="font-size:11px;font-weight:700;text-transform:uppercase;line-height:1.35;white-space:pre-line;word-break:break-word;min-height:14px;"></div>
+                  <div id="piOutCustMobDisp" style="font-size:11px;font-weight:800;color:#000000;line-height:1.3;"></div>
+                </div>
+                <div style="width:55%;display:flex;flex-direction:column;">
+                  <div id="piOutDate" style="height:26px;background-color:#e4efe0;border-bottom:1px solid #000000;display:flex;align-items:center;justify-content:center;color:#d9251d;font-size:12.5px;font-weight:700;"></div>
+                  <div style="flex:1;background-color:#ffffff;"></div>
+                </div>
+              </div>
+
+              <!-- 4. Model & Variant Row (#d9e8f5) -->
+              <div style="display:flex;width:100%;min-height:26px;background-color:#d9e8f5;border-bottom:1px solid #000000;">
+                <div id="piOutModel" style="width:45%;border-right:1px solid #000000;padding:2px 8px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;"></div>
+                <div id="piOutVariant" style="width:55%;padding:2px 8px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;"></div>
+              </div>
+
+              <!-- 5. Itemized Price Breakdown Rows -->
+              <div id="piOutTableBody" class="w-full"></div>
+
+              <!-- 6. Terms & Condition Apply -->
+              <div class="border-b border-black px-2 py-2 bg-white" style="font-size:9.8px;font-weight:700;line-height:1.45;color:#000000;">
+                <div style="font-size:11px;text-decoration:underline;margin-bottom:2px;">Terms &amp; Condition Apply</div>
+                <div id="piTermDateLine"></div>
+                <div>2.Validty of PRICES\TAXES\OFFER\SCHEMES PREVALING ONLY AT THE TIME OF INVOCING ALONE WILL APPLY</div>
+                <div>3.ANY PRICE INCRESE, REQUIRED AMOUNT TO BE PAID BEFORE INVOICING</div>
+                <div>5.Invoicing,registration &amp; delivery only after completion of 100% ON ROAD PAYMENT</div>
+                <div>6.Verbal commitment will not be honoured</div>
+                <div>7.All Type of offer will be adjusted from the Sales Invoice itself</div>
+                <div style="color:#d9251d;">* Payment on the form of a DD\Cheque\NEFT\RTGS - favouing of Ganesh Cars Pvt.Ltd. bank account only.</div>
+              </div>
+
+              <!-- 7. Footer: Bank Details & Circular Rubber Stamp -->
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-bottom:1px solid #000000;background:#ffffff;">
+                <div style="width:65%;">
+                  <div style="font-size:11px;font-weight:700;text-decoration:underline;margin-bottom:3px;">Bank Details:</div>
+                  <div style="font-size:11px;font-weight:700;margin-bottom:5px;">ACCOUNT HOLDER NAME : GANESH CARS PVT LTD</div>
+                  <table style="border-collapse:collapse;font-size:10.5px;font-weight:700;">
+                    <tbody>
+                      <tr><td style="width:140px;padding:1px 0;">Name of Bank</td><td>: PUNJAB NATIONAL BANK</td></tr>
+                      <tr><td style="padding:1px 0;">ACCOUNT NUMBE</td><td>: 1300108700000231</td></tr>
+                      <tr><td style="padding:1px 0;">IFSC CODE</td><td>: PUNB0130010</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div style="width:35%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+                  <div style="font-size:11px;font-weight:700;margin-bottom:2px;">For Ganesh Cars Pvt Ltd.,</div>
+                  <div id="piStampContainer">
+                    <svg width="90" height="90" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-label="Ganesh Cars Round Stamp">
+                      <defs>
+                        <path id="topArc" d="M 22,70 A 48,48 0 1,1 118,70" />
+                        <path id="botArc" d="M 118,74 A 48,48 0 0,1 22,74" />
+                      </defs>
+                      <circle cx="70" cy="70" r="65" stroke="#2c2a6b" stroke-width="2.6" fill="none"/>
+                      <circle cx="70" cy="70" r="61" stroke="#2c2a6b" stroke-width="1" fill="none"/>
+                      <circle cx="70" cy="70" r="41" stroke="#2c2a6b" stroke-width="1.6" fill="none"/>
+                      <text fill="#2c2a6b" font-family="Arial, sans-serif" font-weight="800" font-size="11.2" letter-spacing="0.7">
+                        <textPath href="#topArc" startOffset="50%" text-anchor="middle">GANESH CARS PVT. LTD.</textPath>
+                      </text>
+                      <text fill="#2c2a6b" font-family="Arial, sans-serif" font-weight="800" font-size="11.5" letter-spacing="1.2">
+                        <textPath href="#botArc" startOffset="50%" text-anchor="middle">VELLORE-4</textPath>
+                      </text>
+                      <text x="19" y="74" fill="#2c2a6b" font-size="11" font-weight="bold" text-anchor="middle">★</text>
+                      <text x="121" y="74" fill="#2c2a6b" font-size="11" font-weight="bold" text-anchor="middle">★</text>
+                      <polygon points="70,40 83,49 72,56 83,63 70,73 57,64 68,57 57,50" fill="#2c2a6b"/>
+                      <polyline points="62,51 70,46 77,51 67,57 77,63 70,68 62,63" fill="none" stroke="#ffffff" stroke-width="1.3"/>
+                      <text x="70" y="83" text-anchor="middle" fill="#2c2a6b" font-family="Arial, sans-serif" font-weight="900" font-size="6.8" letter-spacing="0.2">MARUTI SUZUKI</text>
+                      <text x="70" y="92" text-anchor="middle" fill="#2c2a6b" font-family="Arial, sans-serif" font-weight="800" font-size="6.8" letter-spacing="0.8">ARENA</text>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 8. Executive / Team Leader / Cluster Manager Bottom Rows -->
+              <div class="w-full bg-white">
+                <div class="pi-bottom-row">
+                  <div>Executive Name :&nbsp;<span id="piOutExecName"></span></div>
+                  <div>Contact No:&nbsp;<span id="piOutExecMob"></span></div>
+                </div>
+                <div class="pi-bottom-row">
+                  <div>Team Leader Name :&nbsp;<span id="piOutTlName"></span></div>
+                  <div>Contact No:&nbsp;<span id="piOutTlMob"></span></div>
+                </div>
+                <div class="pi-bottom-row" style="border-bottom:none;">
+                  <div>CLUSTER MANAGER NAME :&nbsp;<span id="piOutCmName"></span></div>
+                  <div>Contact No:&nbsp;<span id="piOutCmMob"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="text-[10px] text-center text-slate-500 font-semibold">← Swipe left/right to inspect full invoice sheet →</p>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="shareQuoteWithDirectWA('piCaptureCard', 'Proforma_Invoice', 'pi')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">
+            Share to WhatsApp
+          </button>
+          <button onclick="downloadCardAsPNG('piCaptureCard', 'Proforma_Invoice')" class="bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">
+            Download PNG
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-3.5 card-shadow border border-slate-200 space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <h2 class="text-sm font-black text-blue-950">Edit Proforma Invoice</h2>
+          <span class="text-[10px] bg-indigo-50 text-indigo-900 font-bold px-2 py-0.5 rounded border border-indigo-200">GST &amp; PNB Bank</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] font-bold text-slate-700">Select Model *</label>
+            <select id="piModel" onchange="onModelChange('pi')" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs bg-white font-bold"></select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-700">Select Variant *</label>
+            <select id="piVariant" onchange="onVariantChange('pi')" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs bg-white font-bold"></select>
+          </div>
+        </div>
+
+        <div class="bg-blue-50/80 border border-blue-200 rounded-xl p-2.5 space-y-2">
+          <p class="text-[10px] font-extrabold uppercase text-blue-950">Customer Details (Optional • Synced &amp; Saved)</p>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-700">Customer Name</label>
+              <input type="text" id="piCustName" oninput="syncCustomerFields('pi')" placeholder="Customer Name (Optional)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-700">Contact Number</label>
+              <input type="tel" id="piCustMobile" oninput="syncCustomerFields('pi')" placeholder="10-Digit Mobile (Optional)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-700">Customer Address (Press Enter for new line)</label>
+            <textarea id="piCustAddr" rows="2" oninput="autoExpandTextarea(this); syncCustomerFields('pi')" placeholder="Door No, Street, Area, City (Press Enter for next line)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700 resize-none overflow-hidden leading-snug"></textarea>
+          </div>
+        </div>
+
+        <div id="piCostInputs" class="grid grid-cols-2 gap-2 text-xs"></div>
+
+        <button onclick="generateQuotePreview('pi')" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-extrabold text-xs py-3 rounded-xl shadow-md">
+          Update Proforma Invoice &amp; Save to History
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 3: BEST MY CAR ==================== -->
+    <section id="view-bestcar" class="hidden space-y-3">
+      <div class="bg-white rounded-2xl p-3.5 card-shadow border border-slate-200 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-black text-blue-950">3. Best My Car — Variant Features &amp; Pitch</h2>
+          <span class="text-[10px] bg-amber-100 text-amber-900 font-extrabold px-2 py-0.5 rounded border border-amber-300">Arena Lineup</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] font-bold text-slate-700 mb-1">Select Model *</label>
+            <select id="bmcModelSelect" onchange="onBmcModelChange()" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-extrabold bg-slate-50"></select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-700 mb-1">Select Variant *</label>
+            <select id="bmcVariantSelect" onchange="renderBestMyCar()" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-extrabold bg-slate-50"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <div>
+            <label class="block text-[10px] font-bold text-slate-700 mb-1">Customer Name (Auto-Filled)</label>
+            <input type="text" id="bmcCustName" oninput="syncCustomerFields('bmc')" placeholder="Customer Name" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-700 mb-1">Mobile Number (Auto-Filled)</label>
+            <input type="tel" id="bmcCustMobile" oninput="syncCustomerFields('bmc')" placeholder="10-Digit Mobile" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+          </div>
+        </div>
+      </div>
+
+      <div id="bmcCaptureCard" class="bg-white rounded-2xl overflow-hidden border-2 border-blue-950 shadow-lg">
+        <div class="navy-grad text-white p-3.5 flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[9px] uppercase tracking-widest bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded">Variant Highlight</span>
+            <h3 class="text-base font-black mt-1 tracking-tight" id="bmcCardTitle">DAZZLING NEW DZIRE</h3>
+            <p class="text-[11px] font-bold text-amber-300" id="bmcCardVariant">MARUTI DZIRE ZXI+ ISS 1.2L AGS</p>
+            <p class="text-[10px] text-blue-200 mt-0.5" id="bmcCardTagline">5-Star Safety • Best-in-Class Mileage</p>
+          </div>
+          <div class="bg-white px-2.5 py-1.5 rounded-xl shrink-0 text-center">
+            <span class="block text-[11px] font-black text-blue-950 leading-none">GANESH</span>
+            <span class="block text-[8px] font-extrabold text-amber-600 mt-0.5">29 YEARS</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 p-3 bg-slate-50 border-b border-slate-200" id="bmcSpecsGrid"></div>
+        <div class="p-3 space-y-2" id="bmcUspList"></div>
+
+        <div class="bg-slate-950 text-white px-3.5 py-2 flex items-center justify-between text-[10px]">
+          <span class="font-bold text-amber-300">Ganesh Cars Pvt Ltd • Vellore</span>
+          <span id="bmcExecFooter" class="font-semibold"></span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="shareModuleToWA('bmcCaptureCard', 'Best_My_Car', 'bmc')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">Share to WhatsApp</button>
+        <button onclick="downloadCardAsPNG('bmcCaptureCard', 'Best_My_Car')" class="bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">Download Card</button>
+      </div>
+
+      <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-3.5 card-shadow">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="bg-amber-500 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded">TAMIL GUIDE</span>
+          <h4 class="text-xs font-extrabold text-amber-950 tamil-text">வாடிக்கையாளரிடம் பேச வேண்டிய முக்கியப் பாயிண்ட்ஸ்</h4>
+        </div>
+        <ul id="bmcTamilPoints" class="space-y-2 text-xs text-slate-900 tamil-text list-disc pl-4"></ul>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 4: COMPARISON ==================== -->
+    <section id="view-comparison" class="hidden space-y-3">
+      <div class="bg-white rounded-2xl p-3.5 card-shadow border border-slate-200 space-y-2.5">
+        <h2 class="text-sm font-black text-blue-950">4. Arena vs Competitor Comparison</h2>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] font-bold text-slate-700 mb-1">Primary Model (Auto-Filled)</label>
+            <select id="cmpPrimaryModelSelect" onchange="onCmpPrimaryModelChange()" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-extrabold bg-blue-50/60"></select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-700 mb-1">Compare With Rival</label>
+            <select id="cmpRivalSelect" onchange="onCmpRivalSelectChange()" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-extrabold bg-slate-50"></select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold text-slate-700 mb-1">Or Enter Custom Competitor Car Name</label>
+          <input type="text" id="cmpCustomRivalInput" oninput="renderComparison()" placeholder="Type any car name (e.g., Tata Tigor, Kia Sonet)" class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <div>
+            <label class="block text-[10px] font-bold text-slate-700 mb-1">Customer Name (Auto-Filled)</label>
+            <input type="text" id="cmpCustName" oninput="syncCustomerFields('cmp')" placeholder="Customer Name" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-700 mb-1">Mobile Number (Auto-Filled)</label>
+            <input type="tel" id="cmpCustMobile" oninput="syncCustomerFields('cmp')" placeholder="10-Digit Mobile" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+          </div>
+        </div>
+      </div>
+
+      <div id="cmpCaptureCard" class="bg-white rounded-2xl overflow-hidden border-2 border-blue-950 shadow-lg">
+        <div class="navy-grad text-white p-3.5 text-center">
+          <h3 class="text-sm sm:text-base font-black tracking-tight" id="cmpHeaderTitle">Dazzling New Dzire vs Hyundai Aura</h3>
+        </div>
+
+        <div class="p-2.5">
+          <table class="w-full quote-table border-collapse">
+            <thead>
+              <tr class="bg-slate-800 text-white">
+                <th class="text-left">Feature</th>
+                <th class="text-left bg-blue-900" id="cmpColArena">Maruti Arena</th>
+                <th class="text-left bg-slate-700" id="cmpColRival">Competitor</th>
+              </tr>
+            </thead>
+            <tbody id="cmpTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="bg-blue-950 text-white px-3 py-1.5 text-[9.5px] flex justify-center">
+          <span>Ganesh Cars Pvt Ltd, Vellore</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="shareModuleToWA('cmpCaptureCard', 'Car_Comparison', 'cmp')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">Share to WhatsApp</button>
+        <button onclick="downloadCardAsPNG('cmpCaptureCard', 'Car_Comparison')" class="bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">Download PNG</button>
+      </div>
+
+      <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3.5 card-shadow">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="bg-emerald-600 text-white text-[10px] font-black px-2 py-0.5 rounded">TAMIL EXPLANATION</span>
+          <h4 class="text-xs font-extrabold text-emerald-950 tamil-text">ஒப்பீட்டு விளக்கம்</h4>
+        </div>
+        <ul id="cmpTamilPoints" class="space-y-2 text-xs text-slate-900 tamil-text list-disc pl-4"></ul>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 5: CAR E-BROCHURE ==================== -->
+    <section id="view-brochure" class="hidden space-y-3">
+      <div class="bg-white rounded-2xl p-3.5 card-shadow border border-slate-200 space-y-2.5">
+        <h2 class="text-sm font-black text-blue-950">5. Digital Car E-Brochure</h2>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-700 mb-1">Select Model for E-Brochure</label>
+          <select id="ebModelSelect" onchange="renderEBrochure()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-extrabold bg-slate-50"></select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <div>
+            <label class="block text-[10px] font-bold text-slate-700 mb-1">Customer Name (Auto-Filled)</label>
+            <input type="text" id="ebCustName" oninput="syncCustomerFields('eb')" placeholder="Customer Name" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-700 mb-1">Mobile Number (Auto-Filled)</label>
+            <input type="tel" id="ebCustMobile" oninput="syncCustomerFields('eb')" placeholder="10-Digit Mobile" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+          </div>
+        </div>
+      </div>
+
+      <div id="ebCaptureCard" class="bg-white rounded-2xl overflow-hidden border-2 border-blue-950 shadow-lg">
+        <div class="navy-grad text-white p-3.5">
+          <p class="text-[9px] font-bold uppercase tracking-widest text-amber-300">GANESH CARS PVT LTD • E-BROCHURE</p>
+          <h3 class="text-lg font-black tracking-tight mt-0.5" id="ebTitle">DAZZLING NEW DZIRE</h3>
+          <p class="text-[10.5px] text-blue-100 mt-0.5" id="ebSub">1.2L Z-Series Petrol &amp; S-CNG | 5-Star Safety</p>
+        </div>
+
+        <div class="p-3 space-y-3">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <p class="text-[10px] font-extrabold uppercase text-blue-950">Variant Feature Matrix</p>
+              <span class="text-[9.5px] font-bold text-slate-500">✔ Available &nbsp;|&nbsp; ✘ Not Available</span>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-300">
+              <table class="w-full border-collapse text-[10px]" id="ebFeatureMatrixTable"></table>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-[10px] font-extrabold uppercase text-blue-950 mb-1.5">Color Matrix</p>
+            <div id="ebColorsGrid" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="pt-1">
+            <button type="button" id="ebToggleVehImgBtn" onclick="toggleBrochureVehicleImages()" class="w-full bg-blue-900 hover:bg-blue-800 active:scale-[0.99] text-white font-extrabold text-xs py-2.5 px-3 rounded-xl shadow flex items-center justify-center gap-2 transition">
+              <span>🚗 Vehicle Image (View All Colors One-by-One)</span>
+              <span id="ebVehImgChevron" class="text-[10px]">▼</span>
+            </button>
+            <div id="ebVehicleGalleryBox" class="hidden mt-2.5 space-y-2.5 bg-slate-50 p-2.5 rounded-xl border border-slate-200"></div>
+          </div>
+
+          <div id="ebTechBar" class="grid grid-cols-3 gap-1.5 bg-slate-100 p-2 rounded-xl border border-slate-200 text-center"></div>
+        </div>
+
+        <div class="bg-slate-950 text-white p-3 flex items-center justify-between text-[10px]">
+          <div>
+            <p class="font-extrabold text-amber-300">GANESH CARS PVT LTD</p>
+            <p class="text-[9px] text-slate-300">No.32 New Bye Pass Road, Vellore</p>
+          </div>
+          <div class="text-right">
+            <p class="font-extrabold text-white" id="ebExecName">Sales Executive</p>
+            <p class="text-amber-300 font-extrabold" id="ebExecPhone"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="shareModuleToWA('ebCaptureCard', 'Car_E_Brochure', 'eb')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">Share to WhatsApp</button>
+        <button onclick="downloadCardAsPNG('ebCaptureCard', 'Car_E_Brochure')" class="bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">Download Brochure</button>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 6: STOCK DETAILS ==================== -->
+    <section id="view-stock" class="hidden space-y-2.5">
+      <div class="bg-white rounded-2xl p-2.5 card-shadow border border-slate-200 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h2 class="text-xs font-black text-blue-950 leading-tight">6. Live Stock Details</h2>
+            <p class="text-[10px] font-extrabold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded mt-0.5 inline-block" id="stkLastUpdateText">
+              Last Update: Loading...
+            </p>
+          </div>
+          <button onclick="syncGoogleSheet(true)" class="text-[10px] font-extrabold bg-blue-900 hover:bg-blue-800 text-white px-2.5 py-1.5 rounded-lg shadow-sm shrink-0">↻ Refresh</button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5 text-center">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg py-1 px-2 flex items-center justify-between">
+            <span class="text-[9.5px] font-bold text-blue-800">Total</span>
+            <span class="text-xs font-black text-blue-950" id="stkTotalCount">0</span>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-lg py-1 px-2 flex items-center justify-between">
+            <span class="text-[9.5px] font-bold text-emerald-800">OK</span>
+            <span class="text-xs font-black text-emerald-950" id="stkOkCount">0</span>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg py-1 px-2 flex items-center justify-between">
+            <span class="text-[9.5px] font-bold text-amber-800">Transit</span>
+            <span class="text-xs font-black text-amber-950" id="stkTransitCount">0</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5">
+          <div>
+            <select id="stkFilterModel" onchange="onStockModelFilter()" aria-label="Filter by Model" class="w-full border border-slate-300 rounded-lg px-1.5 py-1.5 text-[11px] bg-slate-50 font-extrabold text-slate-900">
+              <option value="">All Models</option>
+            </select>
+          </div>
+          <div>
+            <select id="stkFilterVariant" onchange="onStockVariantFilter()" aria-label="Filter by Variant" class="w-full border border-slate-300 rounded-lg px-1.5 py-1.5 text-[11px] bg-slate-50 font-bold text-slate-900">
+              <option value="">All Variants</option>
+            </select>
+          </div>
+          <div>
+            <select id="stkFilterColor" onchange="renderStockTable()" aria-label="Filter by Color" class="w-full border border-slate-300 rounded-lg px-1.5 py-1.5 text-[11px] bg-slate-50 font-bold text-slate-900">
+              <option value="">All Colors</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <input type="text" id="stkSearchInput" oninput="renderStockTable()" placeholder="Quick search Chassis No / Display / Veh. Status..." class="w-full border border-slate-300 rounded-lg px-2.5 py-1 text-[11px] bg-white" />
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl card-shadow border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto max-h-[68vh]">
+          <table class="w-full excel-table border-collapse">
+            <thead>
+              <tr>
+                <th>MODEL</th>
+                <th>VARIANT</th>
+                <th>COLOR</th>
+                <th>Chassis No</th>
+                <th>Display</th>
+                <th>Veh. Status</th>
+                <th>Ageing</th>
+              </tr>
+            </thead>
+            <tbody id="stkTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 7: ABOUT GANESH CARS ==================== -->
+    <section id="view-about" class="hidden space-y-3">
+      <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-200 space-y-4">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+          <div class="bg-gradient-to-b from-blue-900 to-slate-950 border-2 border-amber-400 rounded-2xl p-2 shrink-0 shadow">
+            <svg width="64" height="34" viewBox="0 0 180 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 35C12 24 22 15 40 15C57 15 67 21 74 28L85 32C88 33 90 35 90 38" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+              <text x="8" y="53" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="16.5">GANESH</text>
+              <line x1="95" y1="12" x2="95" y2="62" stroke="#FBBF24" stroke-width="2"/>
+              <text x="101" y="45" fill="#FBBF24" font-family="Arial, sans-serif" font-weight="900" font-size="31">29</text>
+              <text x="139" y="25" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="7.5">YEARS OF</text>
+              <text x="139" y="34" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="7.5">SETTING THE</text>
+              <rect x="138" y="37" width="40" height="11" rx="2" fill="#F59E0B"/>
+              <text x="140" y="45" fill="#051338" font-family="Arial, sans-serif" font-weight="900" font-size="6.4">BENCHMARK.</text>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-base font-black text-blue-950">GANESH CARS PVT LTD</h2>
+            <p class="text-xs font-extrabold text-amber-700">29 Years of Setting the Benchmark</p>
+            <p class="text-[11px] text-slate-500">Authorized Maruti Suzuki Arena Dealership</p>
+          </div>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-300 rounded-xl p-3 text-center">
+          <p class="text-[10px] font-extrabold text-amber-950 uppercase tracking-wider">Additional Branches &amp; Network Directory</p>
+          <p class="text-sm font-black text-amber-700 mt-1">No Update</p>
+          <p class="text-[10px] text-slate-600 mt-0.5">Secondary branch details will be updated in upcoming releases.</p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+          <span class="text-[10px] font-extrabold uppercase bg-blue-950 text-amber-300 px-2.5 py-0.5 rounded">Vellore Main Showroom</span>
+          <h3 class="text-sm font-extrabold text-slate-900">Ganesh Cars Pvt Ltd — Vellore Arena</h3>
+          <p class="text-xs text-slate-700 leading-relaxed font-medium">
+            No. 32, New Bye Pass Road,<br/>
+            Vellore - 632004, Tamil Nadu
+          </p>
+          <p class="text-[11px] font-bold text-slate-600">GST: 33AADCG0632L1ZV | PAN: AADCG0632L</p>
+        </div>
+
+        <div class="space-y-2">
+          <a href="https://maps.google.com/?q=Ganesh+Cars+Pvt+Ltd+No+32+New+Bye+Pass+Road+Vellore+632004" target="_blank" rel="noopener" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-extrabold text-xs py-3 rounded-xl shadow flex items-center justify-center gap-2">
+            <span>📍 Open Vellore Showroom in Google Maps</span>
+          </a>
+          <button onclick="shareVelloreLocation()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-3 rounded-xl shadow flex items-center justify-center gap-2">
+            <span>Share Showroom Location Link on WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 8: CUSTOMER HISTORY ==================== -->
+    <section id="view-history" class="hidden space-y-3">
+      <div class="bg-white rounded-2xl p-3.5 card-shadow border border-slate-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-black text-blue-950">8. Customer History</h2>
+            <p class="text-[10px] text-slate-500">Auto-captured from Rough Quotations &amp; Proforma Invoices</p>
+          </div>
+          <span class="text-xs font-black bg-blue-950 text-amber-300 px-2.5 py-1 rounded-full" id="histTotalBadge">0 Records</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="focusHistoryMobile()" class="bg-blue-900 hover:bg-blue-800 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl shadow flex items-center justify-center gap-1.5">
+            <span>📱 View in Mobile</span>
+          </button>
+          <button onclick="downloadHistoryPDF()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl shadow flex items-center justify-center gap-1.5">
+            <span>📄 Download PDF</span>
+          </button>
+        </div>
+
+        <div>
+          <input type="text" id="histSearchInput" oninput="renderHistoryTable()" placeholder="Search by Name, Mobile, Model, Variant or Address..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+        </div>
+      </div>
+
+      <div id="histMobileTableBox" class="bg-white rounded-2xl card-shadow border border-slate-200 overflow-hidden">
+        <div class="px-3 py-1.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-[10px] text-slate-600">
+          <span>Swipe left/right to view all 9 columns</span>
+          <span class="font-extrabold text-emerald-700">Tap Mobile Number to Call</span>
+        </div>
+        <div class="overflow-x-auto max-h-[60vh]">
+          <table class="w-full excel-table border-collapse">
+            <thead>
+              <tr>
+                <th>S.No</th>
+                <th>Date</th>
+                <th>Name</th>
+                <th>Address</th>
+                <th>Mobile Number</th>
+                <th>Model</th>
+                <th>Variant</th>
+                <th>Color</th>
+                <th>On Road Cost</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="histTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-12 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 whitespace-nowrap"></div>
+
+  <!-- Custom Non-Blocking Confirm Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xs w-full p-4 shadow-2xl border border-slate-200 space-y-3">
+      <h3 class="text-sm font-black text-slate-900">Delete Customer Record?</h3>
+      <p class="text-xs text-slate-600">Are you sure you want to remove this entry from Customer History?</p>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button onclick="closeConfirmModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-2 rounded-xl">Cancel</button>
+        <button id="confirmDeleteBtn" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs py-2 rounded-xl">Delete</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ==================== GOOGLE SHEET LIVE ENDPOINTS ====================
+const SHEET_ID = "19ibiJP7vS4WEs4flZ5hAuhNn8RrtOKNU2tkd5tPchjQ";
+const PRICE_LIST_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=PRIC%20LIST`;
+const STOCK_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=STOCK`;
+
+// ==================== FALLBACK PRICE LIST ====================
+const FALLBACK_PRICE_LIST = [
+  { model: "ALTO K10", variant: "ALTO K10 STD 1L 5MT", colorType: "(M)", exShowroom: 369853, insurance: 17371, roadTax: 44402, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15396, msp: 7669, sosKit: 0, autoCard: 885 },
+  { model: "ALTO K10", variant: "ALTO K10 LXI 1L 5MT", colorType: "(M)", exShowroom: 399852, insurance: 18731, roadTax: 48002, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15396, msp: 8259, sosKit: 0, autoCard: 885 },
+  { model: "ALTO K10", variant: "ALTO K10 VXI 1L 5MT", colorType: "(M)", exShowroom: 452353, insurance: 22000, roadTax: 54302, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15396, msp: 9439, sosKit: 0, autoCard: 885 },
+  { model: "ALTO K10", variant: "ALTO K10 VXI+ 1L 5MT", colorType: "(M)", exShowroom: 499852, insurance: 23000, roadTax: 60002, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15396, msp: 10393, sosKit: 0, autoCard: 885 },
+  { model: "ALTO K10", variant: "ALTO K10 VXI 1L AGS", colorType: "(M)", exShowroom: 497353, insurance: 20916, roadTax: 59702, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15396, msp: 10393, sosKit: 0, autoCard: 885 },
+  { model: "ALTO K10", variant: "ALTO K10 VXI+ 1L AGS", colorType: "(M)", exShowroom: 544853, insurance: 21934, roadTax: 70851, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15396, msp: 11327, sosKit: 0, autoCard: 885 },
+  { model: "ALTO K10", variant: "ALTO K10 LXI CNG 1L 5MT", colorType: "(M)", exShowroom: 484353, insurance: 23651, roadTax: 58142, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15396, msp: 10029, sosKit: 0, autoCard: 885 },
+  { model: "ALTO K10", variant: "ALTO K10 VXI CNG 1L 5MT", colorType: "(M)", exShowroom: 534352, insurance: 22669, roadTax: 69486, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15396, msp: 11091, sosKit: 0, autoCard: 885 },
+  { model: "S-PRESSO", variant: "S-PRESSO STD 1L ISS 5MT", colorType: "(M)", exShowroom: 349853, insurance: 17963, roadTax: 42002, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16200, msp: 7315, sosKit: 0, autoCard: 885 },
+  { model: "S-PRESSO", variant: "S-PRESSO LXI 1L ISS 5MT", colorType: "(M)", exShowroom: 387352, insurance: 19673, roadTax: 46502, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16200, msp: 8023, sosKit: 0, autoCard: 885 },
+  { model: "S-PRESSO", variant: "S-PRESSO VXI 1L ISS 5MT", colorType: "(M)", exShowroom: 437353, insurance: 21592, roadTax: 52502, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16200, msp: 9085, sosKit: 0, autoCard: 885 },
+  { model: "S-PRESSO", variant: "S-PRESSO VXI+ 1L ISS 5MT", colorType: "(M)", exShowroom: 487353, insurance: 22611, roadTax: 58502, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16200, msp: 10147, sosKit: 0, autoCard: 885 },
+  { model: "S-PRESSO", variant: "S-PRESSO VXI 1L ISS AGS", colorType: "(M)", exShowroom: 482352, insurance: 23508, roadTax: 57902, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16200, msp: 10029, sosKit: 0, autoCard: 885 },
+  { model: "S-PRESSO", variant: "S-PRESSO VXI+ 1L ISS AGS", colorType: "(M)", exShowroom: 532352, insurance: 25527, roadTax: 69226, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16200, msp: 11091, sosKit: 0, autoCard: 885 },
+  { model: "S-PRESSO", variant: "S-PRESSO LXI CNG 1L 5MT", colorType: "(M)", exShowroom: 469352, insurance: 21244, roadTax: 56342, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16200, msp: 9793, sosKit: 0, autoCard: 885 },
+  { model: "S-PRESSO", variant: "S-PRESSO VXI CNG 1L 5MT", colorType: "(M)", exShowroom: 519352, insurance: 22252, roadTax: 67536, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16200, msp: 10737, sosKit: 0, autoCard: 885 },
+  { model: "CELERIO", variant: "CELERIO LXI 1L ISS 5MT", colorType: "(M)", exShowroom: 469852, insurance: 21406, roadTax: 56402, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15375, msp: 9793, sosKit: 0, autoCard: 885 },
+  { model: "CELERIO", variant: "CELERIO VXI 1L ISS 5MT", colorType: "(M)", exShowroom: 518353, insurance: 22343, roadTax: 67406, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15375, msp: 10737, sosKit: 0, autoCard: 885 },
+  { model: "CELERIO", variant: "CELERIO ZXI 1L ISS 5MT", colorType: "(M)", exShowroom: 573353, insurance: 23464, roadTax: 74556, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15375, msp: 11917, sosKit: 0, autoCard: 885 },
+  { model: "CELERIO", variant: "CELERIO ZXI+ 1L ISS 5MT", colorType: "(M)", exShowroom: 630352, insurance: 24625, roadTax: 81966, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15375, msp: 13097, sosKit: 0, autoCard: 885 },
+  { model: "CELERIO", variant: "CELERIO VXI 1L ISS AGS", colorType: "(M)", exShowroom: 563352, insurance: 23260, roadTax: 73256, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15375, msp: 11681, sosKit: 0, autoCard: 885 },
+  { model: "CELERIO", variant: "CELERIO ZXI 1L ISS AGS", colorType: "(M)", exShowroom: 618353, insurance: 24380, roadTax: 80406, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15375, msp: 12861, sosKit: 0, autoCard: 885 },
+  { model: "CELERIO", variant: "CELERIO ZXI+ 1L ISS AGS", colorType: "(M)", exShowroom: 675353, insurance: 25541, roadTax: 87816, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15375, msp: 14041, sosKit: 0, autoCard: 885 },
+  { model: "CELERIO", variant: "CELERIO VXI CNG 1L 5MT", colorType: "(M)", exShowroom: 597853, insurance: 24014, roadTax: 77741, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15375, msp: 12389, sosKit: 0, autoCard: 885 },
+  { model: "WAGON-R", variant: "WAGON R LXI 1L ISS 5MT", colorType: "(M)", exShowroom: 498853, insurance: 29858, roadTax: 64871, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16600, msp: 10383, sosKit: 0, autoCard: 885 },
+  { model: "WAGON-R", variant: "WAGON R VXI 1L ISS 5MT", colorType: "(M)", exShowroom: 556852, insurance: 31937, roadTax: 72411, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16600, msp: 11563, sosKit: 0, autoCard: 885 },
+  { model: "WAGON-R", variant: "WAGON R ZXI 1.2L ISS 5MT", colorType: "(M)", exShowroom: 599852, insurance: 32833, roadTax: 78001, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16600, msp: 12389, sosKit: 0, autoCard: 885 },
+  { model: "WAGON-R", variant: "WAGON R ZXI+ 1.2L ISS 5MT", colorType: "(M)", exShowroom: 643853, insurance: 33709, roadTax: 83721, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16600, msp: 13569, sosKit: 0, autoCard: 885 },
+  { model: "WAGON-R", variant: "WAGON R VXI 1L ISS AGS", colorType: "(M)", exShowroom: 601852, insurance: 32875, roadTax: 78261, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16600, msp: 12389, sosKit: 0, autoCard: 885 },
+  { model: "WAGON-R", variant: "WAGON R ZXI+ 1.2L ISS AGS", colorType: "(M)", exShowroom: 688853, insurance: 34630, roadTax: 89571, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16600, msp: 14513, sosKit: 0, autoCard: 885 },
+  { model: "WAGON-R", variant: "WAGON R VXI CNG 1L 5MT", colorType: "(M)", exShowroom: 641853, insurance: 33668, roadTax: 83461, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16600, msp: 13333, sosKit: 0, autoCard: 885 },
+  { model: "SWIFT", variant: "ALL NEW SWIFT LXI 1.2L 5MT", colorType: "(M)", exShowroom: 649000, insurance: 34200, roadTax: 84390, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 18500, msp: 13569, sosKit: 0, autoCard: 885 },
+  { model: "SWIFT", variant: "ALL NEW SWIFT VXI 1.2L 5MT", colorType: "(M)", exShowroom: 729500, insurance: 36100, roadTax: 94855, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 18500, msp: 15221, sosKit: 0, autoCard: 885 },
+  { model: "SWIFT", variant: "ALL NEW SWIFT ZXI 1.2L 5MT", colorType: "(M)", exShowroom: 829500, insurance: 38900, roadTax: 107855, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 18500, msp: 17345, sosKit: 0, autoCard: 885 },
+  { model: "SWIFT", variant: "ALL NEW SWIFT ZXI+ 1.2L 5MT", colorType: "(M)", exShowroom: 899500, insurance: 41200, roadTax: 116955, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 18500, msp: 18761, sosKit: 0, autoCard: 885 },
+  { model: "DAZZLING NEW DZIRE", variant: "MARUTI DZIRE LXI ISS 1.2L 5MT", colorType: "(M)", exShowroom: 679000, insurance: 35400, roadTax: 88290, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 19200, msp: 14159, sosKit: 0, autoCard: 885 },
+  { model: "DAZZLING NEW DZIRE", variant: "MARUTI DZIRE VXI ISS 1.2L 5MT", colorType: "(M)", exShowroom: 779000, insurance: 37900, roadTax: 101290, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 19200, msp: 16283, sosKit: 0, autoCard: 885 },
+  { model: "DAZZLING NEW DZIRE", variant: "MARUTI DZIRE ZXI ISS 1.2L 5MT", colorType: "(M)", exShowroom: 889000, insurance: 40800, roadTax: 115590, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 19200, msp: 18525, sosKit: 0, autoCard: 885 },
+  { model: "DAZZLING NEW DZIRE", variant: "MARUTI DZIRE ZXI+ ISS 1.2L AGS", colorType: "(M)", exShowroom: 1014000, insurance: 44500, roadTax: 182540, safetyRegn: 3050, tcs: 10140, fastag: 700, accessories: 19200, msp: 21121, sosKit: 0, autoCard: 885 },
+  { model: "BREZZA", variant: "BREZZA LXI 1.5L 5MT", colorType: "(M)", exShowroom: 834000, insurance: 39500, roadTax: 108440, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 21500, msp: 17463, sosKit: 0, autoCard: 885 },
+  { model: "BREZZA", variant: "BREZZA VXI 1.5L 5MT", colorType: "(M)", exShowroom: 969500, insurance: 43200, roadTax: 126055, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 21500, msp: 20295, sosKit: 0, autoCard: 885 },
+  { model: "BREZZA", variant: "BREZZA ZXI 1.5L 5MT", colorType: "(M)", exShowroom: 1114500, insurance: 47800, roadTax: 200630, safetyRegn: 3050, tcs: 11145, fastag: 700, accessories: 21500, msp: 23363, sosKit: 0, autoCard: 885 },
+  { model: "ERTIGA", variant: "ERTIGA LXI (O) 1.5L 5MT", colorType: "(M)", exShowroom: 869000, insurance: 40900, roadTax: 112990, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 22800, msp: 18171, sosKit: 0, autoCard: 885 },
+  { model: "ERTIGA", variant: "ERTIGA VXI (O) 1.5L 5MT", colorType: "(M)", exShowroom: 983000, insurance: 44100, roadTax: 127810, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 22800, msp: 20531, sosKit: 0, autoCard: 885 },
+  { model: "ERTIGA", variant: "ERTIGA ZXI (O) 1.5L 5MT", colorType: "(M)", exShowroom: 1093000, insurance: 47500, roadTax: 196760, safetyRegn: 3050, tcs: 10930, fastag: 700, accessories: 22800, msp: 22891, sosKit: 0, autoCard: 885 },
+  { model: "EECO", variant: "EECO 5 STR STD 1.2L", colorType: "(M)", exShowroom: 532000, insurance: 28900, roadTax: 69180, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 14500, msp: 11091, sosKit: 0, autoCard: 885 },
+  { model: "EECO", variant: "EECO 5 STR AC CNG 1.2L", colorType: "(M)", exShowroom: 658000, insurance: 32400, roadTax: 85560, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 14500, msp: 13805, sosKit: 0, autoCard: 885 }
+];
+
+// ==================== FALLBACK STOCK DATA ====================
+const FALLBACK_STOCK = [
+  { MODEL: "Dazzling New Dzire", VARIANT: "MARUTI DZIRE ZXI+ ISS 1.2L AGS", COLOR: "MET.MAGMA GRAY", "Chassis No": "661953", Display: "No", "Veh. Status": "Transit", Ageing: "1" },
+  { MODEL: "Dazzling New Dzire", VARIANT: "MARUTI DZIRE ZXI+ ISS 1.2L AGS", COLOR: "PEARL ARCTIC WHITE", "Chassis No": "656928", Display: "No", "Veh. Status": "Transit", Ageing: "1" },
+  { MODEL: "Dazzling New Dzire", VARIANT: "MARUTI DZIRE LXI ISS 1.2L 5MT", COLOR: "MET.MAGMA GRAY", "Chassis No": "655233", Display: "No", "Veh. Status": "OK", Ageing: "5" },
+  { MODEL: "Dazzling New Dzire", VARIANT: "MARUTI DZIRE LXI ISS 1.2L 5MT", COLOR: "ALLURING BLUE", "Chassis No": "661361", Display: "No", "Veh. Status": "Transit", Ageing: "1" },
+  { MODEL: "Dazzling New Dzire", VARIANT: "MARUTI DZIRE VXI ISS 1.2L 5MT", COLOR: "PEARL ARCTIC WHITE", "Chassis No": "599263", Display: "Yes", "Veh. Status": "OK", Ageing: "71" },
+  { MODEL: "Dazzling New Dzire", VARIANT: "MARUTI DZIRE VXI ISS 1.2L 5MT", COLOR: "MET.MAGMA GRAY", "Chassis No": "648100", Display: "No", "Veh. Status": "OK", Ageing: "17" },
+  { MODEL: "Dazzling New Dzire", VARIANT: "MARUTI DZIRE ZXI ISS 1.2L 5MT", COLOR: "PEARL ARCTIC WHITE", "Chassis No": "658174", Display: "Yes", "Veh. Status": "OK", Ageing: "5" },
+  { MODEL: "TOUR S", VARIANT: "MARUTI TOUR S ISS CNG 1.2L 5MT", COLOR: "PEARL ARCTIC WHITE", "Chassis No": "657206", Display: "No", "Veh. Status": "Transit", Ageing: "7" }
+];
+
+// ==================== MODEL SPECS, USPs & E-BROCHURE DATA ====================
+const CAR_KNOWLEDGE = {
+  "DAZZLING NEW DZIRE": {
+    tagline: "5-Star Safety • Best-in-Class 25.71 km/l Mileage",
+    sub: "1.2L Z-Series 3-Cyl Engine | 5-Star GNCAP Safety | Electric Sunroof",
+    specs: [
+      { label: "Engine", val: "1.2L Z12E Petrol / S-CNG" },
+      { label: "Mileage", val: "24.79 – 25.71 km/l | 33.73 km/kg CNG" },
+      { label: "Safety", val: "6 Airbags Std, ESP, Hill Hold, 5-Star" },
+      { label: "Boot & Comfort", val: "382L Boot, 9\" SmartPlay Pro+, 360 Cam" }
+    ],
+    usps: [
+      { title: "Segment-First Electric Sunroof & 360° Camera", desc: "Premium sedan styling with LED Crystal Vision headlamps and 360-degree HD view." },
+      { title: "5-Star Safety Standard Across Variants", desc: "6 Airbags, Electronic Stability Program (ESP), Hill Hold Assist, and ABS with EBD." },
+      { title: "Unmatched Fuel Efficiency (Petrol & S-CNG)", desc: "Up to 25.71 km/l in AGS and 33.73 km/kg in S-CNG saves ₹25,000+ annually on fuel." },
+      { title: "Highest Resale & Lowest Service Cost", desc: "Backed by Maruti Suzuki's massive service network and Ganesh Cars 29-year trust." }
+    ],
+    tamilPitch: [
+      "இந்தப் புதிய Dzire காரில் 6 ஏர்பேக்குகள் (6 Airbags), ESP மற்றும் 5-ஸ்டார் பாதுகாப்பு அனைத்து வேரியண்ட்களிலும் ஸ்டாண்டர்டாக உள்ளது.",
+      "மைலேஜில் பெட்ரோல் மாடலில் 25.71 km/l வரையும், S-CNG மாடலில் 33.73 km/kg வரையும் கிடைப்பதால் மாத எரிபொருள் செலவு மிகக் குறைவு.",
+      "இந்த செக்மெண்டிலேயே முதன்முறையாக Electric Sunroof, 360 டிகிரி கேமரா மற்றும் வயர்லெஸ் சார்ஜர் போன்ற பிரீமியம் வசதிகள் உள்ளன.",
+      "மறுவிற்பனை மதிப்பு (Resale Value) மிக அதிகம் மற்றும் பராமரிப்புச் செலவு மிகவும் குறைவு என்பதை வாடிக்கையாளரிடம் அழுத்தமாகக் கூறவும்."
+    ],
+    colors: [
+      { name: "Gallant Red", hex: "#991B1B" },
+      { name: "Alluring Blue", hex: "#1D4ED8" },
+      { name: "Nutmeg Brown", hex: "#5C4033" },
+      { name: "Pearl Arctic White", hex: "#F8FAFC" },
+      { name: "Metallic Magma Grey", hex: "#475569" },
+      { name: "Splendid Silver", hex: "#CBD5E1" },
+      { name: "Bluish Black", hex: "#0F172A" }
+    ],
+    bodyStyle: "sedan",
+    trimColumns: ["LXi / LXi CNG", "VXi / VXi AGS / VXi CNG", "ZXi / ZXi AGS / ZXi CNG", "ZXi+ / ZXi+ AGS"],
+    featureMatrix: [
+      { name: "6 Airbags, ESP & Hill Hold", vals: [true, true, true, true] },
+      { name: "Halogen Projector Headlamps", vals: [true, true, false, false] },
+      { name: "LED Crystal Vision Headlamps", vals: [false, false, true, true] },
+      { name: "7\" SmartPlay Pro Touchscreen", vals: [false, true, true, false] },
+      { name: "9\" SmartPlay Pro+ HD Screen", vals: [false, false, false, true] },
+      { name: "Rear AC Vents & Steering Controls", vals: [false, true, true, true] },
+      { name: "Push Start/Stop & Auto AC", vals: [false, false, true, true] },
+      { name: "Wireless Smartphone Charger", vals: [false, false, true, true] },
+      { name: "Precision Cut Alloy Wheels", vals: [false, false, true, true] },
+      { name: "Electric Sunroof", vals: [false, false, false, true] },
+      { name: "360° HD View Camera & Cruise", vals: [false, false, false, true] }
+    ],
+    variants: [
+      { name: "LXi (5MT)", highlights: "6 Airbags, ESP, Hill Hold, Projector Headlamps, Rear Defogger, Keyless Entry" },
+      { name: "VXi (5MT / AGS / CNG)", highlights: "7\" SmartPlay Pro Touchscreen, Wireless Android Auto/Apple CarPlay, Rear AC Vents, Steering Controls" },
+      { name: "ZXi (5MT / AGS / CNG)", highlights: "LED Crystal Vision Headlamps, Push Button Start, Wireless Charger, Alloy Wheels, Auto AC" },
+      { name: "ZXi+ (5MT / AGS)", highlights: "Electric Sunroof, 360° HD Camera, 9\" SmartPlay Pro+, Cruise Control, Precision Cut Alloys" }
+    ]
+  },
+  "SWIFT": {
+    tagline: "Epic New Swift • 25.75 km/l Z-Series Performance",
+    sub: "1.2L Z-Series Petrol & S-CNG | 6 Airbags Standard | 9\" SmartPlay Pro+",
+    specs: [
+      { label: "Engine", val: "1.2L Z12E Petrol / S-CNG" },
+      { label: "Mileage", val: "24.80 – 25.75 km/l | 32.85 km/kg CNG" },
+      { label: "Safety", val: "6 Airbags Std, ESP, Hill Hold Assist" },
+      { label: "Infotainment", val: "9\" HD Touchscreen, Arkamys Surround" }
+    ],
+    usps: [
+      { title: "Sporty Next-Gen Z-Series Engine", desc: "14% higher fuel efficiency with peppy low-end city torque and ultra-low NVH." },
+      { title: "6 Airbags & ESP Standard in All Trims", desc: "Complete peace of mind with 3-point seatbelts for all 5 occupants and Hill Hold." },
+      { title: "Connected Tech & Wireless Convenience", desc: "Suzuki Connect telematics, wireless phone charger, and rear fast-charging USB ports." },
+      { title: "Iconic Fun-to-Drive Handling", desc: "4.8m tight turning radius ideal for Vellore city traffic and highway stability." }
+    ],
+    tamilPitch: [
+      "புதிய Z-Series இன்ஜின் மூலம் 25.75 km/l வரை அபார மைலேஜ் மற்றும் சிட்டி டிராபிக்கில் ஸ்மூத்தான டிரைவிங் அனுபவம் கிடைக்கும்.",
+      "அனைத்து வேரியண்ட்களிலும் 6 ஏர்பேக்குகள், ESP மற்றும் Hill Hold வசதி ஸ்டாண்டர்டாக கொடுக்கப்பட்டுள்ளது.",
+      "இளைஞர்கள் மற்றும் குடும்பத்தினர் விரும்பும் ஸ்போர்ட்டி லுக், 9-இன்ச் டச்ஸ்கிரீன் மற்றும் ரியர் ஏசி வென்ட்கள் உள்ளன.",
+      "மற்ற ஹேட்ச்பேக் கார்களை விட Swift காருக்கு எப்போதும் உடனடி ரீசேல் மதிப்பு (High Resale Value) உண்டு."
+    ],
+    colors: [
+      { name: "Sizzling Red", hex: "#DC2626" },
+      { name: "Luster Blue", hex: "#2563EB" },
+      { name: "Novel Orange", hex: "#EA580C" },
+      { name: "Pearl Arctic White", hex: "#F8FAFC" },
+      { name: "Magma Grey", hex: "#475569" },
+      { name: "Splendid Silver", hex: "#CBD5E1" }
+    ],
+    bodyStyle: "hatchback",
+    trimColumns: ["LXi / LXi CNG", "VXi / VXi AGS / VXi CNG", "ZXi / ZXi AGS / ZXi CNG", "ZXi+ / ZXi+ AGS"],
+    featureMatrix: [
+      { name: "6 Airbags, ESP & Hill Hold", vals: [true, true, true, true] },
+      { name: "All 4 Power Windows & Keyless", vals: [true, true, true, true] },
+      { name: "7\" SmartPlay Pro & Steering Ctrl", vals: [false, true, true, false] },
+      { name: "9\" SmartPlay Pro+ HD Screen", vals: [false, false, false, true] },
+      { name: "LED Projector Headlamps & DRLs", vals: [false, false, true, true] },
+      { name: "Push Start/Stop & Auto Climate", vals: [false, false, true, true] },
+      { name: "Wireless Phone Charger & Rear AC", vals: [false, false, true, true] },
+      { name: "Alloy Wheels", vals: [false, false, true, true] },
+      { name: "Cruise Control & Reverse Camera", vals: [false, false, false, true] }
+    ],
+    variants: [
+      { name: "LXi (5MT)", highlights: "6 Airbags, ESP, Hill Hold, Halogen Projector Headlamps, All 4 Power Windows" },
+      { name: "VXi / VXi(O) (5MT / AGS / CNG)", highlights: "7\" SmartPlay Pro, Steering Audio Controls, Electrically Adjustable ORVMs, Rear Parcel Shelf" },
+      { name: "ZXi (5MT / AGS / CNG)", highlights: "LED Projector Headlamps with DRLs, Wireless Charger, Push Start/Stop, Auto Climate Control, Alloys" },
+      { name: "ZXi+ (5MT / AGS)", highlights: "9\" SmartPlay Pro+ HD, Arkamys Sound, Cruise Control, Reverse Camera, Dual-Tone Alloys" }
+    ]
+  },
+  "BREZZA": {
+    tagline: "City-Bred Compact SUV • 1.5L K15C Smart Hybrid",
+    sub: "1.5L K15C Petrol & S-CNG | Electric Sunroof | 360° View Camera | HUD",
+    specs: [
+      { label: "Engine", val: "1.5L K15C DualJet Smart Hybrid" },
+      { label: "Mileage", val: "19.89 km/l Petrol | 25.51 km/kg CNG" },
+      { label: "Safety", val: "6 Airbags, ESP, Hill Hold, 4-Star GNCAP" },
+      { label: "SUV Stance", val: "198mm Ground Clearance, 328L Boot" }
+    ],
+    usps: [
+      { title: "Refined 1.5L 4-Cylinder Engine", desc: "Effortless highway cruising and hill climbs without 3-cylinder vibration." },
+      { title: "Head-Up Display (HUD) & 360° Camera", desc: "Segment-leading cockpit tech with 9\" SmartPlay Pro+ and Arkamys sound." },
+      { title: "198mm High Ground Clearance", desc: "Commanding driving view and worry-free clearance over rough roads and speed breakers." },
+      { title: "Factory-Fitted S-CNG SUV Option", desc: "Enjoy true SUV road presence with ultra-low CNG running cost." }
+    ],
+    tamilPitch: [
+      "Brezza-வில் 1.5 லிட்டர் 4-சிலிண்டர் இன்ஜின் இருப்பதால் வைப்ரேஷன் இல்லாமல் மிக ஸ்மூத்தாகவும் பவர்புல்லாகவும் இருக்கும்.",
+      "198mm கிரவுண்ட் கிளியரன்ஸ் இருப்பதால் மேடு பள்ளங்கள் மற்றும் மழைக்கால சாலைகளில் தடையின்றி செல்லலாம்.",
+      "Electric Sunroof, Head-Up Display (HUD) மற்றும் 360 டிகிரி கேமரா ஆகியவை பிரீமியம் SUV அனுபவத்தைத் தருகின்றன.",
+      "மற்ற டர்போ SUV கார்களை விட Brezza பராமரிப்புச் செலவு மிகக் குறைவு மற்றும் நீண்ட ஆயுள் கொண்ட இன்ஜின்."
+    ],
+    colors: [
+      { name: "Sizzling Red", hex: "#B91C1C" },
+      { name: "Brave Khaki", hex: "#57534E" },
+      { name: "Exuberant Blue", hex: "#1E40AF" },
+      { name: "Pearl Arctic White", hex: "#F8FAFC" },
+      { name: "Magma Grey", hex: "#475569" },
+      { name: "Splendid Silver", hex: "#CBD5E1" }
+    ],
+    bodyStyle: "suv",
+    trimColumns: ["LXi / LXi CNG", "VXi / VXi AT / VXi CNG", "ZXi / ZXi AT / ZXi CNG", "ZXi+ / ZXi+ AT"],
+    featureMatrix: [
+      { name: "6 Airbags, ESP & Hill Hold", vals: [true, true, true, true] },
+      { name: "Projector Headlamps & Rear AC", vals: [true, true, true, true] },
+      { name: "7\" SmartPlay Pro Touchscreen", vals: [false, true, true, false] },
+      { name: "Auto Climate Control", vals: [false, true, true, true] },
+      { name: "Electric Sunroof & Roof Rails", vals: [false, false, true, true] },
+      { name: "Dual LED Projector Headlamps", vals: [false, false, true, true] },
+      { name: "Cruise Control & Reverse Camera", vals: [false, false, true, true] },
+      { name: "Head-Up Display (HUD) & 360 Cam", vals: [false, false, false, true] },
+      { name: "9\" SmartPlay Pro+ & Wireless Chg", vals: [false, false, false, true] }
+    ],
+    variants: [
+      { name: "LXi (5MT / CNG)", highlights: "6 Airbags, ESP, Hill Hold, Projector Headlamps, Rear AC Vents, Shark Fin Antenna" },
+      { name: "VXi (5MT / 6AT / CNG)", highlights: "7\" SmartPlay Pro, Auto Climate Control, Keyless Entry, Steering Mounted Controls" },
+      { name: "ZXi (5MT / 6AT / CNG)", highlights: "Electric Sunroof, Dual LED Projector Headlamps, Cruise Control, Rear Camera, Roof Rails" },
+      { name: "ZXi+ (5MT / 6AT)", highlights: "Head-Up Display (HUD), 360° Camera, 9\" SmartPlay Pro+, Wireless Charger, Cooled Glovebox" }
+    ]
+  },
+  "ERTIGA": {
+    tagline: "India's #1 Family & Commercial 7-Seater MPV",
+    sub: "1.5L K15C Smart Hybrid | 6-Speed AT with Paddle Shifters | Roof-Mounted AC",
+    specs: [
+      { label: "Engine", val: "1.5L K15C Smart Hybrid / S-CNG" },
+      { label: "Mileage", val: "20.51 km/l Petrol | 26.11 km/kg CNG" },
+      { label: "Seating", val: "Flexible 7-Seater, 2nd & 3rd Row Recline" },
+      { label: "Comfort", val: "Roof-Mounted 2nd/3rd Row AC, Air-Cooled Cup Holders" }
+    ],
+    usps: [
+      { title: "True 7-Seater Comfort for All 3 Rows", desc: "One-touch recline & slide 2nd row with dedicated roof-mounted AC vents for rear rows." },
+      { title: "26.11 km/kg S-CNG Efficiency", desc: "Unbeatable running economy for large families and fleet operators." },
+      { title: "6-Speed Automatic with Paddle Shifters", desc: "Smooth torque-converter automatic transmission for effortless highway & city drives." },
+      { title: "Unrivaled MPV Resale Value", desc: "Highest demand in pre-owned market with rock-solid Maruti reliability." }
+    ],
+    tamilPitch: [
+      "Ertiga காரில் 3-வது வரிசையிலும் பெரியவர்கள் வசதியாக அமர்ந்து பயணம் செய்யும் வகையில் இடவசதியும் ரூஃப் ஏசி வென்ட்களும் உள்ளன.",
+      "S-CNG மாடலில் 26.11 km/kg மைலேஜ் கிடைப்பதால் 7 பேர் பயணம் செய்தாலும் ஒரு கிலோமீட்டருக்கு மிகக் குறைந்த செலவே ஆகும்.",
+      "6-Speed Automatic கியர்பாக்ஸ் மற்றும் Paddle Shifters இருப்பதால் நீண்ட தூரப் பயணங்கள் களைப்பின்றி இருக்கும்.",
+      "குடும்பப் பயன்பாடு மற்றும் டிராவல்ஸ் இரண்டிற்கும் இந்தியாவின் நம்பர் 1 MPV கார் இதுவே."
+    ],
+    colors: [
+      { name: "Pearl Metallic Dignity Brown", hex: "#5C4033" },
+      { name: "Pearl Metallic Oxford Blue", hex: "#1E3A8A" },
+      { name: "Pearl Arctic White", hex: "#F8FAFC" },
+      { name: "Metallic Magma Grey", hex: "#475569" },
+      { name: "Splendid Silver", hex: "#CBD5E1" }
+    ],
+    bodyStyle: "mpv",
+    trimColumns: ["LXi (O)", "VXi (O) / VXi AT / VXi CNG", "ZXi (O) / ZXi AT / ZXi CNG", "ZXi+ / ZXi+ AT"],
+    featureMatrix: [
+      { name: "4 Airbags, ESP & Hill Hold", vals: [true, true, true, true] },
+      { name: "Projector Headlamps & 7-Seats", vals: [true, true, true, true] },
+      { name: "Roof-Mounted 2nd/3rd Row AC", vals: [false, true, true, true] },
+      { name: "Steering Audio & Call Controls", vals: [false, true, true, true] },
+      { name: "7\" SmartPlay Pro Touchscreen", vals: [false, false, true, true] },
+      { name: "Push Start/Stop & Auto AC", vals: [false, false, true, true] },
+      { name: "Machined Alloy Wheels & Fog Lamp", vals: [false, false, true, true] },
+      { name: "Cruise Control & Auto Headlamps", vals: [false, false, false, true] }
+    ],
+    variants: [
+      { name: "LXi (O) (5MT)", highlights: "4 Airbags, ABS+EBD, ESP, Hill Hold, Projector Headlamps, 3rd Row 50:50 Split" },
+      { name: "VXi (O) (5MT / 6AT / CNG)", highlights: "Roof-Mounted Rear AC, SmartPlay Pro Audio, Steering Controls, Rear Parking Sensors" },
+      { name: "ZXi (O) (5MT / 6AT / CNG)", highlights: "7\" SmartPlay Pro Touchscreen, Push Start/Stop, Auto AC, Alloy Wheels, Rear Wiper" },
+      { name: "ZXi+ (5MT / 6AT)", highlights: "Cruise Control, Auto Headlamps, Leather-Wrapped Steering, Machined Alloy Wheels" }
+    ]
+  },
+  "WAGON-R": {
+    tagline: "Dil Se Strong • Tall-Boy Space & 34.05 km/kg CNG",
+    sub: "1.0L & 1.2L K-Series DualJet | 341L Boot Space | AGS Automatic",
+    specs: [
+      { label: "Engine", val: "1.0L / 1.2L K-Series DualJet ISS" },
+      { label: "Mileage", val: "25.19 km/l Petrol | 34.05 km/kg CNG" },
+      { label: "Space", val: "Tall-Boy Cabin, 341L Segment-Best Boot" },
+      { label: "Safety", val: "Dual Airbags, ABS+EBD, ESP, Hill Hold (AGS)" }
+    ],
+    usps: [
+      { title: "Easy Ingress & Egress Tall-Boy Design", desc: "Effortless entry and exit for senior citizens and tall passengers." },
+      { title: "34.05 km/kg S-CNG Mileage Leader", desc: "Lowest per-km running cost among all family hatchbacks in India." },
+      { title: "Choice of 1.0L & Peppy 1.2L Engines", desc: "Available in both 5-Speed Manual and Auto Gear Shift (AGS)." },
+      { title: "341-Litre Large Luggage Boot", desc: "Easily accommodates weekend family luggage and shopping bags." }
+    ],
+    tamilPitch: [
+      "Wagon-R காரின் Tall-Boy உயரமான வடிவமைப்பால் வயதானவர்கள் மற்றும் உயரமானவர்கள் காரில் ஏறி இறங்குவது மிகவும் எளிது.",
+      "S-CNG மாடலில் 34.05 km/kg மைலேஜ் கிடைப்பதால் தினசரி அலுவலகம் மற்றும் குடும்பப் பயணங்களுக்கு மிகப் பெரிய சேமிப்பு.",
+      "341 லிட்டர் பெரிய பூட் ஸ்பேஸ் (Boot Space) இருப்பதால் குடும்பப் பயணத்திற்குத் தேவையான பொருட்களை எளிதாக வைக்கலாம்.",
+      "குறைந்த பராமரிப்பு மற்றும் அதிக ரீசேல் மதிப்பு கொண்ட நம்பகமான குடும்பக் கார்."
+    ],
+    colors: [
+      { name: "Poolside Blue", hex: "#0284C7" },
+      { name: "Nutmeg Brown", hex: "#5C4033" },
+      { name: "Solid White", hex: "#F8FAFC" },
+      { name: "Magma Grey", hex: "#475569" },
+      { name: "Silky Silver", hex: "#CBD5E1" },
+      { name: "Gallant Red", hex: "#B91C1C" }
+    ],
+    bodyStyle: "hatchback",
+    trimColumns: ["LXi / LXi CNG", "VXi / VXi AGS / VXi CNG", "ZXi / ZXi AGS", "ZXi+ / ZXi+ AGS"],
+    featureMatrix: [
+      { name: "Dual Airbags, ABS+EBD & Sensors", vals: [true, true, true, true] },
+      { name: "341L Boot & Central Locking", vals: [true, true, true, true] },
+      { name: "All 4 Power Windows & Elec ORVM", vals: [false, true, true, true] },
+      { name: "SmartPlay Dock Audio System", vals: [false, true, true, false] },
+      { name: "1.2L 4-Cyl Engine & Tachometer", vals: [false, false, true, true] },
+      { name: "Steering Audio Controls & Defogger", vals: [false, false, true, true] },
+      { name: "7\" SmartPlay Studio Touchscreen", vals: [false, false, false, true] },
+      { name: "Alloy Wheels & Front Fog Lamps", vals: [false, false, false, true] }
+    ],
+    variants: [
+      { name: "LXi (1.0L 5MT / CNG)", highlights: "Dual Airbags, ABS+EBD, Front Power Windows, Central Locking, 341L Boot" },
+      { name: "VXi (1.0L 5MT / AGS / CNG)", highlights: "All 4 Power Windows, Electrically Adjustable ORVMs, SmartPlay Dock Audio, Hill Hold (AGS)" },
+      { name: "ZXi (1.2L 5MT / AGS)", highlights: "Powerful 1.2L 4-Cyl Engine, Steering Mounted Controls, Tachometer, Rear Defogger" },
+      { name: "ZXi+ (1.2L 5MT / AGS)", highlights: "7\" SmartPlay Studio Touchscreen, Alloy Wheels, Front Fog Lamps, Rear Wiper & Washer" }
+    ]
+  },
+  "CELERIO": {
+    tagline: "India's Most Fuel-Efficient Petrol Car • 26.68 km/l",
+    sub: "1.0L K10C DualJet ISS | First-in-Segment Hill Hold Assist | AGS",
+    specs: [
+      { label: "Engine", val: "1.0L K10C DualJet Dual VVT ISS" },
+      { label: "Mileage", val: "26.68 km/l Petrol | 34.43 km/kg CNG" },
+      { label: "Boot Space", val: "313L Segment-Leading Boot" },
+      { label: "Convenience", val: "Idle Start-Stop, Push Start, AGS" }
+    ],
+    usps: [
+      { title: "26.68 km/l Highest Petrol Mileage", desc: "DualJet Dual VVT engine with Idle Start-Stop technology maximizes every drop of fuel." },
+      { title: "3D Organic Sculpted Modern Styling", desc: "Stylish exterior with 15-inch Urbane Black alloy wheels and spacious cabin." },
+      { title: "Hill Hold Assist in AGS Variants", desc: "Prevents rollback on flyovers and slopes in bumper-to-bumper traffic." },
+      { title: "313-Litre Spacious Boot", desc: "40% larger boot than previous generation for effortless family trips." }
+    ],
+    tamilPitch: [
+      "இந்தியாவிலேயே அதிக மைலேஜ் தரும் பெட்ரோல் கார்களில் முதன்மையானது Celerio (26.68 km/l Petrol & 34.43 km/kg CNG).",
+      "Idle Start-Stop தொழில்நுட்பம் உள்ளதால் சிக்னல்களில் நிற்கும்போது எரிபொருள் வீணாகாமல் தானாகவே சேமிக்கப்படும்.",
+      "AGS ஆட்டோமேட்டிக் மாடலில் Hill Hold வசதி இருப்பதால் மேம்பாலங்களில் வண்டி பின்னோக்கி நகராமல் பாதுகாப்பாகச் செல்லும்.",
+      "313 லிட்டர் பெரிய பூட் ஸ்பேஸ் மற்றும் நவீன 7-இன்ச் டச்ஸ்கிரீன் வசதியுடன் பட்ஜெட்டிற்கு ஏற்ற பிரீமியம் ஹேட்ச்பேக்."
+    ],
+    colors: [
+      { name: "Speedy Blue", hex: "#1D4ED8" },
+      { name: "Caffeine Brown", hex: "#5C4033" },
+      { name: "Solid Fire Red", hex: "#DC2626" },
+      { name: "Arctic White", hex: "#F8FAFC" },
+      { name: "Glistening Grey", hex: "#475569" },
+      { name: "Silky Silver", hex: "#CBD5E1" }
+    ],
+    bodyStyle: "hatchback",
+    trimColumns: ["LXi", "VXi / VXi AGS / VXi CNG", "ZXi / ZXi AGS", "ZXi+ / ZXi+ AGS"],
+    featureMatrix: [
+      { name: "Dual Airbags, ABS & Idle Start-Stop", vals: [true, true, true, true] },
+      { name: "All 4 Power Windows & 60:40 Split", vals: [false, true, true, true] },
+      { name: "SmartPlay Audio & Steering Ctrl", vals: [false, false, true, true] },
+      { name: "Rear Wiper, Washer & Defogger", vals: [false, false, true, true] },
+      { name: "7\" SmartPlay Studio Touchscreen", vals: [false, false, false, true] },
+      { name: "Push Start/Stop & 15\" Black Alloys", vals: [false, false, false, true] }
+    ],
+    variants: [
+      { name: "LXi (5MT)", highlights: "Dual Airbags, ABS+EBD, Idle Start-Stop, Reverse Parking Sensors" },
+      { name: "VXi (5MT / AGS / CNG)", highlights: "All 4 Power Windows, Central Locking, 60:40 Split Rear Seat, Hill Hold (AGS)" },
+      { name: "ZXi (5MT / AGS)", highlights: "SmartPlay Studio Audio, Steering Controls, Rear Wiper & Defogger, Keyless Entry" },
+      { name: "ZXi+ (5MT / AGS)", highlights: "7\" SmartPlay Studio Touchscreen, Push Start/Stop, 15\" Black Alloy Wheels, Fog Lamps" }
+    ]
+  },
+  "S-PRESSO": {
+    tagline: "Live It Up • Mini-SUV Stance & 180mm Ground Clearance",
+    sub: "1.0L K10C DualJet ISS | High Seating Position | 25.30 km/l",
+    specs: [
+      { label: "Engine", val: "1.0L K10C DualJet Petrol / S-CNG" },
+      { label: "Mileage", val: "25.30 km/l Petrol | 32.73 km/kg CNG" },
+      { label: "Clearance", val: "180mm High SUV Ground Clearance" },
+      { label: "Turning Radius", val: "4.5m Ultra-Tight City Agility" }
+    ],
+    usps: [
+      { title: "Commanding SUV-Like High Seating", desc: "Clear all-round road visibility with 180mm ground clearance for rough roads." },
+      { title: "4.5m Best-in-Class Turning Radius", desc: "Effortless U-turns and easy parking in narrow streets." },
+      { title: "25.30 km/l Petrol & 32.73 km/kg CNG", desc: "Pocket-friendly ownership with low EMI and high fuel savings." },
+      { title: "Dynamic Center Console with SmartPlay", desc: "Youthful digital speedometer with 7\" touchscreen infotainment." }
+    ],
+    tamilPitch: [
+      "குறைந்த பட்ஜெட்டில் SUV போன்ற உயரமான இருக்கை மற்றும் 180mm கிரவுண்ட் கிளியரன்ஸ் கொண்ட ஒரே கார் S-Presso.",
+      "4.5 மீட்டர் Turning Radius இருப்பதால் குறுகிய தெருக்களிலும் நெரிசலான சிட்டி டிராபிக்கிலும் மிக எளிதாகத் திருப்பலாம்.",
+      "பெட்ரோலில் 25.30 km/l மற்றும் CNG-யில் 32.73 km/kg மைலேஜ் தருவதால் பைக் செலவிற்கு இணையாகக் காரில் பயணிக்கலாம்.",
+      "முதல் முறையாக கார் வாங்குபவர்களுக்கு மிகச் சிறந்த தேர்வாகும்."
+    ],
+    colors: [
+      { name: "Solid Sizzle Orange", hex: "#EA580C" },
+      { name: "Pearl Starry Blue", hex: "#1E40AF" },
+      { name: "Solid Fire Red", hex: "#DC2626" },
+      { name: "Solid White", hex: "#F8FAFC" },
+      { name: "Metallic Granite Grey", hex: "#475569" },
+      { name: "Metallic Silky Silver", hex: "#CBD5E1" }
+    ],
+    bodyStyle: "suv",
+    trimColumns: ["STD", "LXi / LXi CNG", "VXi / VXi AGS / VXi CNG", "VXi+ / VXi+ AGS"],
+    featureMatrix: [
+      { name: "Dual Airbags, ABS & 180mm Clearance", vals: [true, true, true, true] },
+      { name: "Air Conditioner & Power Steering", vals: [false, true, true, true] },
+      { name: "Front Power Windows & Central Lock", vals: [false, false, true, true] },
+      { name: "SmartPlay Audio System", vals: [false, false, true, true] },
+      { name: "7\" SmartPlay Studio Touchscreen", vals: [false, false, false, true] },
+      { name: "Steering Controls & Elec ORVMs", vals: [false, false, false, true] }
+    ],
+    variants: [
+      { name: "STD (5MT)", highlights: "Dual Airbags, ABS+EBD, Digital Speedometer, High Ground Clearance" },
+      { name: "LXi (5MT / CNG)", highlights: "Air Conditioner with Heater, Power Steering, Front Sunvisors" },
+      { name: "VXi (5MT / AGS / CNG)", highlights: "SmartPlay Dock Audio, Front Power Windows, Central Locking, Body Colored Bumpers" },
+      { name: "VXi+ (5MT / AGS)", highlights: "7\" SmartPlay Studio Touchscreen, Steering Mounted Controls, Electrically Adjustable ORVMs" }
+    ]
+  },
+  "ALTO K10": {
+    tagline: "Chal Padi • India's Most Trusted Entry Hatchback",
+    sub: "1.0L K10C DualJet | 24.90 km/l Petrol | 33.85 km/kg S-CNG",
+    specs: [
+      { label: "Engine", val: "1.0L K10C DualJet Petrol / S-CNG" },
+      { label: "Mileage", val: "24.90 km/l Petrol | 33.85 km/kg CNG" },
+      { label: "Transmission", val: "5-Speed MT & Auto Gear Shift (AGS)" },
+      { label: "Safety", val: "Dual Airbags, ABS+EBD, ESP, HEARTECT" }
+    ],
+    usps: [
+      { title: "Proven 1.0L K-Series Peppy Engine", desc: "Reliable, zippy performance with 24.90 km/l petrol & 33.85 km/kg CNG efficiency." },
+      { title: "Affordable AGS Automatic Option", desc: "Most accessible automatic car in India for stress-free city driving." },
+      { title: "SmartPlay Studio 7\" Touchscreen", desc: "Apple CarPlay & Android Auto with 4-speaker surround sound in VXi+." },
+      { title: "Unmatched Affordability & Resale", desc: "Lowest total cost of ownership with nationwide Maruti service support." }
+    ],
+    tamilPitch: [
+      "இந்தியக் குடும்பங்களின் முதல் கார் கனவை நனவாக்கும் நம்பகமான மாடல் Alto K10.",
+      "பெட்ரோலில் 24.90 km/l மற்றும் CNG-யில் 33.85 km/kg மைலேஜ் கிடைப்பதால் மாத பட்ஜெட்டிற்கு மிகவும் சிக்கனமானது.",
+      "குறைந்த விலையில் ஆட்டோமேட்டிக் (AGS) கியர்பாக்ஸ் வசதி இருப்பதால் புதிய டிரைவர்களும் எளிதாக ஓட்டலாம்.",
+      "எந்த ஊருக்குச் சென்றாலும் உடனடி சர்வீஸ் மற்றும் அதிக மறுவிற்பனை மதிப்பு (Resale Value) கொண்டது."
+    ],
+    colors: [
+      { name: "Speedy Blue", hex: "#1D4ED8" },
+      { name: "Earth Gold", hex: "#B45309" },
+      { name: "Sizzling Red", hex: "#DC2626" },
+      { name: "Solid White", hex: "#F8FAFC" },
+      { name: "Granite Grey", hex: "#475569" },
+      { name: "Silky Silver", hex: "#CBD5E1" }
+    ],
+    bodyStyle: "hatchback",
+    trimColumns: ["STD", "LXi / LXi CNG", "VXi / VXi AGS / VXi CNG", "VXi+ / VXi+ AGS"],
+    featureMatrix: [
+      { name: "Dual Airbags, ABS+EBD & Sensors", vals: [true, true, true, true] },
+      { name: "Air Conditioner & Power Steering", vals: [false, true, true, true] },
+      { name: "Front Power Windows & Central Lock", vals: [false, false, true, true] },
+      { name: "SmartPlay Dock Audio & 2 Speakers", vals: [false, false, true, false] },
+      { name: "7\" SmartPlay Studio & 4 Speakers", vals: [false, false, false, true] },
+      { name: "Steering Mounted Audio Controls", vals: [false, false, false, true] }
+    ],
+    variants: [
+      { name: "STD (5MT)", highlights: "Dual Airbags, ABS+EBD, Reverse Parking Sensors, HEARTECT Platform" },
+      { name: "LXi (5MT / CNG)", highlights: "Air Conditioner, Power Steering, Front Cabin Lamp" },
+      { name: "VXi (5MT / AGS / CNG)", highlights: "SmartPlay Dock Audio, Front Power Windows, Central Locking, Roof Antenna" },
+      { name: "VXi+ (5MT / AGS)", highlights: "7\" SmartPlay Studio Touchscreen, Steering Controls, 4 Speakers, Silver Accent Inside" }
+    ]
+  },
+  "EECO": {
+    tagline: "Super Comfort • 5 & 7 Seater Family & Business Van",
+    sub: "1.2L K-Series DualJet | 26.78 km/kg S-CNG | 540L Cargo Space",
+    specs: [
+      { label: "Engine", val: "1.2L K12N DualJet Petrol / S-CNG" },
+      { label: "Mileage", val: "19.71 km/l Petrol | 26.78 km/kg CNG" },
+      { label: "Seating", val: "5-Seater AC/Non-AC & 7-Seater Options" },
+      { label: "Utility", val: "Sliding Doors, Flat Cargo Floor, 540L Boot" }
+    ],
+    usps: [
+      { title: "More Power + 25% Higher Fuel Efficiency", desc: "Advanced 1.2L K-Series engine delivers 80.76 PS power and 26.78 km/kg CNG mileage." },
+      { title: "Dual Purpose: Family + Business", desc: "Wide sliding doors and flat cargo floor ideal for both large families and business deliveries." },
+      { title: "Reclining Front Seats & Cabin Air Filter", desc: "Enhanced driver comfort with digital cluster and illuminated hazard switch." },
+      { title: "11+ Safety Features Standard", desc: "Dual airbags, ABS with EBD, reverse parking sensors, and engine immobilizer." }
+    ],
+    tamilPitch: [
+      "குடும்பப் பயன்பாடு மற்றும் வியாபாரம் ஆகிய இரண்டிற்கும் ஒரே நேரத்தில் பயன்படும் மிகச் சிறந்த வாகனம் Eeco.",
+      "1.2 லிட்டர் K-Series இன்ஜின் மூலம் அதிக பவரும், CNG மாடலில் 26.78 km/kg மைலேஜும் கிடைக்கிறது.",
+      "அகலமான ஸ்லைடிங் கதவுகள் (Sliding Doors) இருப்பதால் எளிதாக ஏறி இறங்கவும், சரக்குகளை ஏற்றவும் வசதியாக இருக்கும்.",
+      "குறைந்த முதலீட்டில் அதிக வருமானம் ஈட்டித் தரும் நம்பகமான வாகனம்."
+    ],
+    colors: [
+      { name: "Metallic Brisk Blue", hex: "#1E40AF" },
+      { name: "Solid White", hex: "#F8FAFC" },
+      { name: "Metallic Glistening Grey", hex: "#475569" },
+      { name: "Metallic Silky Silver", hex: "#CBD5E1" },
+      { name: "Pearl Midnight Black", hex: "#0F172A" }
+    ],
+    bodyStyle: "mpv",
+    trimColumns: ["5 STR STD", "7 STR STD", "5 STR AC / AC CNG"],
+    featureMatrix: [
+      { name: "Dual Airbags, ABS+EBD & Sensors", vals: [true, true, true] },
+      { name: "1.2L K12N Engine & Sliding Doors", vals: [true, true, true] },
+      { name: "5-Seater + 540L Large Cargo Boot", vals: [true, false, true] },
+      { name: "7-Seater Family Layout", vals: [false, true, false] },
+      { name: "Factory Air Conditioner & Heater", vals: [false, false, true] }
+    ],
+    variants: [
+      { name: "5 STR STD (Petrol)", highlights: "Dual Airbags, ABS+EBD, Digital Speedometer, Reclining Front Seats, 540L Boot" },
+      { name: "7 STR STD (Petrol)", highlights: "7-Seater Layout, Dual Airbags, ABS+EBD, Sliding Doors" },
+      { name: "5 STR AC (Petrol / CNG)", highlights: "Factory-Fitted Air Conditioner & Heater, 26.78 km/kg CNG Option" }
+    ]
+  }
+};
+
+// ==================== COMPETITOR COMPARISON MATRIX ====================
+const COMPARISONS = [
+  {
+    id: "dzire_aura",
+    arenaModel: "DAZZLING NEW DZIRE",
+    rivalName: "Hyundai Aura",
+    otherRivals: ["Honda Amaze", "Tata Tigor"],
+    title: "Dazzling New Dzire vs Hyundai Aura",
+    arenaName: "New Dzire",
+    rows: [
+      ["1. Safety Rating & Airbags", "5-Star GNCAP | 6 Airbags & ESP Std", "2-Star GNCAP | 6 Airbags"],
+      ["2. Petrol Mileage (ARAI)", "24.79 – 25.71 km/l (Best-in-Class)", "17.0 – 20.5 km/l"],
+      ["3. Factory S-CNG Mileage", "33.73 km/kg (Highest Sedan CNG)", "28.4 km/kg"],
+      ["4. Sunroof & 360° Camera", "Electric Sunroof + 360° HD Camera", "Not Available"],
+      ["5. Touchscreen & Connectivity", "9\" SmartPlay Pro+ Wireless CarPlay", "8\" Wired Touchscreen"],
+      ["6. Engine & Refinement", "1.2L Z-Series High-Torque Dual VVT", "1.2L Kappa 4-Cyl"],
+      ["7. Rear Cabin & Boot Space", "382L Boot + Rear AC & Fast Charging", "402L Boot + Rear AC"],
+      ["8. Service Cost & Resale", "Lowest Maintenance & #1 Sedan Resale", "Higher Spares & Moderate Resale"]
+    ],
+    tamilNotes: [
+      "பாதுகாப்பில் புதிய Dzire 5-Star GNCAP ரேட்டிங் பெற்றுள்ளது; ஆனால் Hyundai Aura 2-Star மட்டுமே.",
+      "மைலேஜில் Dzire பெட்ரோலில் லிட்டருக்கு 5 கி.மீ கூடுதலாகவும் (25.71 km/l), CNG-யில் கிலோவுக்கு 5 கி.மீ கூடுதலாகவும் (33.73 km/kg) தருகிறது.",
+      "Aura காரில் இல்லாத Electric Sunroof, 360 டிகிரி கேமரா மற்றும் பெரிய 9-இன்ச் வயர்லெஸ் டச்ஸ்கிரீன் Dzire-ல் உள்ளது.",
+      "5 வருட பராமரிப்புச் செலவு மற்றும் மறுவிற்பனை விலையில் Dzire எப்போதும் முதலிடத்தில் உள்ளது."
+    ]
+  },
+  {
+    id: "dzire_amaze",
+    arenaModel: "DAZZLING NEW DZIRE",
+    rivalName: "Honda Amaze",
+    otherRivals: ["Hyundai Aura", "Tata Tigor"],
+    title: "Dazzling New Dzire vs Honda Amaze",
+    arenaName: "New Dzire",
+    rows: [
+      ["1. Starting Price Advantage", "Starts ₹1.20L More Affordable", "Higher Starting Price"],
+      ["2. Safety Rating & Airbags", "5-Star GNCAP | 6 Airbags & ESP Std", "6 Airbags + ADAS (Top Trim)"],
+      ["3. Petrol Mileage (ARAI)", "24.79 – 25.71 km/l", "18.65 – 19.46 km/l"],
+      ["4. Factory S-CNG Option", "Available (33.73 km/kg)", "Not Available"],
+      ["5. Sunroof & 360° Camera", "Electric Sunroof + 360° HD Camera", "No Sunroof / No 360° Cam"],
+      ["6. Infotainment & Wireless", "9\" SmartPlay Pro+ + Wireless Charger", "8\" Screen"],
+      ["7. Service Network Reach", "4,500+ Workshops Across India", "Limited Tier-2/3 Reach"],
+      ["8. 5-Yr Maintenance & Resale", "Segment Benchmark Resale Value", "Moderate Resale Value"]
+    ],
+    tamilNotes: [
+      "Honda Amaze காரில் கம்பெனி ஃபிட்டட் CNG ஆப்ஷன் கிடையாது; Dzire-ல் 33.73 km/kg மைலேஜ் தரும் S-CNG உள்ளது.",
+      "பெட்ரோல் மாடலிலும் Amaze-ஐ விட Dzire லிட்டருக்கு 6 கி.மீ கூடுதல் மைலேஜ் தருவதால் ஆண்டுக்கு ₹30,000 வரை மிச்சமாகும்.",
+      "வேலூர் மற்றும் சுற்றுவட்டார நகரங்களில் Maruti சர்வீஸ் சென்டர்கள் மற்றும் உதிரிபாகங்கள் மிக எளிதாகக் கிடைக்கும்."
+    ]
+  },
+  {
+    id: "swift_nios",
+    arenaModel: "SWIFT",
+    rivalName: "Hyundai Grand i10 Nios",
+    otherRivals: ["Tata Tiago", "Tata Altroz"],
+    title: "All-New Swift vs Hyundai Grand i10 Nios",
+    arenaName: "All-New Swift",
+    rows: [
+      ["1. Petrol Mileage (ARAI)", "24.80 – 25.75 km/l (Segment #1)", "18.0 – 20.7 km/l"],
+      ["2. Factory S-CNG Mileage", "32.85 km/kg", "27.0 km/kg"],
+      ["3. Standard Safety Suite", "6 Airbags, ESP & Hill Hold Std", "6 Airbags, ESP (Higher Trims)"],
+      ["4. Infotainment & Audio", "9\" SmartPlay Pro+ + Arkamys Sound", "8\" Wired Touchscreen"],
+      ["5. Wireless Convenience", "Wireless CarPlay/Auto + Phone Charger", "Wired CarPlay/Auto"],
+      ["6. Driving & Handling", "Sporty Agile Chassis & 4.8m Turning", "Soft City Suspension"],
+      ["7. Rear Comfort & Charging", "Rear AC Vents + Dual Fast USB Ports", "Rear AC Vents"],
+      ["8. Resale & Service Cost", "#1 Hatchback Resale in India", "Higher Service Cost"]
+    ],
+    tamilNotes: [
+      "Z-Series இன்ஜின் மூலம் புதிய Swift பெட்ரோலில் 25.75 km/l மைலேஜ் தருகிறது — Nios-ஐ விட சுமார் 5 km/l அதிகம்.",
+      "Swift-ல் 9-இன்ச் வயர்லெஸ் டச்ஸ்கிரீன் மற்றும் Arkamys சவுண்ட் சிஸ்டம் உள்ளது.",
+      "இளைஞர்களுக்கான ஸ்போர்ட்டி தோற்றம் மற்றும் அதிக ரீசேல் மதிப்பில் Swift நிகரற்றது."
+    ]
+  },
+  {
+    id: "brezza_nexon",
+    arenaModel: "BREZZA",
+    rivalName: "Tata Nexon",
+    otherRivals: ["Hyundai Venue", "Kia Sonet"],
+    title: "Brezza vs Tata Nexon",
+    arenaName: "Maruti Brezza",
+    rows: [
+      ["1. Engine Refinement", "1.5L 4-Cyl Smooth K15C Smart Hybrid", "1.2L 3-Cyl Turbo (More Vibration)"],
+      ["2. Automatic Transmission", "6-Speed Torque Converter AT + Paddle", "6-Speed AMT / 7-Speed DCA"],
+      ["3. Petrol & CNG Mileage", "19.89 km/l Petrol | 25.51 km/kg CNG", "17.44 km/l Petrol | 24.0 CNG"],
+      ["4. Head-Up Display (HUD)", "Yes (Segment Exclusive Cockpit Tech)", "Not Available"],
+      ["5. Camera & Infotainment", "360° HD View Camera + 9\" Pro+ Screen", "360° Camera + 10.25\" Screen"],
+      ["6. Sunroof & Ground Clearance", "Electric Sunroof + 198mm Clearance", "Electric Sunroof + 208mm"],
+      ["7. Electronics Reliability", "Zero-Glitch Proven Suzuki Tech", "Frequent Screen/Sensor Glitches"],
+      ["8. Service & Resale Value", "Fastest Service & Highest SUV Resale", "Longer Service Wait & Lower Resale"]
+    ],
+    tamilNotes: [
+      "Brezza-வில் 1.5 லிட்டர் 4-சிலிண்டர் இன்ஜின் இருப்பதால் சத்தமும் அதிர்வும் இல்லாமல் மிக ஸ்மூத்தாக இயங்கும்.",
+      "Brezza-வின் 6-Speed Torque Converter ஆட்டோமேட்டிக் கியர்பாக்ஸ் டிராபிக்கில் மிகச் சிறப்பாகச் செயல்படும்.",
+      "Head-Up Display (HUD) வசதி மற்றும் குறைந்த சர்வீஸ் செலவு Brezza-வின் மிகப் பெரிய பலம்."
+    ]
+  },
+  {
+    id: "ertiga_carens",
+    arenaModel: "ERTIGA",
+    rivalName: "Kia Carens",
+    otherRivals: ["Toyota Rumion", "Mahindra Bolero Neo"],
+    title: "Ertiga vs Kia Carens",
+    arenaName: "Maruti Ertiga",
+    rows: [
+      ["1. Purchase Price Advantage", "₹1.80L – ₹5.00L More Affordable", "Much Higher Entry & Top Price"],
+      ["2. Petrol Mileage (ARAI)", "20.51 km/l (Smart Hybrid Tech)", "15.7 – 16.5 km/l"],
+      ["3. Factory S-CNG Option", "Available (26.11 km/kg)", "Not Available"],
+      ["4. Automatic Gearbox", "6-Speed Torque Converter AT + Paddle", "iMT / DCT / 6AT (Costly)"],
+      ["5. 2nd & 3rd Row Cooling", "Roof-Mounted Dedicated Rear AC", "Roof-Mounted Rear AC"],
+      ["6. Seating & Practicality", "One-Touch Recline + Air-Cooled Cups", "Good 3rd Row Space"],
+      ["7. Spare Parts & Maintenance", "Lowest Service Cost in 7-Seaters", "Expensive Spares & Body Parts"],
+      ["8. Resale & Fleet Trust", "India's #1 MPV Resale Value", "Moderate Resale Demand"]
+    ],
+    tamilNotes: [
+      "Kia Carens-ஐ விட Ertiga ஆரம்ப விலையிலேயே சுமார் ₹1.8 லட்சம் வரை குறைவு மற்றும் S-CNG (26.11 km/kg) வசதியும் உள்ளது.",
+      "பெட்ரோல் மாடலிலும் Smart Hybrid மூலம் 20.51 km/l மைலேஜ் தருவதால் குடும்பச் செலவு குறையும்.",
+      "உதிரிபாகங்கள் விலை மற்றும் மறுவிற்பனை மதிப்பில் Ertiga இந்தியாவின் நம்பர் 1 7-சீட்டர் கார்."
+    ]
+  },
+  {
+    id: "wagonr_tiago",
+    arenaModel: "WAGON-R",
+    rivalName: "Tata Tiago",
+    otherRivals: ["Hyundai Grand i10 Nios", "Maruti Celerio"],
+    title: "Wagon-R vs Tata Tiago",
+    arenaName: "Maruti Wagon-R",
+    rows: [
+      ["1. Cabin & Entry Comfort", "Tall-Boy Easy Ingress/Egress for Elders", "Low-Slung Hatchback Stance"],
+      ["2. Luggage Boot Space", "341 Litres (100L Larger Boot)", "242 Litres"],
+      ["3. Petrol Mileage (ARAI)", "25.19 km/l (Idle Start-Stop)", "20.09 km/l"],
+      ["4. Factory S-CNG Mileage", "34.05 km/kg (Segment Leader)", "26.49 km/kg"],
+      ["5. Engine Refinement", "1.0L & Smooth 1.2L 4-Cylinder Option", "1.2L 3-Cylinder Engine Only"],
+      ["6. Automatic & Hill Hold", "5-Speed AGS with Hill Hold Assist", "5-Speed AMT"],
+      ["7. Infotainment & Controls", "7\" SmartPlay Studio + Steering Controls", "7\" Harman Touchscreen"],
+      ["8. Resale & Service Cost", "Unmatched Family Car Resale Value", "Lower Resale & Higher Spares"]
+    ],
+    tamilNotes: [
+      "Wagon-R காரில் 341 லிட்டர் பூட் ஸ்பேஸ் உள்ளது (Tiago-வில் 242 லிட்டர் மட்டுமே).",
+      "CNG மைலேஜில் Wagon-R 34.05 km/kg தருவதால் Tiago-வை விட கிலோவுக்கு 7.5 கி.மீ அதிகம் ஓடும்.",
+      "உயரமான Tall-Boy வடிவமைப்பால் வயதானவர்கள் ஏறி இறங்க மிகவும் வசதியானது."
+    ]
+  }
+];
+
+// ==================== APPLICATION STATE ====================
+let priceListData = [...FALLBACK_PRICE_LIST];
+let stockData = [...FALLBACK_STOCK];
+let customerHistory = JSON.parse(localStorage.getItem("gc_customer_history") || "[]");
+let execProfile = JSON.parse(localStorage.getItem("gc_exec_profile") || '{"execName":"","execMobile":"","tlName":"","tlMobile":"","cmName":"","cmMobile":""}');
+let brandAssets = JSON.parse(localStorage.getItem("gc_brand_assets") || '{"msLogo":"","gcLogo":"","gcStamp":""}');
+let activeCustomerState = { name: "", mobile: "", address: "", lastModel: "DAZZLING NEW DZIRE" };
+let lastStockUpdatedTimestamp = localStorage.getItem("gc_stock_last_updated") || `${getTodayFormatted()} | 09:30 AM`;
+let pendingDeleteIndex = null;
+
+const QUOTE_ROWS_CONFIG = [
+  { key: "exShowroom", label: "Ex-Showroom Cost", type: "add" },
+  { key: "insurance", label: "Insurance Zero Dep (3 Years TP, 1 Year OD)", type: "add" },
+  { key: "roadTax", label: "Lifetime Tax", type: "add" },
+  { key: "safetyRegn", label: "Road Safety Tax & Regn Fees", type: "add" },
+  { key: "tcs", label: "TCS 1%", type: "add" },
+  { key: "msp", label: "MSP+", type: "add" },
+  { key: "accessories", label: "Basic Accessories", type: "add" },
+  { key: "sosKit", label: "SOS KIT", type: "add" },
+  { key: "permit", label: "PROCEEDING & PERMIT", type: "add" },
+  { key: "autoCard", label: "Auto Card", type: "add" },
+  { key: "fastag", label: "Fastag", type: "add" },
+  { key: "consumerOffer", label: "Consumer Offer", type: "sub" },
+  { key: "corpOffer", label: "Corporate/Institution Offer", type: "sub" },
+  { key: "exchangeBonus", label: "Exchange Bonus", type: "sub" },
+  { key: "loanAmount", label: "LOAN AMOUNT", type: "sub" }
+];
+
+// ==================== INITIALIZATION ====================
+window.addEventListener("DOMContentLoaded", () => {
+  loadExecProfileUI();
+  applyBrandAssets();
+  updateHistoryBadge();
+  populateModelDropdowns();
+  populateKnowledgeModules();
+  renderStockFilters();
+  renderStockTable();
+  renderHistoryTable();
+  refreshAllQuoteLiveDisplays();
+  syncGoogleSheet(false);
+});
+
+// ==================== TOAST NOTIFICATION ====================
+let toastTimeout = null;
+function showToast(msg) {
+  const el = document.getElementById("toastBox");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.remove("opacity-0");
+  el.classList.add("opacity-100");
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => {
+    el.classList.remove("opacity-100");
+    el.classList.add("opacity-0");
+  }, 2600);
+}
+
+// ==================== CUSTOMER DETAILS LIVE SYNC ACROSS ALL MODULES ====================
+function autoExpandTextarea(el) {
+  if (!el) return;
+  el.style.height = "auto";
+  el.style.height = Math.max(44, el.scrollHeight) + "px";
+}
+
+function syncCustomerFields(sourcePrefix) {
+  const nameMap = { rq: "rqCustName", pi: "piCustName", bmc: "bmcCustName", cmp: "cmpCustName", eb: "ebCustName" };
+  const mobMap = { rq: "rqCustMobile", pi: "piCustMobile", bmc: "bmcCustMobile", cmp: "cmpCustMobile", eb: "ebCustMobile" };
+  const addrMap = { rq: "rqCustAddr", pi: "piCustAddr" };
+
+  if (nameMap[sourcePrefix]) {
+    const el = document.getElementById(nameMap[sourcePrefix]);
+    if (el) activeCustomerState.name = el.value;
+  }
+  if (mobMap[sourcePrefix]) {
+    const el = document.getElementById(mobMap[sourcePrefix]);
+    if (el) activeCustomerState.mobile = el.value;
+  }
+  if (addrMap[sourcePrefix]) {
+    const el = document.getElementById(addrMap[sourcePrefix]);
+    if (el) activeCustomerState.address = el.value;
+  }
+
+  applyCustomerStateToInputs(sourcePrefix);
+  refreshAllQuoteLiveDisplays();
+}
+
+function applyCustomerStateToInputs(skipPrefix = "") {
+  const nameMap = { rq: "rqCustName", pi: "piCustName", bmc: "bmcCustName", cmp: "cmpCustName", eb: "ebCustName" };
+  const mobMap = { rq: "rqCustMobile", pi: "piCustMobile", bmc: "bmcCustMobile", cmp: "cmpCustMobile", eb: "ebCustMobile" };
+  const addrMap = { rq: "rqCustAddr", pi: "piCustAddr" };
+
+  Object.entries(nameMap).forEach(([pfx, id]) => {
+    if (pfx === skipPrefix) return;
+    const el = document.getElementById(id);
+    if (el) el.value = activeCustomerState.name || "";
+  });
+  Object.entries(mobMap).forEach(([pfx, id]) => {
+    if (pfx === skipPrefix) return;
+    const el = document.getElementById(id);
+    if (el) el.value = activeCustomerState.mobile || "";
+  });
+  Object.entries(addrMap).forEach(([pfx, id]) => {
+    if (pfx === skipPrefix) return;
+    const el = document.getElementById(id);
+    if (el) {
+      el.value = activeCustomerState.address || "";
+      autoExpandTextarea(el);
+    }
+  });
+}
+
+// ==================== NAVIGATION (COMPACT HEADER IN SUB-PAGES) ====================
+function navigate(viewName) {
+  const views = ["home", "rough", "proforma", "bestcar", "comparison", "brochure", "stock", "about", "history"];
+  views.forEach(v => {
+    const el = document.getElementById("view-" + v);
+    if (el) el.classList.toggle("hidden", v !== viewName);
+  });
+
+  const isHome = viewName === "home";
+  const headerEl = document.getElementById("appMainHeader");
+  const logoBox = document.getElementById("headerLogoBox");
+  const logoSvg = document.getElementById("headerLogoSvg");
+  const titleEl = document.getElementById("headerTitleText");
+  const subEl = document.getElementById("headerSubText");
+  const syncBar = document.getElementById("headerSyncBar");
+  const homeBtn = document.getElementById("headerHomeBtn");
+
+  homeBtn.classList.toggle("hidden", isHome);
+  syncBar.classList.toggle("hidden", !isHome);
+  subEl.classList.toggle("hidden", !isHome);
+
+  if (isHome) {
+    headerEl.className = "navy-grad text-white px-3.5 pt-3 pb-3.5 rounded-b-2xl shadow-lg sticky top-0 z-40 transition-all";
+    logoBox.className = "shrink-0 bg-gradient-to-b from-blue-900 to-slate-950 border border-amber-400/70 rounded-xl p-1.5 shadow-md transition-all";
+    logoSvg.setAttribute("width", "76");
+    logoSvg.setAttribute("height", "34");
+    titleEl.className = "text-sm sm:text-base font-black tracking-tight leading-tight text-white truncate";
+  } else {
+    headerEl.className = "navy-grad text-white px-3 py-1.5 rounded-b-xl shadow-md sticky top-0 z-40 transition-all";
+    logoBox.className = "shrink-0 bg-gradient-to-b from-blue-900 to-slate-950 border border-amber-400/70 rounded-lg p-1 shadow-sm transition-all";
+    logoSvg.setAttribute("width", "48");
+    logoSvg.setAttribute("height", "22");
+    titleEl.className = "text-xs font-black tracking-tight leading-tight text-white truncate";
+  }
+
+  applyCustomerStateToInputs();
+  if (viewName === "comparison") syncComparisonPrimaryModelFromLastQuote();
+  if (viewName === "rough" || viewName === "proforma") refreshAllQuoteLiveDisplays();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ==================== BRAND LOGOS & STAMP UPLOADER ====================
+function uploadBrandAsset(key, inputEl) {
+  const file = inputEl.files && inputEl.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    brandAssets[key] = ev.target.result;
+    localStorage.setItem("gc_brand_assets", JSON.stringify(brandAssets));
+    applyBrandAssets();
+    showToast("Logo / Stamp Updated!");
+  };
+  reader.readAsDataURL(file);
+}
+
+function resetBrandAssets() {
+  brandAssets = { msLogo: "", gcLogo: "", gcStamp: "" };
+  localStorage.removeItem("gc_brand_assets");
+  applyBrandAssets();
+  showToast("Default Logos Restored");
+}
+
+function applyBrandAssets() {
+  if (brandAssets.msLogo) {
+    document.getElementById("piLeftLogoContainer").innerHTML = `<img src="${brandAssets.msLogo}" alt="Maruti Suzuki Arena" style="max-height:54px;max-width:124px;object-fit:contain;" />`;
+  }
+  if (brandAssets.gcLogo) {
+    document.getElementById("piRightLogoContainer").innerHTML = `<img src="${brandAssets.gcLogo}" alt="Ganesh Cars" style="max-height:54px;max-width:120px;object-fit:contain;" />`;
+  }
+  if (brandAssets.gcStamp) {
+    document.getElementById("piStampContainer").innerHTML = `<img src="${brandAssets.gcStamp}" alt="Ganesh Cars Round Stamp" style="width:92px;height:92px;object-fit:contain;" />`;
+  }
+}
+
+function getMobileForCurrentModule(prefix) {
+  const map = { rq: "rqCustMobile", pi: "piCustMobile", bmc: "bmcCustMobile", cmp: "cmpCustMobile", eb: "ebCustMobile" };
+  const raw = document.getElementById(map[prefix])?.value || activeCustomerState.mobile || "";
+  return raw.replace(/\D/g, "");
+}
+
+function getNameForCurrentModule(prefix) {
+  const map = { rq: "rqCustName", pi: "piCustName", bmc: "bmcCustName", cmp: "cmpCustName", eb: "ebCustName" };
+  return (document.getElementById(map[prefix])?.value || activeCustomerState.name || "Customer").trim();
+}
+
+// ==================== EXECUTIVE QUICK PROFILE ====================
+function toggleExecProfile() {
+  const form = document.getElementById("execProfileForm");
+  const icon = document.getElementById("execToggleIcon");
+  const isHidden = form.classList.contains("hidden");
+  form.classList.toggle("hidden");
+  icon.textContent = isHidden ? "Done ▲" : "Edit ▼";
+}
+
+function loadExecProfileUI() {
+  document.getElementById("profExecName").value = execProfile.execName || "";
+  document.getElementById("profExecMobile").value = execProfile.execMobile || "";
+  document.getElementById("profTlName").value = execProfile.tlName || "";
+  document.getElementById("profTlMobile").value = execProfile.tlMobile || "";
+  document.getElementById("profCmName").value = execProfile.cmName || "";
+  document.getElementById("profCmMobile").value = execProfile.cmMobile || "";
+  updateExecSummaryLabel();
+}
+
+function saveExecProfile() {
+  execProfile = {
+    execName: document.getElementById("profExecName").value.trim(),
+    execMobile: document.getElementById("profExecMobile").value.trim(),
+    tlName: document.getElementById("profTlName").value.trim(),
+    tlMobile: document.getElementById("profTlMobile").value.trim(),
+    cmName: document.getElementById("profCmName").value.trim(),
+    cmMobile: document.getElementById("profCmMobile").value.trim()
+  };
+  localStorage.setItem("gc_exec_profile", JSON.stringify(execProfile));
+  updateExecSummaryLabel();
+  refreshAllQuoteLiveDisplays();
+  renderBestMyCar();
+  renderComparison();
+  renderEBrochure();
+}
+
+function updateExecSummaryLabel() {
+  const el = document.getElementById("execSummaryLabel");
+  if (execProfile.execName) {
+    el.textContent = `${execProfile.execName}${execProfile.execMobile ? " • " + execProfile.execMobile : ""}`;
+  } else {
+    el.textContent = "Set Executive Profile (Tap Edit)";
+  }
+}
+
+// ==================== LIVE GOOGLE SHEET SYNC & CSV PARSER ====================
+function parseCSV(text) {
+  const rows = [];
+  let row = [], cell = "", inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i], next = text[i + 1];
+    if (ch === '"') {
+      if (inQuotes && next === '"') { cell += '"'; i++; }
+      else { inQuotes = !inQuotes; }
+    } else if (ch === ',' && !inQuotes) {
+      row.push(cell.trim()); cell = "";
+    } else if ((ch === '\n' || (ch === '\r' && next === '\n')) && !inQuotes) {
+      if (ch === '\r') i++;
+      row.push(cell.trim());
+      if (row.some(c => c !== "")) rows.push(row);
+      row = []; cell = "";
+    } else {
+      cell += ch;
+    }
+  }
+  if (cell.length > 0 || row.length > 0) {
+    row.push(cell.trim());
+    if (row.some(c => c !== "")) rows.push(row);
+  }
+  return rows;
+}
+
+function cleanNum(val) {
+  if (!val) return 0;
+  const num = parseFloat(String(val).replace(/[^0-9.-]/g, ""));
+  return isNaN(num) ? 0 : Math.round(num);
+}
+
+async function syncGoogleSheet(manual = false) {
+  const statusEl = document.getElementById("syncStatusText");
+  const timeEl = document.getElementById("syncTimeText");
+  const spinEl = document.getElementById("syncSpinner");
+  spinEl.classList.add("animate-spin");
+  statusEl.textContent = "● Syncing PRIC LIST & STOCK...";
+
+  try {
+    const [priceRes, stockRes] = await Promise.all([
+      fetch(PRICE_LIST_CSV_URL, { cache: "no-store" }),
+      fetch(STOCK_CSV_URL, { cache: "no-store" })
+    ]);
+
+    if (!priceRes.ok || !stockRes.ok) throw new Error("Fetch failed");
+
+    const priceCSV = await priceRes.text();
+    const stockCSV = await stockRes.text();
+
+    const pRows = parseCSV(priceCSV);
+    const parsedPrices = [];
+    for (let i = 1; i < pRows.length; i++) {
+      const r = pRows[i];
+      if (r.length < 6) continue;
+      const model = (r[0] || "").trim();
+      const variant = (r[1] || "").trim();
+      const exShowroom = cleanNum(r[3]);
+      if (!model || !variant || model.toUpperCase() === variant.toUpperCase() || exShowroom <= 0) continue;
+
+      parsedPrices.push({
+        model: model.toUpperCase(),
+        variant: variant,
+        colorType: (r[2] || "(M)").trim(),
+        exShowroom: exShowroom,
+        insurance: cleanNum(r[4]),
+        roadTax: cleanNum(r[5]),
+        safetyRegn: cleanNum(r[6]),
+        tcs: cleanNum(r[7]),
+        fastag: cleanNum(r[8]),
+        accessories: cleanNum(r[9]),
+        msp: cleanNum(r[10]),
+        sosKit: cleanNum(r[11]),
+        autoCard: cleanNum(r[12])
+      });
+    }
+
+    const sRows = parseCSV(stockCSV);
+    const parsedStock = [];
+    if (sRows.length > 1) {
+      let headerRowIndex = 0;
+      let idxMap = { MODEL: -1, VARIANT: -1, COLOR: -1, "Chassis No": -1, Display: -1, "Veh. Status": -1, Ageing: -1 };
+
+      for (let hIdx = 0; hIdx < Math.min(sRows.length, 10); hIdx++) {
+        const lower = sRows[hIdx].map(h => h.trim().toLowerCase());
+        if (lower.includes("model") && (lower.includes("variant") || lower.includes("varient"))) {
+          headerRowIndex = hIdx;
+          idxMap = {
+            MODEL: lower.findIndex(h => h === "model"),
+            VARIANT: lower.findIndex(h => h === "variant" || h === "varient"),
+            COLOR: lower.findIndex(h => h === "color" || h === "colour"),
+            "Chassis No": lower.findIndex(h => h === "chassis no" || h === "chassis_no"),
+            Display: lower.findIndex(h => h === "display"),
+            "Veh. Status": lower.findIndex(h => h === "veh. status" || h === "veh status"),
+            Ageing: lower.findIndex(h => h === "ageing")
+          };
+          break;
+        }
+      }
+
+      for (let i = headerRowIndex + 1; i < sRows.length; i++) {
+        const r = sRows[i];
+        const mVal = idxMap.MODEL >= 0 ? (r[idxMap.MODEL] || "").trim() : "";
+        const vVal = idxMap.VARIANT >= 0 ? (r[idxMap.VARIANT] || "").trim() : "";
+        if (!mVal && !vVal) continue;
+        parsedStock.push({
+          MODEL: mVal,
+          VARIANT: vVal,
+          COLOR: idxMap.COLOR >= 0 ? (r[idxMap.COLOR] || "").trim() : "",
+          "Chassis No": idxMap["Chassis No"] >= 0 ? (r[idxMap["Chassis No"]] || "").trim() : "",
+          Display: idxMap.Display >= 0 ? (r[idxMap.Display] || "").trim() : "",
+          "Veh. Status": idxMap["Veh. Status"] >= 0 ? (r[idxMap["Veh. Status"]] || "").trim() : "",
+          Ageing: idxMap.Ageing >= 0 ? (r[idxMap.Ageing] || "").trim() : ""
+        });
+      }
+    }
+
+    if (parsedPrices.length > 0) {
+      priceListData = parsedPrices;
+      localStorage.setItem("gc_cached_prices", JSON.stringify(parsedPrices));
+      populateModelDropdowns();
+      refreshAllQuoteLiveDisplays();
+    }
+    if (parsedStock.length > 0) {
+      stockData = parsedStock;
+      localStorage.setItem("gc_cached_stock", JSON.stringify(parsedStock));
+      const nowObj = new Date();
+      const stamp = `${getTodayFormatted()} | ${nowObj.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+      lastStockUpdatedTimestamp = stamp;
+      localStorage.setItem("gc_stock_last_updated", stamp);
+      renderStockFilters();
+      renderStockTable();
+    }
+
+    const tStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    statusEl.textContent = `● Live Synced (${priceListData.length} Variants, ${stockData.length} Stock)`;
+    timeEl.textContent = tStr;
+    updateStockLastUpdatedBadge();
+    if (manual) showToast("Google Sheet Synced Successfully!");
+  } catch (err) {
+    statusEl.textContent = `● Offline Ready (${priceListData.length} Variants, ${stockData.length} Stock)`;
+    timeEl.textContent = "Cached";
+    updateStockLastUpdatedBadge();
+    if (manual) showToast("Offline Mode: Using Cached Arena Data");
+  } finally {
+    spinEl.classList.remove("animate-spin");
+  }
+}
+
+function updateStockLastUpdatedBadge() {
+  const el = document.getElementById("stkLastUpdateText");
+  if (el) el.textContent = `Last Update: ${lastStockUpdatedTimestamp}`;
+}
+
+// ==================== MODULE 1 & 2: LIVE QUOTATION & PROFORMA ENGINE ====================
+function formatINR(num) {
+  return "₹" + Math.round(num || 0).toLocaleString("en-IN");
+}
+
+function getTodayFormatted() {
+  const d = new Date();
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const yyyy = d.getFullYear();
+  return `${dd}/${mm}/${yyyy}`;
+}
+
+function populateModelDropdowns() {
+  const models = [...new Set(priceListData.map(item => item.model))];
+  ["rq", "pi"].forEach(prefix => {
+    const modSel = document.getElementById(prefix + "Model");
+    const prev = modSel.value;
+    modSel.innerHTML = models.map(m => `<option value="${m}">${m}</option>`).join("");
+    if (prev && models.includes(prev)) modSel.value = prev;
+    buildCostInputs(prefix);
+    onModelChange(prefix, false);
+  });
+}
+
+function buildCostInputs(prefix) {
+  const container = document.getElementById(prefix + "CostInputs");
+  if (!container || container.children.length > 0) return;
+  container.innerHTML = QUOTE_ROWS_CONFIG.map(row => `
+    <div class="${row.type === 'sub' ? 'bg-rose-50/70 border-rose-200' : 'bg-slate-50 border-slate-200'} border rounded-lg p-1.5">
+      <label class="block text-[9.5px] font-bold ${row.type === 'sub' ? 'text-rose-800' : 'text-slate-600'} truncate">${row.label} ${row.type === 'sub' ? '(-)' : ''}</label>
+      <input type="number" id="${prefix}_${row.key}" value="0" oninput="updateLiveCardOnly('${prefix}')" class="w-full bg-white border border-slate-300 rounded px-2 py-1 text-xs font-extrabold text-slate-900 mt-0.5" />
+    </div>
+  `).join("");
+}
+
+function onModelChange(prefix, shouldRefresh = true) {
+  const model = document.getElementById(prefix + "Model").value;
+  activeCustomerState.lastModel = model;
+  const variants = priceListData.filter(item => item.model === model);
+  const varSel = document.getElementById(prefix + "Variant");
+  varSel.innerHTML = variants.map((v, idx) => `<option value="${idx}">${v.variant} ${v.colorType}</option>`).join("");
+  onVariantChange(prefix, shouldRefresh);
+}
+
+function onVariantChange(prefix, shouldRefresh = true) {
+  const model = document.getElementById(prefix + "Model").value;
+  activeCustomerState.lastModel = model;
+  const variants = priceListData.filter(item => item.model === model);
+  const idx = parseInt(document.getElementById(prefix + "Variant").value || "0", 10);
+  const item = variants[idx];
+  if (!item) return;
+
+  document.getElementById(`${prefix}_exShowroom`).value = item.exShowroom || 0;
+  document.getElementById(`${prefix}_insurance`).value = item.insurance || 0;
+  document.getElementById(`${prefix}_roadTax`).value = item.roadTax || 0;
+  document.getElementById(`${prefix}_safetyRegn`).value = item.safetyRegn || 0;
+  document.getElementById(`${prefix}_tcs`).value = item.tcs || 0;
+  document.getElementById(`${prefix}_msp`).value = item.msp || 0;
+  document.getElementById(`${prefix}_accessories`).value = item.accessories || 0;
+  document.getElementById(`${prefix}_sosKit`).value = item.sosKit || 0;
+  document.getElementById(`${prefix}_permit`).value = 0;
+  document.getElementById(`${prefix}_autoCard`).value = item.autoCard || 0;
+  document.getElementById(`${prefix}_fastag`).value = item.fastag || 0;
+  document.getElementById(`${prefix}_consumerOffer`).value = 0;
+  document.getElementById(`${prefix}_corpOffer`).value = 0;
+  document.getElementById(`${prefix}_exchangeBonus`).value = 0;
+  document.getElementById(`${prefix}_loanAmount`).value = 0;
+
+  if (shouldRefresh) updateLiveCardOnly(prefix);
+}
+
+function refreshAllQuoteLiveDisplays() {
+  updateLiveCardOnly("rq");
+  updateLiveCardOnly("pi");
+}
+
+function updateLiveCardOnly(prefix) {
+  const model = document.getElementById(prefix + "Model")?.value || "";
+  const variants = priceListData.filter(item => item.model === model);
+  const idx = parseInt(document.getElementById(prefix + "Variant")?.value || "0", 10);
+  const vObj = variants[idx];
+  const variantFull = vObj ? `${vObj.variant} ${vObj.colorType}` : "";
+
+  const vals = {};
+  let totalOnRoad = 0;
+  let totalDeductions = 0;
+  QUOTE_ROWS_CONFIG.forEach(r => {
+    const v = parseFloat(document.getElementById(`${prefix}_${r.key}`)?.value || "0") || 0;
+    vals[r.key] = v;
+    if (r.type === "add") totalOnRoad += v;
+    else totalDeductions += v;
+  });
+  const netOnRoad = Math.max(0, totalOnRoad - totalDeductions);
+  const todayStr = getTodayFormatted();
+
+  const fmtPlain = (n) => Math.round(n || 0).toLocaleString("en-IN");
+  const fmtRawOrBlank = (n) => (n && n > 0 ? Math.round(n).toLocaleString("en-IN") : "");
+
+  const rowsHTML = `
+    <div class="pi-flex-row"><div class="pi-col-l">Ex-Showroom Cost</div><div class="pi-col-r">${Math.round(vals.exShowroom || 0)}</div></div>
+    <div class="pi-flex-row"><div class="pi-col-l">Insurance Zero Dep (3 Years TP, 1 Year OD)</div><div class="pi-col-r">${Math.round(vals.insurance || 0)}</div></div>
+    <div class="pi-flex-row"><div class="pi-col-l">Lifetime Tax</div><div class="pi-col-r">${Math.round(vals.roadTax || 0)}</div></div>
+    <div class="pi-flex-row"><div class="pi-col-l">Road Safty Tax &amp; Regn Fees</div><div class="pi-col-r">${Math.round(vals.safetyRegn || 0)}</div></div>
+    <div class="pi-flex-row"><div class="pi-col-l">TCS 1%</div><div class="pi-col-r">${Math.round(vals.tcs || 0)}</div></div>
+    <div class="pi-flex-row"><div class="pi-col-l">MSP+</div><div class="pi-col-r">${Math.round(vals.msp || 0)}</div></div>
+    <div class="pi-flex-row"><div class="pi-col-l">Basic Accessories</div><div class="pi-col-r">${fmtPlain(vals.accessories)}</div></div>
+    <div class="pi-flex-row"><div class="pi-col-l">SOS KIT</div><div class="pi-col-r">${Math.round(vals.sosKit || 0)}</div></div>
+    <div class="pi-flex-row"><div class="pi-col-l">PROCEEDING &amp; PERMIT</div><div class="pi-col-r">${fmtRawOrBlank(vals.permit)}</div></div>
+    <div class="pi-flex-row"><div class="pi-col-l">Auto Card</div><div class="pi-col-r">${Math.round(vals.autoCard || 0)}</div></div>
+    <div class="pi-flex-row"><div class="pi-col-l">Fastag</div><div class="pi-col-r">${Math.round(vals.fastag || 0)}</div></div>
+    <div class="pi-flex-row pi-row-peach"><div class="pi-col-l">Toal Onroad price</div><div class="pi-col-r">${fmtPlain(totalOnRoad)}</div></div>
+    <div class="pi-flex-row"><div class="pi-col-l">Consumer Offer</div><div class="pi-col-r">${fmtRawOrBlank(vals.consumerOffer)}</div></div>
+    <div class="pi-flex-row"><div class="pi-col-l">Corporate/Institution Offer</div><div class="pi-col-r">${fmtRawOrBlank(vals.corpOffer)}</div></div>
+    <div class="pi-flex-row"><div class="pi-col-l">Exchange Bonus</div><div class="pi-col-r">${fmtRawOrBlank(vals.exchangeBonus)}</div></div>
+    <div class="pi-flex-row"><div class="pi-col-l">LOAN AMOUNT</div><div class="pi-col-r">${fmtRawOrBlank(vals.loanAmount)}</div></div>
+    <div class="pi-flex-row pi-row-green"><div class="pi-col-l">Net Onroad price</div><div class="pi-col-r">${fmtPlain(netOnRoad)}</div></div>
+  `;
+
+  const cleanRoughRowsHTML = `
+    <tr><td class="py-1.5 px-2.5 border border-slate-300 font-semibold text-slate-800" style="vertical-align:middle;">Ex-Showroom Cost</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-900" style="vertical-align:middle;">${formatINR(vals.exShowroom)}</td></tr>
+    <tr><td class="py-1.5 px-2.5 border border-slate-300 font-semibold text-slate-800" style="vertical-align:middle;">Insurance Zero Dep (3 Years TP, 1 Year OD)</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-900" style="vertical-align:middle;">${formatINR(vals.insurance)}</td></tr>
+    <tr><td class="py-1.5 px-2.5 border border-slate-300 font-semibold text-slate-800" style="vertical-align:middle;">Lifetime Tax</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-900" style="vertical-align:middle;">${formatINR(vals.roadTax)}</td></tr>
+    <tr><td class="py-1.5 px-2.5 border border-slate-300 font-semibold text-slate-800" style="vertical-align:middle;">Road Safety Tax &amp; Regn Fees</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-900" style="vertical-align:middle;">${formatINR(vals.safetyRegn)}</td></tr>
+    ${vals.tcs > 0 ? `<tr><td class="py-1.5 px-2.5 border border-slate-300 font-semibold text-slate-800" style="vertical-align:middle;">TCS 1%</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-900" style="vertical-align:middle;">${formatINR(vals.tcs)}</td></tr>` : ""}
+    <tr><td class="py-1.5 px-2.5 border border-slate-300 font-semibold text-slate-800" style="vertical-align:middle;">MSP+</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-900" style="vertical-align:middle;">${formatINR(vals.msp)}</td></tr>
+    <tr><td class="py-1.5 px-2.5 border border-slate-300 font-semibold text-slate-800" style="vertical-align:middle;">Basic Accessories</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-900" style="vertical-align:middle;">${formatINR(vals.accessories)}</td></tr>
+    ${vals.sosKit > 0 ? `<tr><td class="py-1.5 px-2.5 border border-slate-300 font-semibold text-slate-800" style="vertical-align:middle;">SOS KIT</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-900" style="vertical-align:middle;">${formatINR(vals.sosKit)}</td></tr>` : ""}
+    ${vals.permit > 0 ? `<tr><td class="py-1.5 px-2.5 border border-slate-300 font-semibold text-slate-800" style="vertical-align:middle;">PROCEEDING &amp; PERMIT</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-900" style="vertical-align:middle;">${formatINR(vals.permit)}</td></tr>` : ""}
+    <tr><td class="py-1.5 px-2.5 border border-slate-300 font-semibold text-slate-800" style="vertical-align:middle;">Auto Card</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-900" style="vertical-align:middle;">${formatINR(vals.autoCard)}</td></tr>
+    <tr><td class="py-1.5 px-2.5 border border-slate-300 font-semibold text-slate-800" style="vertical-align:middle;">Fastag</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-900" style="vertical-align:middle;">${formatINR(vals.fastag)}</td></tr>
+    <tr class="bg-slate-200"><td class="py-2 px-2.5 border border-slate-400 font-black text-slate-950" style="vertical-align:middle;">Total Onroad Price</td><td class="py-2 px-2.5 border border-slate-400 text-center font-black text-slate-950" style="vertical-align:middle;">${formatINR(totalOnRoad)}</td></tr>
+    ${vals.consumerOffer > 0 ? `<tr><td class="py-1.5 px-2.5 border border-slate-300 font-bold text-emerald-800" style="vertical-align:middle;">Consumer Offer</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-emerald-800" style="vertical-align:middle;">- ${formatINR(vals.consumerOffer)}</td></tr>` : ""}
+    ${vals.corpOffer > 0 ? `<tr><td class="py-1.5 px-2.5 border border-slate-300 font-bold text-emerald-800" style="vertical-align:middle;">Corporate / Institution Offer</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-emerald-800" style="vertical-align:middle;">- ${formatINR(vals.corpOffer)}</td></tr>` : ""}
+    ${vals.exchangeBonus > 0 ? `<tr><td class="py-1.5 px-2.5 border border-slate-300 font-bold text-emerald-800" style="vertical-align:middle;">Exchange Bonus</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-emerald-800" style="vertical-align:middle;">- ${formatINR(vals.exchangeBonus)}</td></tr>` : ""}
+    ${vals.loanAmount > 0 ? `<tr><td class="py-1.5 px-2.5 border border-slate-300 font-bold text-slate-800" style="vertical-align:middle;">Loan Amount</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-800" style="vertical-align:middle;">- ${formatINR(vals.loanAmount)}</td></tr>` : ""}
+    <tr class="bg-amber-200"><td class="py-2.5 px-2.5 border border-slate-800 font-black text-slate-950 text-xs" style="vertical-align:middle;">Net Onroad Price</td><td class="py-2.5 px-2.5 border border-slate-800 text-center font-black text-slate-950 text-xs" style="vertical-align:middle;">${formatINR(netOnRoad)}</td></tr>
+  `;
+
+  if (prefix === "rq") {
+    document.getElementById("rqOutDate").textContent = "Date: " + todayStr;
+    document.getElementById("rqOutCustLine").textContent = `Customer Name: ${activeCustomerState.name || "-"}`;
+    const rqAddrEl = document.getElementById("rqOutAddrLine");
+    rqAddrEl.style.whiteSpace = "pre-line";
+    rqAddrEl.textContent = `Address: ${activeCustomerState.address || "-"}`;
+    document.getElementById("rqOutMobLine").textContent = `Mobile: ${activeCustomerState.mobile || "-"}`;
+    document.getElementById("rqOutModel").textContent = model;
+    document.getElementById("rqOutVariant").textContent = variantFull;
+    document.getElementById("rqOutTableBody").innerHTML = cleanRoughRowsHTML;
+  } else {
+    document.getElementById("piOutDate").textContent = todayStr;
+    document.getElementById("piOutCustNameDisp").textContent = activeCustomerState.name || "-";
+    document.getElementById("piOutCustAddrDisp").textContent = activeCustomerState.address || "";
+    document.getElementById("piOutCustMobDisp").textContent = activeCustomerState.mobile ? `Contact No: ${activeCustomerState.mobile}` : "";
+    document.getElementById("piOutModel").textContent = model;
+    document.getElementById("piOutVariant").textContent = variantFull;
+    document.getElementById("piOutTableBody").innerHTML = rowsHTML;
+    document.getElementById("piTermDateLine").textContent = `1.The above price are effective from ${todayStr}`;
+    document.getElementById("piOutExecName").textContent = execProfile.execName || "";
+    document.getElementById("piOutExecMob").textContent = execProfile.execMobile || "";
+    document.getElementById("piOutTlName").textContent = execProfile.tlName || "";
+    document.getElementById("piOutTlMob").textContent = execProfile.tlMobile || "";
+    document.getElementById("piOutCmName").textContent = execProfile.cmName || "";
+    document.getElementById("piOutCmMob").textContent = execProfile.cmMobile || "";
+  }
+  return { model, variantFull, netOnRoad, todayStr };
+}
+
+function generateQuotePreview(prefix) {
+  const custName = (document.getElementById(prefix + "CustName").value || "").trim();
+  const custMobile = (document.getElementById(prefix + "CustMobile").value || "").trim();
+  const custAddr = (document.getElementById(prefix + "CustAddr").value || "").trim();
+
+  activeCustomerState.name = custName;
+  activeCustomerState.mobile = custMobile;
+  activeCustomerState.address = custAddr;
+  applyCustomerStateToInputs();
+
+  const info = updateLiveCardOnly(prefix);
+  activeCustomerState.lastModel = info.model;
+
+  if (custName || custMobile || custAddr) {
+    saveCustomerRecord({
+      date: info.todayStr,
+      name: custName || "Walk-in Customer",
+      address: custAddr || "-",
+      mobile: custMobile || "-",
+      model: info.model,
+      variant: info.variantFull,
+      color: "Arena Std",
+      onRoadCost: formatINR(info.netOnRoad),
+      quoteType: prefix === "rq" ? "Rough Quote" : "Proforma Invoice"
+    });
+  }
+
+  showToast(`${prefix === "rq" ? "Rough Quotation" : "Proforma Invoice"} Ready!`);
+  return true;
+}
+
+// ==================== PNG CAPTURE & DIRECT WHATSAPP ROUTING (FIXED FOR iOS HOME SCREEN APP) ====================
+async function captureElementCanvas(elementId) {
+  const el = document.getElementById(elementId);
+  return await html2canvas(el, {
+    scale: 2.5,
+    backgroundColor: "#FFFFFF",
+    useCORS: true,
+    logging: false
+  });
+}
+
+function triggerBlobDownload(blob, fileName) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.download = fileName;
+  link.href = url;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function canvasToPngBlob(canvas) {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => {
+      if (blob) resolve(blob);
+      else reject(new Error("Failed to create PNG blob"));
+    }, "image/png");
+  });
+}
+
+function openDirectWhatsApp(phoneDigits, messageText) {
+  const encoded = encodeURIComponent(messageText);
+  const waUrl = phoneDigits && phoneDigits.length === 10
+    ? `https://api.whatsapp.com/send?phone=91${phoneDigits}&text=${encoded}`
+    : phoneDigits && phoneDigits.length > 10
+      ? `https://api.whatsapp.com/send?phone=${phoneDigits}&text=${encoded}`
+      : `https://api.whatsapp.com/send?text=${encoded}`;
+  window.location.href = waUrl;
+}
+
+async function shareQuoteWithDirectWA(elementId, filePrefix, quotePrefix) {
+  generateQuotePreview(quotePrefix);
+
+  const phoneDigits = getMobileForCurrentModule(quotePrefix);
+  const custName = getNameForCurrentModule(quotePrefix);
+  const info = updateLiveCardOnly(quotePrefix);
+
+  const greeting = custName && custName !== "Customer" ? `Hello ${custName},\n` : "";
+  const msg = quotePrefix === "rq"
+    ? `${greeting}*Quotation* details:\nModel: *${info.model}*\nVariant: *${info.variantFull}*\nNet Onroad Price: *${formatINR(info.netOnRoad)}*`
+    : `${greeting}*Proforma Invoice* from *Ganesh Cars Pvt Ltd, Vellore*\nModel: *${info.model}*\nVariant: *${info.variantFull}*\nNet Onroad Price: *${formatINR(info.netOnRoad)}*`;
+
+  showToast("Preparing PNG for WhatsApp...");
+  try {
+    const canvas = await captureElementCanvas(elementId);
+    const blob = await canvasToPngBlob(canvas);
+    const fileName = `${filePrefix}_${getTodayFormatted().replace(/\//g, "-")}.png`;
+    const file = new File([blob], fileName, { type: "image/png" });
+
+    // Always use Native Mobile Share Sheet first on iOS/Android so PNG attaches directly to WhatsApp without trapping iOS PWA
+    if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+      try {
+        await navigator.share({
+          files: [file],
+          title: quotePrefix === "rq" ? "Quotation" : "Ganesh Cars Proforma Invoice",
+          text: msg
+        });
+        return;
+      } catch (shareErr) {
+        if (shareErr && shareErr.name === "AbortError") return;
+      }
+    }
+
+    // Desktop fallback: download PNG & open WhatsApp Web
+    triggerBlobDownload(blob, fileName);
+    setTimeout(() => openDirectWhatsApp(phoneDigits, msg), 400);
+  } catch (e) {
+    openDirectWhatsApp(phoneDigits, msg);
+  }
+}
+
+async function shareModuleToWA(elementId, filePrefix, modPrefix) {
+  const phoneDigits = getMobileForCurrentModule(modPrefix);
+  const custName = getNameForCurrentModule(modPrefix);
+  const greeting = custName && custName !== "Customer" ? `Hello ${custName},\n` : "";
+  const msg = `${greeting}*Ganesh Cars Pvt Ltd (Maruti Suzuki Arena), Vellore*\nSharing *${filePrefix.replace(/_/g, " ")}* details.`;
+
+  showToast("Preparing card for WhatsApp...");
+  try {
+    const canvas = await captureElementCanvas(elementId);
+    const blob = await canvasToPngBlob(canvas);
+    const fileName = `${filePrefix}_${getTodayFormatted().replace(/\//g, "-")}.png`;
+    const file = new File([blob], fileName, { type: "image/png" });
+
+    if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+      try {
+        await navigator.share({
+          files: [file],
+          title: "Ganesh Cars Pvt Ltd",
+          text: msg
+        });
+        return;
+      } catch (shareErr) {
+        if (shareErr && shareErr.name === "AbortError") return;
+      }
+    }
+
+    triggerBlobDownload(blob, fileName);
+    setTimeout(() => openDirectWhatsApp(phoneDigits, msg), 400);
+  } catch (e) {
+    openDirectWhatsApp(phoneDigits, msg);
+  }
+}
+
+async function downloadCardAsPNG(elementId, filePrefix) {
+  showToast("Generating High-Res PNG...");
+  try {
+    const canvas = await captureElementCanvas(elementId);
+    const blob = await canvasToPngBlob(canvas);
+    const fileName = `${filePrefix}_${getTodayFormatted().replace(/\//g, "-")}.png`;
+    const file = new File([blob], fileName, { type: "image/png" });
+
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    if (isIOS && navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+      await navigator.share({ files: [file], title: fileName });
+      return;
+    }
+
+    triggerBlobDownload(blob, fileName);
+    showToast("PNG Downloaded!");
+  } catch (e) {
+    if (!e || e.name !== "AbortError") {
+      showToast("Could not generate PNG. Please try again.");
+    }
+  }
+}
+
+// ==================== MODULE 3, 4, 5: BEST MY CAR, COMPARISON, E-BROCHURE ====================
+function populateKnowledgeModules() {
+  const modelKeys = Object.keys(CAR_KNOWLEDGE);
+
+  const bmcSel = document.getElementById("bmcModelSelect");
+  bmcSel.innerHTML = modelKeys.map(k => `<option value="${k}">${k}</option>`).join("");
+  onBmcModelChange();
+
+  const cmpPriSel = document.getElementById("cmpPrimaryModelSelect");
+  cmpPriSel.innerHTML = modelKeys.map(k => `<option value="${k}">${k}</option>`).join("");
+
+  const cmpRivSel = document.getElementById("cmpRivalSelect");
+  cmpRivSel.innerHTML = COMPARISONS.map((c, i) => `<option value="${i}">${c.rivalName} (vs ${c.arenaName})</option>`).join("");
+  syncComparisonPrimaryModelFromLastQuote();
+
+  const ebSel = document.getElementById("ebModelSelect");
+  ebSel.innerHTML = modelKeys.map(k => `<option value="${k}">${k}</option>`).join("");
+  renderEBrochure();
+}
+
+function onBmcModelChange() {
+  const key = document.getElementById("bmcModelSelect").value;
+  const sheetVariants = priceListData.filter(p => p.model === key).map(p => `${p.variant} ${p.colorType}`);
+  const fallbackVariants = (CAR_KNOWLEDGE[key]?.variants || []).map(v => v.name);
+  const list = sheetVariants.length > 0 ? sheetVariants : fallbackVariants;
+
+  const varSel = document.getElementById("bmcVariantSelect");
+  varSel.innerHTML = list.map((v, idx) => `<option value="${idx}">${v}</option>`).join("");
+  renderBestMyCar();
+}
+
+function renderBestMyCar() {
+  const key = document.getElementById("bmcModelSelect").value;
+  const data = CAR_KNOWLEDGE[key];
+  if (!data) return;
+
+  const varSel = document.getElementById("bmcVariantSelect");
+  const selectedVariantText = varSel.options[varSel.selectedIndex]?.text || "";
+
+  document.getElementById("bmcCardTitle").textContent = key;
+  document.getElementById("bmcCardVariant").textContent = selectedVariantText;
+  document.getElementById("bmcCardTagline").textContent = data.tagline;
+  document.getElementById("bmcExecFooter").textContent = execProfile.execName ? `${execProfile.execName} • ${execProfile.execMobile}` : "Arena Sales Desk";
+
+  document.getElementById("bmcSpecsGrid").innerHTML = data.specs.map(s => `
+    <div class="bg-white p-2 rounded-xl border border-slate-200">
+      <p class="text-[9px] font-bold uppercase text-blue-800">${s.label}</p>
+      <p class="text-[11px] font-extrabold text-slate-900 mt-0.5 leading-snug">${s.val}</p>
+    </div>
+  `).join("");
+
+  document.getElementById("bmcUspList").innerHTML = data.usps.map((u, idx) => `
+    <div class="flex items-start gap-2 bg-blue-50/60 p-2 rounded-xl border border-blue-100">
+      <span class="w-5 h-5 rounded-full bg-blue-950 text-amber-300 text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+      <div>
+        <p class="text-xs font-extrabold text-blue-950">${u.title}</p>
+        <p class="text-[10.5px] text-slate-700 leading-snug">${u.desc}</p>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("bmcTamilPoints").innerHTML = data.tamilPitch.map(pt => `<li>${pt}</li>`).join("");
+}
+
+function syncComparisonPrimaryModelFromLastQuote() {
+  const lastM = (activeCustomerState.lastModel || "").toUpperCase();
+  const cmpPriSel = document.getElementById("cmpPrimaryModelSelect");
+  if (lastM && [...cmpPriSel.options].some(o => o.value === lastM)) {
+    cmpPriSel.value = lastM;
+  }
+  onCmpPrimaryModelChange();
+}
+
+function onCmpPrimaryModelChange() {
+  const priModel = document.getElementById("cmpPrimaryModelSelect").value;
+  const matchIdx = COMPARISONS.findIndex(c => c.arenaModel === priModel);
+  if (matchIdx >= 0) {
+    document.getElementById("cmpRivalSelect").value = String(matchIdx);
+  }
+  renderComparison();
+}
+
+function onCmpRivalSelectChange() {
+  const idx = parseInt(document.getElementById("cmpRivalSelect").value || "0", 10);
+  const cmp = COMPARISONS[idx];
+  if (cmp && cmp.arenaModel) {
+    const cmpPriSel = document.getElementById("cmpPrimaryModelSelect");
+    if ([...cmpPriSel.options].some(o => o.value === cmp.arenaModel)) {
+      cmpPriSel.value = cmp.arenaModel;
+    }
+  }
+  document.getElementById("cmpCustomRivalInput").value = "";
+  renderComparison();
+}
+
+function renderComparison() {
+  const priModel = document.getElementById("cmpPrimaryModelSelect").value;
+  const idx = parseInt(document.getElementById("cmpRivalSelect").value || "0", 10);
+  const baseCmp = COMPARISONS[idx] || COMPARISONS[0];
+  const customRival = (document.getElementById("cmpCustomRivalInput").value || "").trim();
+
+  const arenaLabel = priModel || baseCmp.arenaName;
+  const rivalLabel = customRival || baseCmp.rivalName;
+
+  document.getElementById("cmpHeaderTitle").textContent = `${arenaLabel} vs ${rivalLabel}`;
+  document.getElementById("cmpColArena").textContent = arenaLabel;
+  document.getElementById("cmpColRival").textContent = rivalLabel;
+
+  const arenaKnowledge = CAR_KNOWLEDGE[priModel];
+  const rowsToShow = baseCmp.rows.map((r, rIdx) => {
+    let arenaCell = r[1];
+    if (rIdx === 1 && arenaKnowledge?.specs?.[1]) arenaCell = arenaKnowledge.specs[1].val;
+    if (rIdx === 2 && arenaKnowledge?.specs?.[2]) arenaCell = arenaKnowledge.specs[2].val;
+    if (rIdx === 5 && arenaKnowledge?.specs?.[0]) arenaCell = arenaKnowledge.specs[0].val;
+    if (rIdx === 6 && arenaKnowledge?.specs?.[3]) arenaCell = arenaKnowledge.specs[3].val;
+    const rivalCell = customRival ? `${customRival} (Standard Segment Spec)` : r[2];
+    return [r[0], arenaCell, rivalCell];
+  });
+
+  document.getElementById("cmpTableBody").innerHTML = rowsToShow.map(r => `
+    <tr>
+      <td class="font-bold text-slate-800 bg-slate-50">${r[0]}</td>
+      <td class="font-extrabold text-blue-950 bg-blue-50/60">${r[1]}</td>
+      <td class="text-slate-700">${r[2]}</td>
+    </tr>
+  `).join("");
+
+  const notes = customRival
+    ? [
+        `${arenaLabel} மாடலின் மைலேஜ், குறைந்த சர்வீஸ் செலவு மற்றும் அதிக மறுவிற்பனை மதிப்பை ${rivalLabel} காருடன் நேரடியாக ஒப்பிட்டு வாடிக்கையாளரிடம் விளக்கவும்.`,
+        `வாடிக்கையாளர் கேட்கும் முக்கிய 8 அம்சங்களில் (பாதுகாப்பு, பெட்ரோல்/CNG மைலேஜ், இடவசதி, சர்வீஸ் நெட்வொர்க், ரீசேல் மதிப்பு) ${arenaLabel} தரும் நன்மைகளைத் தெளிவாகக் கூறவும்.`
+      ]
+    : baseCmp.tamilNotes;
+
+  document.getElementById("cmpTamilPoints").innerHTML = notes.map(n => `<li>${n}</li>`).join("");
+}
+
+function renderEBrochure() {
+  const key = document.getElementById("ebModelSelect").value;
+  const data = CAR_KNOWLEDGE[key];
+  if (!data) return;
+
+  document.getElementById("ebTitle").textContent = key;
+  document.getElementById("ebSub").textContent = data.sub;
+  document.getElementById("ebExecName").textContent = execProfile.execName || "Arena Sales Executive";
+  document.getElementById("ebExecPhone").textContent = execProfile.execMobile ? `📞 ${execProfile.execMobile}` : "Vellore Showroom";
+
+  const cols = data.trimColumns || ["LXi", "VXi", "ZXi", "ZXi+"];
+  const rows = data.featureMatrix || [];
+  const headHtml = `
+    <thead>
+      <tr class="bg-blue-950 text-white">
+        <th class="text-left p-2 font-extrabold border-b border-r border-slate-300 min-w-[130px]">Key Features</th>
+        ${cols.map(c => `<th class="text-center p-1.5 font-extrabold border-b border-r last:border-r-0 border-slate-300 leading-tight">${c}</th>`).join("")}
+      </tr>
+    </thead>
+  `;
+  const bodyHtml = `
+    <tbody>
+      ${rows.map((r, idx) => `
+        <tr class="${idx % 2 === 0 ? "bg-white" : "bg-slate-50"}">
+          <td class="p-1.5 font-bold text-slate-800 border-b border-r border-slate-200 leading-tight">${r.name}</td>
+          ${r.vals.map(hasFeat => `
+            <td class="p-1.5 text-center border-b border-r last:border-r-0 border-slate-200 font-black text-xs ${hasFeat ? "text-emerald-600" : "text-rose-500"}">
+              ${hasFeat ? "✔" : "✘"}
+            </td>
+          `).join("")}
+        </tr>
+      `).join("")}
+    </tbody>
+  `;
+  document.getElementById("ebFeatureMatrixTable").innerHTML = headHtml + bodyHtml;
+
+  const colorsGrid = document.getElementById("ebColorsGrid");
+  colorsGrid.innerHTML = data.colors.map(c => `
+    <div class="flex items-center gap-1.5 border border-slate-300 rounded-full px-2.5 py-1 bg-slate-50">
+      <span class="w-3.5 h-3.5 rounded-full border border-slate-400 shrink-0" style="background-color:${c.hex}"></span>
+      <span class="text-[10px] font-bold text-slate-800">${c.name}</span>
+    </div>
+  `).join("");
+
+  const galleryBox = document.getElementById("ebVehicleGalleryBox");
+  galleryBox.classList.add("hidden");
+  document.getElementById("ebVehImgChevron").textContent = "▼";
+  galleryBox.innerHTML = data.colors.map(c => `
+    <div class="bg-white rounded-xl border border-slate-300 p-2.5 shadow-sm">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="text-xs font-black text-blue-950">${key} — ${c.name}</span>
+        <span class="w-4 h-4 rounded-full border border-slate-400" style="background-color:${c.hex}"></span>
+      </div>
+      <div class="bg-gradient-to-b from-slate-100 to-slate-200 rounded-lg py-3 px-2 flex justify-center items-center">
+        ${buildColoredCarSVG(data.bodyStyle || "sedan", c.hex)}
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("ebTechBar").innerHTML = data.specs.slice(0, 3).map(s => `
+    <div>
+      <p class="text-[9px] font-bold uppercase text-slate-500">${s.label}</p>
+      <p class="text-[10px] font-extrabold text-blue-950 leading-tight mt-0.5">${s.val}</p>
+    </div>
+  `).join("");
+}
+
+function toggleBrochureVehicleImages() {
+  const box = document.getElementById("ebVehicleGalleryBox");
+  const chev = document.getElementById("ebVehImgChevron");
+  const isHidden = box.classList.contains("hidden");
+  box.classList.toggle("hidden");
+  chev.textContent = isHidden ? "▲" : "▼";
+}
+
+function buildColoredCarSVG(style, bodyHex) {
+  const strokeCol = bodyHex.toUpperCase() === "#F8FAFC" ? "#64748B" : "#0F172A";
+  if (style === "suv") {
+    return `
+      <svg width="240" height="86" viewBox="0 0 260 92" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="130" cy="83" rx="108" ry="6" fill="#94A3B8" opacity="0.45"/>
+        <path d="M26 62 L34 38 L78 34 L106 16 L194 16 L216 36 L236 42 L238 62 Z" fill="${bodyHex}" stroke="${strokeCol}" stroke-width="2"/>
+        <polygon points="108,21 150,21 150,35 86,35" fill="#1E293B"/>
+        <polygon points="156,21 190,21 206,35 156,35" fill="#1E293B"/>
+        <rect x="24" y="58" width="214" height="7" rx="3" fill="#1E293B"/>
+        <circle cx="68" cy="66" r="16" fill="#0F172A"/><circle cx="68" cy="66" r="8" fill="#CBD5E1"/>
+        <circle cx="194" cy="66" r="16" fill="#0F172A"/><circle cx="194" cy="66" r="8" fill="#CBD5E1"/>
+      </svg>`;
+  }
+  if (style === "mpv") {
+    return `
+      <svg width="240" height="86" viewBox="0 0 260 92" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="130" cy="83" rx="112" ry="6" fill="#94A3B8" opacity="0.45"/>
+        <path d="M22 64 L30 40 L72 36 L102 15 L218 15 L234 38 L238 64 Z" fill="${bodyHex}" stroke="${strokeCol}" stroke-width="2"/>
+        <polygon points="104,20 144,20 144,35 80,35" fill="#1E293B"/>
+        <polygon points="150,20 184,20 184,35 150,35" fill="#1E293B"/>
+        <polygon points="190,20 214,20 224,35 190,35" fill="#1E293B"/>
+        <circle cx="66" cy="67" r="15" fill="#0F172A"/><circle cx="66" cy="67" r="7.5" fill="#CBD5E1"/>
+        <circle cx="196" cy="67" r="15" fill="#0F172A"/><circle cx="196" cy="67" r="7.5" fill="#CBD5E1"/>
+      </svg>`;
+  }
+  if (style === "hatchback") {
+    return `
+      <svg width="240" height="86" viewBox="0 0 260 92" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="130" cy="83" rx="105" ry="6" fill="#94A3B8" opacity="0.45"/>
+        <path d="M28 64 L36 42 L78 38 L108 18 L188 18 L216 40 L232 64 Z" fill="${bodyHex}" stroke="${strokeCol}" stroke-width="2"/>
+        <polygon points="110,23 148,23 148,37 86,37" fill="#1E293B"/>
+        <polygon points="154,23 184,23 202,37 154,37" fill="#1E293B"/>
+        <circle cx="70" cy="67" r="15" fill="#0F172A"/><circle cx="70" cy="67" r="7.5" fill="#CBD5E1"/>
+        <circle cx="190" cy="67" r="15" fill="#0F172A"/><circle cx="190" cy="67" r="7.5" fill="#CBD5E1"/>
+      </svg>`;
+  }
+  return `
+    <svg width="240" height="86" viewBox="0 0 260 92" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="130" cy="83" rx="112" ry="6" fill="#94A3B8" opacity="0.45"/>
+      <path d="M20 64 L28 43 L74 38 L106 18 L178 18 L206 37 L238 42 L240 64 Z" fill="${bodyHex}" stroke="${strokeCol}" stroke-width="2"/>
+      <polygon points="108,23 144,23 144,37 82,37" fill="#1E293B"/>
+      <polygon points="150,23 175,23 194,37 150,37" fill="#1E293B"/>
+      <circle cx="68" cy="67" r="15" fill="#0F172A"/><circle cx="68" cy="67" r="7.5" fill="#CBD5E1"/>
+      <circle cx="194" cy="67" r="15" fill="#0F172A"/><circle cx="194" cy="67" r="7.5" fill="#CBD5E1"/>
+    </svg>`;
+}
+
+// ==================== MODULE 6: STOCK DETAILS ====================
+function renderStockFilters() {
+  updateStockLastUpdatedBadge();
+  const models = [...new Set(stockData.map(r => r.MODEL).filter(Boolean))];
+  const modSel = document.getElementById("stkFilterModel");
+  if (models.length === 0) {
+    modSel.innerHTML = `<option value="">No Stock</option>`;
+  } else {
+    modSel.innerHTML = `<option value="">All Models (${models.length})</option>` + models.map(m => `<option value="${m}">${m}</option>`).join("");
+  }
+  onStockModelFilter();
+}
+
+function onStockModelFilter() {
+  const selModel = document.getElementById("stkFilterModel").value;
+  const filteredByModel = selModel ? stockData.filter(r => r.MODEL === selModel) : stockData;
+
+  const variants = [...new Set(filteredByModel.map(r => r.VARIANT).filter(Boolean))];
+  const varSel = document.getElementById("stkFilterVariant");
+  varSel.innerHTML = `<option value="">All Variants (${variants.length})</option>` + variants.map(v => `<option value="${v}">${v}</option>`).join("");
+
+  onStockVariantFilter();
+}
+
+function onStockVariantFilter() {
+  const selModel = document.getElementById("stkFilterModel").value;
+  const selVariant = document.getElementById("stkFilterVariant").value;
+
+  let subset = stockData;
+  if (selModel) subset = subset.filter(r => r.MODEL === selModel);
+  if (selVariant) subset = subset.filter(r => r.VARIANT === selVariant);
+
+  const colors = [...new Set(subset.map(r => r.COLOR).filter(Boolean))];
+  const colSel = document.getElementById("stkFilterColor");
+  colSel.innerHTML = `<option value="">All Colors (${colors.length})</option>` + colors.map(c => `<option value="${c}">${c}</option>`).join("");
+
+  renderStockTable();
+}
+
+function renderStockTable() {
+  const m = document.getElementById("stkFilterModel").value;
+  const v = document.getElementById("stkFilterVariant").value;
+  const c = document.getElementById("stkFilterColor").value;
+  const q = document.getElementById("stkSearchInput").value.trim().toLowerCase();
+
+  const rows = stockData.filter(r => {
+    if (m && r.MODEL !== m) return false;
+    if (v && r.VARIANT !== v) return false;
+    if (c && r.COLOR !== c) return false;
+    if (q) {
+      const hay = `${r.MODEL} ${r.VARIANT} ${r.COLOR} ${r["Chassis No"]} ${r["Veh. Status"]} ${r.Display}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const okCount = rows.filter(r => (r["Veh. Status"] || "").toLowerCase() === "ok").length;
+  const trCount = rows.filter(r => (r["Veh. Status"] || "").toLowerCase().includes("transit")).length;
+
+  document.getElementById("stkTotalCount").textContent = rows.length;
+  document.getElementById("stkOkCount").textContent = okCount;
+  document.getElementById("stkTransitCount").textContent = trCount;
+
+  const tbody = document.getElementById("stkTableBody");
+  if (rows.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center text-rose-700 py-8 font-black text-sm">No Stock</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = rows.map(r => {
+    const st = r["Veh. Status"] || "-";
+    const isOk = st.toLowerCase() === "ok";
+    const badgeCls = isOk ? "bg-emerald-100 text-emerald-900" : "bg-amber-100 text-amber-900";
+    return `
+      <tr>
+        <td class="font-bold text-slate-900">${r.MODEL || "-"}</td>
+        <td class="font-semibold text-blue-950">${r.VARIANT || "-"}</td>
+        <td>${r.COLOR || "-"}</td>
+        <td class="font-mono font-bold">${r["Chassis No"] || "-"}</td>
+        <td>${r.Display || "-"}</td>
+        <td><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeCls}">${st}</span></td>
+        <td class="font-bold text-center">${r.Ageing || "-"}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+// ==================== MODULE 7: ABOUT GANESH CARS ====================
+function shareVelloreLocation() {
+  const msg = "Ganesh Cars Pvt Ltd (Maruti Suzuki Arena)\nNo. 32, New Bye Pass Road, Vellore - 632004\nGoogle Maps Location:\nhttps://maps.google.com/?q=Ganesh+Cars+Pvt+Ltd+No+32+New+Bye+Pass+Road+Vellore+632004";
+  window.location.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+}
+
+// ==================== MODULE 8: CUSTOMER HISTORY ====================
+function saveCustomerRecord(rec) {
+  customerHistory.unshift(rec);
+  localStorage.setItem("gc_customer_history", JSON.stringify(customerHistory));
+  updateHistoryBadge();
+  renderHistoryTable();
+}
+
+function updateHistoryBadge() {
+  const count = customerHistory.length;
+  document.getElementById("historyBadgeCount").textContent = `${count} Saved Lead${count === 1 ? "" : "s"}`;
+  document.getElementById("histTotalBadge").textContent = `${count} Record${count === 1 ? "" : "s"}`;
+}
+
+function promptDeleteHistoryRow(idx) {
+  pendingDeleteIndex = idx;
+  document.getElementById("confirmModal").classList.remove("hidden");
+  document.getElementById("confirmDeleteBtn").onclick = () => {
+    if (pendingDeleteIndex !== null) {
+      customerHistory.splice(pendingDeleteIndex, 1);
+      localStorage.setItem("gc_customer_history", JSON.stringify(customerHistory));
+      updateHistoryBadge();
+      renderHistoryTable();
+      showToast("Customer record deleted");
+    }
+    closeConfirmModal();
+  };
+}
+
+function closeConfirmModal() {
+  pendingDeleteIndex = null;
+  document.getElementById("confirmModal").classList.add("hidden");
+}
+
+function focusHistoryMobile() {
+  document.getElementById("histMobileTableBox").scrollIntoView({ behavior: "smooth" });
+  showToast("Viewing 9-Column Customer History");
+}
+
+function renderHistoryTable() {
+  const q = (document.getElementById("histSearchInput")?.value || "").trim().toLowerCase();
+  const tbody = document.getElementById("histTableBody");
+
+  const filtered = customerHistory.map((item, originalIndex) => ({ ...item, originalIndex })).filter(item => {
+    if (!q) return true;
+    const str = `${item.name} ${item.mobile} ${item.address} ${item.model} ${item.variant} ${item.color}`.toLowerCase();
+    return str.includes(q);
+  });
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="10" class="text-center text-slate-500 py-8 font-semibold">No customer records yet. Generate a Rough Quotation or Proforma Invoice to auto-save here!</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((item, i) => {
+    const cleanPhone = (item.mobile || "").replace(/[^0-9+]/g, "");
+    return `
+      <tr>
+        <td class="font-bold text-center">${i + 1}</td>
+        <td>${item.date}</td>
+        <td class="font-extrabold text-slate-900">${item.name}</td>
+        <td>${item.address}</td>
+        <td>
+          <a href="tel:${cleanPhone}" class="inline-flex items-center gap-1 bg-emerald-100 hover:bg-emerald-200 text-emerald-950 font-extrabold px-2.5 py-1 rounded-full border border-emerald-300">
+            <span>📞</span>
+            <span>${item.mobile}</span>
+          </a>
+        </td>
+        <td class="font-bold text-blue-950">${item.model}</td>
+        <td>${item.variant}</td>
+        <td>${item.color}</td>
+        <td class="font-black text-slate-900">${item.onRoadCost}</td>
+        <td class="text-center">
+          <button onclick="promptDeleteHistoryRow(${item.originalIndex})" class="text-rose-600 hover:text-rose-800 font-bold text-[11px] px-2 py-0.5 rounded bg-rose-50 border border-rose-200">Delete</button>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function downloadHistoryPDF() {
+  if (customerHistory.length === 0) {
+    showToast("No customer records to export!");
+    return;
+  }
+
+  showToast("Generating A4 Landscape PDF...");
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+
+  doc.setFillColor(10, 36, 99);
+  doc.rect(10, 10, 277, 22, "F");
+
+  doc.setTextColor(251, 191, 36);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(13);
+  doc.text("GANESH CARS PVT LTD — VELLORE", 15, 18.5);
+
+  doc.setTextColor(255, 255, 255);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(9.5);
+  doc.text("No. 32, New Bye Pass Road, Vellore - 632004 | Customer Quotation & Enquiry History", 15, 25.5);
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(9.5);
+  const execLine = execProfile.execName ? `Executive: ${execProfile.execName}` : "Executive: Arena Sales Desk";
+  const mobLine = execProfile.execMobile ? `Mobile: ${execProfile.execMobile}` : `Date: ${getTodayFormatted()}`;
+  doc.text(execLine, 282, 18.5, { align: "right" });
+  doc.text(mobLine, 282, 25.5, { align: "right" });
+
+  const tableRows = customerHistory.map((item, index) => [
+    index + 1,
+    item.date,
+    item.name,
+    item.address,
+    item.mobile,
+    item.model,
+    item.variant,
+    item.color,
+    item.onRoadCost.replace("₹", "Rs. ")
+  ]);
+
+  doc.autoTable({
+    startY: 36,
+    margin: { left: 10, right: 10 },
+    head: [["S.No", "Date", "Name", "Address", "Mobile Number", "Model", "Variant", "Color", "On Road Cost"]],
+    body: tableRows,
+    theme: "grid",
+    headStyles: {
+      fillColor: [10, 36, 99],
+      textColor: [255, 255, 255],
+      fontStyle: "bold",
+      fontSize: 8.5,
+      halign: "center"
+    },
+    bodyStyles: {
+      fontSize: 8,
+      textColor: [15, 23, 42]
+    },
+    columnStyles: {
+      0: { halign: "center", cellWidth: 12 },
+      1: { halign: "center", cellWidth: 22 },
+      2: { fontStyle: "bold", cellWidth: 34 },
+      3: { cellWidth: 38 },
+      4: { fontStyle: "bold", halign: "center", cellWidth: 27 },
+      5: { fontStyle: "bold", cellWidth: 32 },
+      6: { cellWidth: 52 },
+      7: { cellWidth: 30 },
+      8: { fontStyle: "bold", halign: "right", cellWidth: 30 }
+    },
+    alternateRowStyles: {
+      fillColor: [248, 250, 252]
+    }
+  });
+
+  const finalY = doc.lastAutoTable.finalY || 180;
+  doc.setFontSize(8);
+  doc.setTextColor(100, 116, 139);
+  doc.text(`Generated on ${getTodayFormatted()} | Ganesh Cars Pvt Ltd — Vellore Arena Sales App`, 10, Math.min(finalY + 8, 200));
+
+  doc.save(`Ganesh_Cars_Customer_History_${getTodayFormatted()}.pdf`);
+  showToast("A4 Landscape PDF Downloaded!");
+}
+</script>
+</body>
+</html>
