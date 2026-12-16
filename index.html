@@ -7,7 +7,141 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Ganesh Cars" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="dynamicFavicon" rel="icon" type="image/png" sizes="512x512" href="" />
+  <link id="dynamicManifest" rel="manifest" href="" />
   <title>Ganesh Cars Arena Sales App</title>
+  <script>
+    (function setupGaneshAppIcons() {
+      try {
+        const size = 512;
+        const c = document.createElement("canvas");
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext("2d");
+
+        // 1. Full Navy-Blue Gradient Background
+        const bgGrad = ctx.createLinearGradient(0, 0, size, size);
+        bgGrad.addColorStop(0, "#0A2463");
+        bgGrad.addColorStop(0.55, "#081C4F");
+        bgGrad.addColorStop(1, "#040E29");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, size, size);
+
+        // 2. Inner Golden Rounded Square Frame
+        const pad = 34;
+        const innerSize = size - pad * 2;
+        const r = 64;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(pad + r, pad);
+        ctx.lineTo(pad + innerSize - r, pad);
+        ctx.quadraticCurveTo(pad + innerSize, pad, pad + innerSize, pad + r);
+        ctx.lineTo(pad + innerSize, pad + innerSize - r);
+        ctx.quadraticCurveTo(pad + innerSize, pad + innerSize, pad + innerSize - r, pad + innerSize);
+        ctx.lineTo(pad + r, pad + innerSize);
+        ctx.quadraticCurveTo(pad, pad + innerSize, pad, pad + innerSize - r);
+        ctx.lineTo(pad, pad + r);
+        ctx.quadraticCurveTo(pad, pad, pad + r, pad);
+        ctx.closePath();
+
+        const innerGrad = ctx.createLinearGradient(0, pad, 0, pad + innerSize);
+        innerGrad.addColorStop(0, "#14378A");
+        innerGrad.addColorStop(0.55, "#091E54");
+        innerGrad.addColorStop(1, "#040D26");
+        ctx.fillStyle = innerGrad;
+        ctx.fill();
+
+        ctx.lineWidth = 8;
+        ctx.strokeStyle = "#E5B94C";
+        ctx.stroke();
+        ctx.restore();
+
+        // 3. White Car Roofline Silhouette
+        ctx.save();
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.lineWidth = 14;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(132, 168);
+        ctx.bezierCurveTo(146, 108, 206, 86, 278, 92);
+        ctx.bezierCurveTo(324, 96, 352, 118, 372, 144);
+        ctx.lineTo(398, 152);
+        ctx.quadraticCurveTo(408, 156, 406, 168);
+        ctx.stroke();
+        ctx.restore();
+
+        // 4. "GANESH" White Bold Title
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "900 66px Arial, Helvetica, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("GANESH", size / 2, 236);
+
+        // 5. Horizontal Gold Divider Line
+        ctx.strokeStyle = "#E5B94C";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(106, 266);
+        ctx.lineTo(406, 266);
+        ctx.stroke();
+
+        // 6. "29" Gold Number
+        ctx.fillStyle = "#F5B82E";
+        ctx.font = "900 124px Arial, Helvetica, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("29", 104, 396);
+
+        // 7. "YEARS OF / SETTING THE / BENCHMARK." Badge
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "800 23px Arial, Helvetica, sans-serif";
+        ctx.fillText("YEARS OF", 256, 326);
+        ctx.fillText("SETTING THE", 256, 354);
+
+        ctx.fillStyle = "#F59E0B";
+        ctx.beginPath();
+        ctx.roundRect(254, 364, 164, 34, 8);
+        ctx.fill();
+
+        ctx.fillStyle = "#051338";
+        ctx.font = "900 20px Arial, Helvetica, sans-serif";
+        ctx.fillText("BENCHMARK.", 264, 388);
+
+        // 8. Gold Curved Underline Accent
+        ctx.strokeStyle = "#F59E0B";
+        ctx.lineWidth = 6;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(108, 424);
+        ctx.quadraticCurveTo(256, 404, 412, 418);
+        ctx.stroke();
+
+        const pngDataUrl = c.toDataURL("image/png");
+        const appleLink = document.getElementById("dynamicAppleIcon");
+        const favLink = document.getElementById("dynamicFavicon");
+        const manLink = document.getElementById("dynamicManifest");
+
+        if (appleLink) appleLink.href = pngDataUrl;
+        if (favLink) favLink.href = pngDataUrl;
+
+        if (manLink) {
+          const manifestObj = {
+            name: "Ganesh Cars Arena Sales App",
+            short_name: "Ganesh Cars",
+            start_url: "./",
+            display: "standalone",
+            background_color: "#0A2463",
+            theme_color: "#0A2463",
+            icons: [
+              { src: pngDataUrl, sizes: "192x192", type: "image/png" },
+              { src: pngDataUrl, sizes: "512x512", type: "image/png" }
+            ]
+          };
+          manLink.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestObj));
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -251,27 +385,6 @@
               <input type="tel" id="profCmMobile" oninput="saveExecProfile()" placeholder="CM Mobile" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
             </div>
           </div>
-
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-extrabold text-blue-950 uppercase">Proforma Logos &amp; Stamp (Optional)</span>
-              <button type="button" onclick="resetBrandAssets()" class="text-[10px] font-bold text-rose-600 underline">Reset Default</button>
-            </div>
-            <div class="grid grid-cols-3 gap-1.5 text-[10px]">
-              <label class="bg-white border border-slate-300 rounded-lg p-1.5 text-center font-bold text-slate-700 cursor-pointer hover:border-blue-600">
-                <span>Maruti Logo</span>
-                <input type="file" accept="image/*" onchange="uploadBrandAsset('msLogo', this)" class="hidden" />
-              </label>
-              <label class="bg-white border border-slate-300 rounded-lg p-1.5 text-center font-bold text-slate-700 cursor-pointer hover:border-blue-600">
-                <span>Ganesh Logo</span>
-                <input type="file" accept="image/*" onchange="uploadBrandAsset('gcLogo', this)" class="hidden" />
-              </label>
-              <label class="bg-white border border-slate-300 rounded-lg p-1.5 text-center font-bold text-slate-700 cursor-pointer hover:border-blue-600">
-                <span>Round Stamp</span>
-                <input type="file" accept="image/*" onchange="uploadBrandAsset('gcStamp', this)" class="hidden" />
-              </label>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -319,7 +432,7 @@
             <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-800 flex items-center justify-center shrink-0 font-black text-sm border border-sky-200">EB</div>
             <div>
               <h3 class="text-xs font-extrabold text-slate-900 leading-snug">5. Car E-Brochure</h3>
-              <p class="text-[10px] text-slate-500 mt-0.5 leading-tight">Feature Matrix &amp; Color Gallery</p>
+              <p class="text-[10px] text-slate-500 mt-0.5 leading-tight">Official Maruti PDFs &amp; Share</p>
             </div>
           </button>
 
@@ -361,6 +474,45 @@
 
     <!-- ==================== MODULE 1: ROUGH QUOTATION ==================== -->
     <section id="view-rough" class="hidden space-y-3">
+      <div class="bg-white rounded-2xl p-3.5 card-shadow border border-slate-200 space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <h2 class="text-sm font-black text-blue-950">1. Rough Quotation</h2>
+          <span class="text-[10px] font-bold bg-blue-50 text-blue-800 px-2 py-0.5 rounded">Clean Quote</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2.5 text-xs">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Select Car Model</label>
+            <select id="rqModel" onchange="onModelChange('rq')" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-extrabold bg-slate-50 focus:bg-white focus:border-blue-700"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Select Car Variant</label>
+            <select id="rqVariant" onchange="onVariantChange('rq')" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-extrabold bg-slate-50 focus:bg-white focus:border-blue-700"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div>
+            <label class="block text-[10px] font-bold text-slate-700 mb-1">Customer Name</label>
+            <input type="text" id="rqCustName" oninput="syncCustomerFields('rq')" placeholder="Enter Customer Name" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-700 mb-1">Mobile Number</label>
+            <input type="tel" id="rqCustMobile" oninput="syncCustomerFields('rq')" placeholder="10-Digit Mobile" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+          </div>
+          <div class="col-span-2">
+            <label class="block text-[10px] font-bold text-slate-700 mb-1">Customer Address</label>
+            <textarea id="rqCustAddr" rows="2" oninput="autoExpandTextarea(this); syncCustomerFields('rq')" placeholder="Enter Full Address (Area, Street, City, Pincode)" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700 resize-none leading-snug"></textarea>
+          </div>
+        </div>
+
+        <div id="rqCostInputs" class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100"></div>
+
+        <button onclick="generateQuotePreview('rq')" class="w-full navy-grad text-white font-extrabold text-xs py-3 rounded-xl shadow-md">
+          Save to Customer History &amp; Refresh Quote
+        </button>
+      </div>
+
       <div id="rqOutputWrapper" class="space-y-2.5">
         <div id="rqCaptureCard" class="quote-paper p-4 rounded-xl border-2 border-slate-800 shadow-md">
           <div class="flex items-center justify-between border-b-2 border-slate-800 pb-2.5 mb-3">
@@ -400,61 +552,64 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="shareQuoteWithDirectWA('rqCaptureCard', 'Quotation', 'rq')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">
+        <div class="grid grid-cols-3 gap-1.5">
+          <button onclick="shareQuoteWithDirectWA('rqCaptureCard', 'Quotation', 'rq')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11px] py-2.5 px-1.5 rounded-xl shadow">
             Share to WhatsApp
           </button>
-          <button onclick="downloadCardAsPNG('rqCaptureCard', 'Quotation')" class="bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">
-            Download PNG
+          <button onclick="copyQuoteCardPNG('rqCaptureCard', 'rq')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[11px] py-2.5 px-1.5 rounded-xl shadow">
+            📋 Copy PNG
+          </button>
+          <button onclick="openCustomerChatOnly('rq')" class="bg-blue-900 hover:bg-blue-800 text-white font-extrabold text-[11px] py-2.5 px-1.5 rounded-xl shadow">
+            💬 Customer Chat
           </button>
         </div>
-      </div>
-
-      <div class="bg-white rounded-2xl p-3.5 card-shadow border border-slate-200 space-y-3">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-          <h2 class="text-sm font-black text-blue-950">Edit Rough Quotation</h2>
-          <span class="text-[10px] bg-slate-100 text-slate-800 font-bold px-2 py-0.5 rounded border border-slate-300">No Dealership Branding</span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-[10px] font-bold text-slate-700">Select Model *</label>
-            <select id="rqModel" onchange="onModelChange('rq')" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs bg-white font-bold"></select>
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold text-slate-700">Select Variant *</label>
-            <select id="rqVariant" onchange="onVariantChange('rq')" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs bg-white font-bold"></select>
-          </div>
-        </div>
-
-        <div class="bg-amber-50/80 border border-amber-300 rounded-xl p-2.5 space-y-2">
-          <p class="text-[10px] font-extrabold uppercase text-amber-950">Customer Details (Optional • Synced &amp; Saved)</p>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-[10px] font-bold text-slate-700">Customer Name</label>
-              <input type="text" id="rqCustName" oninput="syncCustomerFields('rq')" placeholder="Full Name (Optional)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700" />
-            </div>
-            <div>
-              <label class="block text-[10px] font-bold text-slate-700">Contact Number</label>
-              <input type="tel" id="rqCustMobile" oninput="syncCustomerFields('rq')" placeholder="10-Digit Mobile (Optional)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold text-slate-700">Customer Address (Press Enter for new line)</label>
-            <textarea id="rqCustAddr" rows="2" oninput="autoExpandTextarea(this); syncCustomerFields('rq')" placeholder="Door No, Street, Area, City (Optional)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700 resize-none overflow-hidden leading-snug"></textarea>
-          </div>
-        </div>
-
-        <div id="rqCostInputs" class="grid grid-cols-2 gap-2 text-xs"></div>
-
-        <button onclick="generateQuotePreview('rq')" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-extrabold text-xs py-3 rounded-xl shadow-md">
-          Update Rough Quotation &amp; Save to History
+        <button onclick="downloadCardAsPNG('rqCaptureCard', 'Quotation')" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs py-2 rounded-xl shadow">
+          Download PNG
         </button>
       </div>
     </section>
 
     <!-- ==================== MODULE 2: PROFORMA INVOICE ==================== -->
     <section id="view-proforma" class="hidden space-y-3">
+      <div class="bg-white rounded-2xl p-3.5 card-shadow border border-slate-200 space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <h2 class="text-sm font-black text-blue-950">2. Official Proforma Invoice</h2>
+          <span class="text-[10px] font-bold bg-indigo-50 text-indigo-800 px-2 py-0.5 rounded">Stamp &amp; PNB Bank</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2.5 text-xs">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Select Car Model</label>
+            <select id="piModel" onchange="onModelChange('pi')" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-extrabold bg-slate-50 focus:bg-white focus:border-blue-700"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Select Car Variant</label>
+            <select id="piVariant" onchange="onVariantChange('pi')" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-extrabold bg-slate-50 focus:bg-white focus:border-blue-700"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div>
+            <label class="block text-[10px] font-bold text-slate-700 mb-1">Customer Name</label>
+            <input type="text" id="piCustName" oninput="syncCustomerFields('pi')" placeholder="Enter Customer Name" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-700 mb-1">Mobile Number</label>
+            <input type="tel" id="piCustMobile" oninput="syncCustomerFields('pi')" placeholder="10-Digit Mobile" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+          </div>
+          <div class="col-span-2">
+            <label class="block text-[10px] font-bold text-slate-700 mb-1">Customer Address</label>
+            <textarea id="piCustAddr" rows="2" oninput="autoExpandTextarea(this); syncCustomerFields('pi')" placeholder="Enter Full Address (Area, Street, City, Pincode)" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700 resize-none leading-snug"></textarea>
+          </div>
+        </div>
+
+        <div id="piCostInputs" class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100"></div>
+
+        <button onclick="generateQuotePreview('pi')" class="w-full navy-grad text-white font-extrabold text-xs py-3 rounded-xl shadow-md">
+          Save to Customer History &amp; Refresh Proforma
+        </button>
+      </div>
+
       <div id="piOutputWrapper" class="space-y-2.5">
         <div class="overflow-x-auto rounded-xl shadow-lg border border-slate-400 bg-white">
           <div id="piCaptureCard" class="quote-paper w-[620px] min-w-[620px] mx-auto border-2 border-black bg-white">
@@ -469,21 +624,22 @@
             <div class="relative z-10">
               <!-- 1. Dealership Header -->
               <div class="flex items-center justify-between border-b border-black bg-white px-2.5 py-2">
-                <div id="piLeftLogoContainer" style="width:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;">
-                  <svg width="36" height="32" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+                <div id="piLeftLogoContainer" style="width:136px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;">
+                  <svg width="132" height="58" viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg" aria-label="Maruti Suzuki Arena Logo">
                     <defs>
                       <linearGradient id="piSuzukiSilver" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#f1f5f9"/>
-                        <stop offset="45%" stop-color="#94a3b8"/>
-                        <stop offset="70%" stop-color="#e2e8f0"/>
-                        <stop offset="100%" stop-color="#475569"/>
+                        <stop offset="0%" stop-color="#cbd5e1"/>
+                        <stop offset="50%" stop-color="#94a3b8"/>
+                        <stop offset="100%" stop-color="#64748b"/>
                       </linearGradient>
                     </defs>
-                    <polygon points="50,4 82,25 56,43 82,60 50,86 18,65 44,47 18,30" fill="url(#piSuzukiSilver)" stroke="#475569" stroke-width="1.5"/>
-                    <polyline points="29,31 50,18 68,30 43,46 69,62 50,74 30,61" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.9"/>
+                    <g transform="translate(107, 4) scale(0.46)">
+                      <polygon points="50,4 86,27 56,46 86,64 50,92 14,69 44,50 14,32" fill="url(#piSuzukiSilver)"/>
+                      <polyline points="27,32 50,18 70,31 42,48 71,65 50,78 28,64" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linejoin="miter"/>
+                    </g>
+                    <text x="130" y="72" text-anchor="middle" fill="#172A88" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="22.5" letter-spacing="0.4">MARUTI SUZUKI</text>
+                    <text x="130" y="102" text-anchor="middle" fill="#172A88" font-family="Arial, Helvetica, sans-serif" font-weight="500" font-size="23.5" letter-spacing="4.2">ARENA</text>
                   </svg>
-                  <div style="font-weight:900;font-size:10.5px;color:#1a2d6d;letter-spacing:0.4px;margin-top:2px;line-height:1.1;">MARUTI SUZUKI</div>
-                  <div style="font-weight:700;font-size:10px;color:#64748b;letter-spacing:1.8px;margin-top:2px;line-height:1.1;">ARENA</div>
                 </div>
 
                 <div style="flex:1;text-align:center;padding:0 4px;">
@@ -493,11 +649,12 @@
                   <div style="font-size:11px;font-weight:700;color:#000000;line-height:1.3;">PAN:AADCG0632L</div>
                 </div>
 
-                <div id="piRightLogoContainer" style="width:125px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;">
-                  <svg width="108" height="34" viewBox="0 0 180 48" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 37 C22 36 30 33 42 21 C56 9 86 7 118 11 C138 14 152 21 164 31 L148 34 L168 36" fill="none" stroke="#163e9c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <div id="piRightLogoContainer" style="width:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;">
+                  <svg width="124" height="62" viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg" aria-label="Ganesh Since 1998 Logo">
+                    <path d="M22 54 L25 32 Q26 28 33 27 C42 13 62 10 96 10 C128 10 148 16 164 29 Q171 27 174 34 C194 37 212 43 218 54" fill="none" stroke="#081270" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="120" y="83" text-anchor="middle" fill="#081270" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="33" letter-spacing="1.2">GANESH</text>
+                    <text x="120" y="109" text-anchor="middle" fill="#081270" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="16.5" letter-spacing="1.2">SINCE 1998</text>
                   </svg>
-                  <div style="font-weight:900;font-size:14px;color:#163e9c;letter-spacing:1.5px;margin-top:0px;line-height:1;">GANESH</div>
                 </div>
               </div>
 
@@ -602,101 +759,49 @@
         </div>
         <p class="text-[10px] text-center text-slate-500 font-semibold">← Swipe left/right to inspect full invoice sheet →</p>
 
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="shareQuoteWithDirectWA('piCaptureCard', 'Proforma_Invoice', 'pi')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">
+        <div class="grid grid-cols-3 gap-1.5">
+          <button onclick="shareQuoteWithDirectWA('piCaptureCard', 'Proforma_Invoice', 'pi')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11px] py-2.5 px-1.5 rounded-xl shadow">
             Share to WhatsApp
           </button>
-          <button onclick="downloadCardAsPNG('piCaptureCard', 'Proforma_Invoice')" class="bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">
-            Download PNG
+          <button onclick="copyQuoteCardPNG('piCaptureCard', 'pi')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[11px] py-2.5 px-1.5 rounded-xl shadow">
+            📋 Copy PNG
+          </button>
+          <button onclick="openCustomerChatOnly('pi')" class="bg-blue-900 hover:bg-blue-800 text-white font-extrabold text-[11px] py-2.5 px-1.5 rounded-xl shadow">
+            💬 Customer Chat
           </button>
         </div>
-      </div>
-
-      <div class="bg-white rounded-2xl p-3.5 card-shadow border border-slate-200 space-y-3">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-          <h2 class="text-sm font-black text-blue-950">Edit Proforma Invoice</h2>
-          <span class="text-[10px] bg-indigo-50 text-indigo-900 font-bold px-2 py-0.5 rounded border border-indigo-200">GST &amp; PNB Bank</span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-[10px] font-bold text-slate-700">Select Model *</label>
-            <select id="piModel" onchange="onModelChange('pi')" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs bg-white font-bold"></select>
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold text-slate-700">Select Variant *</label>
-            <select id="piVariant" onchange="onVariantChange('pi')" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs bg-white font-bold"></select>
-          </div>
-        </div>
-
-        <div class="bg-blue-50/80 border border-blue-200 rounded-xl p-2.5 space-y-2">
-          <p class="text-[10px] font-extrabold uppercase text-blue-950">Customer Details (Optional • Synced &amp; Saved)</p>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-[10px] font-bold text-slate-700">Customer Name</label>
-              <input type="text" id="piCustName" oninput="syncCustomerFields('pi')" placeholder="Customer Name (Optional)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700" />
-            </div>
-            <div>
-              <label class="block text-[10px] font-bold text-slate-700">Contact Number</label>
-              <input type="tel" id="piCustMobile" oninput="syncCustomerFields('pi')" placeholder="10-Digit Mobile (Optional)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold text-slate-700">Customer Address (Press Enter for new line)</label>
-            <textarea id="piCustAddr" rows="2" oninput="autoExpandTextarea(this); syncCustomerFields('pi')" placeholder="Door No, Street, Area, City (Press Enter for next line)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700 resize-none overflow-hidden leading-snug"></textarea>
-          </div>
-        </div>
-
-        <div id="piCostInputs" class="grid grid-cols-2 gap-2 text-xs"></div>
-
-        <button onclick="generateQuotePreview('pi')" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-extrabold text-xs py-3 rounded-xl shadow-md">
-          Update Proforma Invoice &amp; Save to History
+        <button onclick="downloadCardAsPNG('piCaptureCard', 'Proforma_Invoice')" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs py-2 rounded-xl shadow">
+          Download PNG
         </button>
       </div>
     </section>
 
     <!-- ==================== MODULE 3: BEST MY CAR ==================== -->
-    <section id="view-bestcar" class="hidden space-y-3">
-      <div class="bg-white rounded-2xl p-3.5 card-shadow border border-slate-200 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-black text-blue-950">3. Best My Car — Variant Features &amp; Pitch</h2>
-          <span class="text-[10px] bg-amber-100 text-amber-900 font-extrabold px-2 py-0.5 rounded border border-amber-300">Arena Lineup</span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-[10px] font-bold text-slate-700 mb-1">Select Model *</label>
-            <select id="bmcModelSelect" onchange="onBmcModelChange()" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-extrabold bg-slate-50"></select>
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold text-slate-700 mb-1">Select Variant *</label>
-            <select id="bmcVariantSelect" onchange="renderBestMyCar()" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-extrabold bg-slate-50"></select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2 pt-1">
-          <div>
-            <label class="block text-[10px] font-bold text-slate-700 mb-1">Customer Name (Auto-Filled)</label>
-            <input type="text" id="bmcCustName" oninput="syncCustomerFields('bmc')" placeholder="Customer Name" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold text-slate-700 mb-1">Mobile Number (Auto-Filled)</label>
-            <input type="tel" id="bmcCustMobile" oninput="syncCustomerFields('bmc')" placeholder="10-Digit Mobile" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
-          </div>
-        </div>
+    <section id="view-bestcar" class="hidden space-y-2.5">
+      <!-- Compact Top Selector Bar matching header height -->
+      <div class="bg-white rounded-xl px-2.5 py-1.5 card-shadow border border-slate-200 grid grid-cols-2 gap-1.5">
+        <select id="bmcModelSelect" onchange="onBmcModelChange()" aria-label="Select Model" class="w-full border border-slate-300 rounded-lg px-2 py-1 text-[11px] font-extrabold bg-slate-50 text-slate-900"></select>
+        <select id="bmcVariantSelect" onchange="renderBestMyCar()" aria-label="Select Variant" class="w-full border border-slate-300 rounded-lg px-2 py-1 text-[11px] font-extrabold bg-slate-50 text-slate-900"></select>
       </div>
 
       <div id="bmcCaptureCard" class="bg-white rounded-2xl overflow-hidden border-2 border-blue-950 shadow-lg">
-        <div class="navy-grad text-white p-3.5 flex items-center justify-between gap-2">
-          <div>
-            <span class="text-[9px] uppercase tracking-widest bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded">Variant Highlight</span>
-            <h3 class="text-base font-black mt-1 tracking-tight" id="bmcCardTitle">DAZZLING NEW DZIRE</h3>
-            <p class="text-[11px] font-bold text-amber-300" id="bmcCardVariant">MARUTI DZIRE ZXI+ ISS 1.2L AGS</p>
-            <p class="text-[10px] text-blue-200 mt-0.5" id="bmcCardTagline">5-Star Safety • Best-in-Class Mileage</p>
+        <div class="navy-grad text-white px-3 py-1.5 flex items-center gap-2">
+          <div class="shrink-0 bg-gradient-to-b from-blue-900 to-slate-950 border border-amber-400/70 rounded-lg p-1 shadow-sm">
+            <svg width="48" height="22" viewBox="0 0 180 82" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ganesh 29 Years Logo">
+              <path d="M10 35C12 24 22 15 40 15C57 15 67 21 74 28L85 32C88 33 90 35 90 38" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+              <text x="8" y="53" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="16.5" letter-spacing="0.5">GANESH</text>
+              <line x1="95" y1="12" x2="95" y2="62" stroke="#FBBF24" stroke-width="2"/>
+              <text x="101" y="45" fill="#FBBF24" font-family="Arial, sans-serif" font-weight="900" font-size="31">29</text>
+              <text x="139" y="25" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="7.5">YEARS OF</text>
+              <text x="139" y="34" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="7.5">SETTING THE</text>
+              <rect x="138" y="37" width="40" height="11" rx="2" fill="#F59E0B"/>
+              <text x="140" y="45" fill="#051338" font-family="Arial, sans-serif" font-weight="900" font-size="6.4">BENCHMARK.</text>
+              <path d="M88 64Q132 52 174 58" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
           </div>
-          <div class="bg-white px-2.5 py-1.5 rounded-xl shrink-0 text-center">
-            <span class="block text-[11px] font-black text-blue-950 leading-none">GANESH</span>
-            <span class="block text-[8px] font-extrabold text-amber-600 mt-0.5">29 YEARS</span>
+          <div class="min-w-0 flex-1">
+            <h3 class="text-xs font-black tracking-tight text-white leading-tight truncate" id="bmcCardTitle">DAZZLING NEW DZIRE</h3>
+            <p class="text-[10.5px] font-bold text-amber-300 leading-tight truncate" id="bmcCardVariant">MARUTI DZIRE ZXI+ ISS 1.2L AGS</p>
           </div>
         </div>
 
@@ -709,15 +814,16 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="shareModuleToWA('bmcCaptureCard', 'Best_My_Car', 'bmc')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">Share to WhatsApp</button>
-        <button onclick="downloadCardAsPNG('bmcCaptureCard', 'Best_My_Car')" class="bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">Download Card</button>
+      <div class="grid grid-cols-3 gap-1.5">
+        <button onclick="shareModuleToWA('bmcCaptureCard', 'Best_My_Car', 'bmc')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11px] py-2.5 px-1.5 rounded-xl shadow">Share to WhatsApp</button>
+        <button onclick="copyCardOnlyPNG('bmcCaptureCard')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[11px] py-2.5 px-1.5 rounded-xl shadow">📋 Copy PNG</button>
+        <button onclick="openCustomerChatOnly('bmc')" class="bg-blue-900 hover:bg-blue-800 text-white font-extrabold text-[11px] py-2.5 px-1.5 rounded-xl shadow">💬 Customer Chat</button>
       </div>
-
+      <button onclick="downloadCardAsPNG('bmcCaptureCard', 'Best_My_Car')" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs py-2 rounded-xl shadow">Download Card</button>
       <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-3.5 card-shadow">
         <div class="flex items-center gap-2 mb-2">
           <span class="bg-amber-500 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded">TAMIL GUIDE</span>
-          <h4 class="text-xs font-extrabold text-amber-950 tamil-text">வாடிக்கையாளரிடம் பேச வேண்டிய முக்கியப் பாயிண்ட்ஸ்</h4>
+          <h4 class="text-xs font-extrabold text-amber-950 tamil-text" id="bmcTamilHeading">இந்த வேரியண்ட்டுக்கு உண்டான முக்கியப் பாயிண்ட்ஸ்</h4>
         </div>
         <ul id="bmcTamilPoints" class="space-y-2 text-xs text-slate-900 tamil-text list-disc pl-4"></ul>
       </div>
@@ -730,8 +836,8 @@
 
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-[10px] font-bold text-slate-700 mb-1">Primary Model (Auto-Filled)</label>
-            <select id="cmpPrimaryModelSelect" onchange="onCmpPrimaryModelChange()" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-extrabold bg-blue-50/60"></select>
+            <label class="block text-[10px] font-bold text-slate-700 mb-1">Arena Model (Primary)</label>
+            <select id="cmpPrimaryModelSelect" onchange="onCmpPrimaryModelChange()" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-extrabold bg-slate-50"></select>
           </div>
           <div>
             <label class="block text-[10px] font-bold text-slate-700 mb-1">Compare With Rival</label>
@@ -757,8 +863,24 @@
       </div>
 
       <div id="cmpCaptureCard" class="bg-white rounded-2xl overflow-hidden border-2 border-blue-950 shadow-lg">
-        <div class="navy-grad text-white p-3.5 text-center">
-          <h3 class="text-sm sm:text-base font-black tracking-tight" id="cmpHeaderTitle">Dazzling New Dzire vs Hyundai Aura</h3>
+        <div class="navy-grad text-white px-3 py-1.5 flex items-center gap-2">
+          <div class="shrink-0 bg-gradient-to-b from-blue-900 to-slate-950 border border-amber-400/70 rounded-lg p-1 shadow-sm">
+            <svg width="48" height="22" viewBox="0 0 180 82" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ganesh 29 Years Logo">
+              <path d="M10 35C12 24 22 15 40 15C57 15 67 21 74 28L85 32C88 33 90 35 90 38" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+              <text x="8" y="53" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="16.5" letter-spacing="0.5">GANESH</text>
+              <line x1="95" y1="12" x2="95" y2="62" stroke="#FBBF24" stroke-width="2"/>
+              <text x="101" y="45" fill="#FBBF24" font-family="Arial, sans-serif" font-weight="900" font-size="31">29</text>
+              <text x="139" y="25" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="7.5">YEARS OF</text>
+              <text x="139" y="34" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="7.5">SETTING THE</text>
+              <rect x="138" y="37" width="40" height="11" rx="2" fill="#F59E0B"/>
+              <text x="140" y="45" fill="#051338" font-family="Arial, sans-serif" font-weight="900" font-size="6.4">BENCHMARK.</text>
+              <path d="M88 64Q132 52 174 58" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <h3 class="text-xs font-black tracking-tight text-white leading-tight truncate" id="cmpHeaderTitle">Dazzling New Dzire vs Hyundai Aura</h3>
+            <p class="text-[10.5px] font-bold text-amber-300 leading-tight truncate" id="cmpHeaderSub">New Dzire vs Hyundai Aura</p>
+          </div>
         </div>
 
         <div class="p-2.5">
@@ -779,10 +901,12 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="shareModuleToWA('cmpCaptureCard', 'Car_Comparison', 'cmp')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">Share to WhatsApp</button>
-        <button onclick="downloadCardAsPNG('cmpCaptureCard', 'Car_Comparison')" class="bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">Download PNG</button>
+      <div class="grid grid-cols-3 gap-1.5">
+        <button onclick="shareModuleToWA('cmpCaptureCard', 'Car_Comparison', 'cmp')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11px] py-2.5 px-1.5 rounded-xl shadow">Share to WhatsApp</button>
+        <button onclick="copyCardOnlyPNG('cmpCaptureCard')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[11px] py-2.5 px-1.5 rounded-xl shadow">📋 Copy PNG</button>
+        <button onclick="openCustomerChatOnly('cmp')" class="bg-blue-900 hover:bg-blue-800 text-white font-extrabold text-[11px] py-2.5 px-1.5 rounded-xl shadow">💬 Customer Chat</button>
       </div>
+      <button onclick="downloadCardAsPNG('cmpCaptureCard', 'Car_Comparison')" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs py-2 rounded-xl shadow">Download PNG</button>
 
       <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3.5 card-shadow">
         <div class="flex items-center gap-2 mb-2">
@@ -793,76 +917,77 @@
       </div>
     </section>
 
-    <!-- ==================== MODULE 5: CAR E-BROCHURE ==================== -->
-    <section id="view-brochure" class="hidden space-y-3">
-      <div class="bg-white rounded-2xl p-3.5 card-shadow border border-slate-200 space-y-2.5">
-        <h2 class="text-sm font-black text-blue-950">5. Digital Car E-Brochure</h2>
-        <div>
-          <label class="block text-[10px] font-bold text-slate-700 mb-1">Select Model for E-Brochure</label>
-          <select id="ebModelSelect" onchange="renderEBrochure()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-extrabold bg-slate-50"></select>
+    <!-- ==================== MODULE 5: CAR E-BROCHURE (OFFICIAL PDF DIRECTORY) ==================== -->
+    <section id="view-brochure" class="hidden space-y-2.5">
+      <div class="bg-white rounded-2xl p-3 card-shadow border border-slate-200 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-black text-blue-950">5. Official Car E-Brochures</h2>
+            <p class="text-[10px] font-semibold text-slate-500">View Official Maruti PDF or Share directly to Customer WhatsApp</p>
+          </div>
+          <button id="ebEditLinksToggleBtn" onclick="toggleEbLinkEditor()" class="text-[10.5px] font-extrabold text-blue-900 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-lg shrink-0">
+            ⚙ Edit Links
+          </button>
         </div>
 
-        <div class="grid grid-cols-2 gap-2 pt-1">
+        <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-[10px] font-bold text-slate-700 mb-1">Customer Name (Auto-Filled)</label>
-            <input type="text" id="ebCustName" oninput="syncCustomerFields('eb')" placeholder="Customer Name" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+            <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Customer Name (Auto-Filled)</label>
+            <input type="text" id="ebCustName" oninput="syncCustomerFields('eb'); renderBrochureDirectory();" placeholder="Customer Name" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
           </div>
           <div>
-            <label class="block text-[10px] font-bold text-slate-700 mb-1">Mobile Number (Auto-Filled)</label>
-            <input type="tel" id="ebCustMobile" oninput="syncCustomerFields('eb')" placeholder="10-Digit Mobile" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
-          </div>
-        </div>
-      </div>
-
-      <div id="ebCaptureCard" class="bg-white rounded-2xl overflow-hidden border-2 border-blue-950 shadow-lg">
-        <div class="navy-grad text-white p-3.5">
-          <p class="text-[9px] font-bold uppercase tracking-widest text-amber-300">GANESH CARS PVT LTD • E-BROCHURE</p>
-          <h3 class="text-lg font-black tracking-tight mt-0.5" id="ebTitle">DAZZLING NEW DZIRE</h3>
-          <p class="text-[10.5px] text-blue-100 mt-0.5" id="ebSub">1.2L Z-Series Petrol &amp; S-CNG | 5-Star Safety</p>
-        </div>
-
-        <div class="p-3 space-y-3">
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <p class="text-[10px] font-extrabold uppercase text-blue-950">Variant Feature Matrix</p>
-              <span class="text-[9.5px] font-bold text-slate-500">✔ Available &nbsp;|&nbsp; ✘ Not Available</span>
-            </div>
-            <div class="overflow-x-auto rounded-xl border border-slate-300">
-              <table class="w-full border-collapse text-[10px]" id="ebFeatureMatrixTable"></table>
-            </div>
-          </div>
-
-          <div>
-            <p class="text-[10px] font-extrabold uppercase text-blue-950 mb-1.5">Color Matrix</p>
-            <div id="ebColorsGrid" class="flex flex-wrap gap-1.5"></div>
-          </div>
-
-          <div class="pt-1">
-            <button type="button" id="ebToggleVehImgBtn" onclick="toggleBrochureVehicleImages()" class="w-full bg-blue-900 hover:bg-blue-800 active:scale-[0.99] text-white font-extrabold text-xs py-2.5 px-3 rounded-xl shadow flex items-center justify-center gap-2 transition">
-              <span>🚗 Vehicle Image (View All Colors One-by-One)</span>
-              <span id="ebVehImgChevron" class="text-[10px]">▼</span>
-            </button>
-            <div id="ebVehicleGalleryBox" class="hidden mt-2.5 space-y-2.5 bg-slate-50 p-2.5 rounded-xl border border-slate-200"></div>
-          </div>
-
-          <div id="ebTechBar" class="grid grid-cols-3 gap-1.5 bg-slate-100 p-2 rounded-xl border border-slate-200 text-center"></div>
-        </div>
-
-        <div class="bg-slate-950 text-white p-3 flex items-center justify-between text-[10px]">
-          <div>
-            <p class="font-extrabold text-amber-300">GANESH CARS PVT LTD</p>
-            <p class="text-[9px] text-slate-300">No.32 New Bye Pass Road, Vellore</p>
-          </div>
-          <div class="text-right">
-            <p class="font-extrabold text-white" id="ebExecName">Sales Executive</p>
-            <p class="text-amber-300 font-extrabold" id="ebExecPhone"></p>
+            <label class="block text-[10px] font-bold text-slate-700 mb-0.5">WhatsApp Mobile (Auto-Filled)</label>
+            <input type="tel" id="ebCustMobile" oninput="syncCustomerFields('eb'); renderBrochureDirectory();" placeholder="10-Digit Mobile" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
           </div>
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="shareModuleToWA('ebCaptureCard', 'Car_E_Brochure', 'eb')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">Share to WhatsApp</button>
-        <button onclick="downloadCardAsPNG('ebCaptureCard', 'Car_E_Brochure')" class="bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">Download Brochure</button>
+      <!-- In-App PDF Link Manager (Hidden unless Edit Links tapped) -->
+      <div id="ebLinkEditorPanel" class="hidden bg-amber-50 border-2 border-amber-400 rounded-2xl p-3 card-shadow space-y-2.5">
+        <div class="flex items-center justify-between border-b border-amber-200 pb-2">
+          <div>
+            <h3 class="text-xs font-black text-amber-950">Manage E-Brochure PDF Links</h3>
+            <p class="text-[10px] text-amber-800">Paste direct Maruti PDF link for any model &amp; tap Save</p>
+          </div>
+          <button onclick="resetCustomBrochureLinks()" class="text-[10px] font-extrabold text-rose-700 underline">Reset Default</button>
+        </div>
+        <div id="ebLinkEditorInputs" class="space-y-2"></div>
+        <button onclick="saveCustomBrochureLinks()" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">
+          Save Updated Brochure Links
+        </button>
+      </div>
+
+      <!-- Clean Model List with Right-Hand View PDF & Share Buttons -->
+      <div class="bg-white rounded-2xl overflow-hidden border-2 border-blue-950 shadow-lg">
+        <div class="navy-grad text-white px-3 py-2 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="shrink-0 bg-gradient-to-b from-blue-900 to-slate-950 border border-amber-400/70 rounded-lg p-1 shadow-sm">
+              <svg width="46" height="20" viewBox="0 0 180 82" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ganesh 29 Years Logo">
+                <path d="M10 35C12 24 22 15 40 15C57 15 67 21 74 28L85 32C88 33 90 35 90 38" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+                <text x="8" y="53" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="16.5" letter-spacing="0.5">GANESH</text>
+                <line x1="95" y1="12" x2="95" y2="62" stroke="#FBBF24" stroke-width="2"/>
+                <text x="101" y="45" fill="#FBBF24" font-family="Arial, sans-serif" font-weight="900" font-size="31">29</text>
+                <text x="139" y="25" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="7.5">YEARS OF</text>
+                <text x="139" y="34" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="7.5">SETTING THE</text>
+                <rect x="138" y="37" width="40" height="11" rx="2" fill="#F59E0B"/>
+                <text x="140" y="45" fill="#051338" font-family="Arial, sans-serif" font-weight="900" font-size="6.4">BENCHMARK.</text>
+                <path d="M88 64Q132 52 174 58" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xs font-black tracking-tight text-white">MARUTI SUZUKI ARENA</h3>
+              <p class="text-[10px] font-bold text-amber-300">Official Digital E-Brochures</p>
+            </div>
+          </div>
+          <span class="text-[10px] font-extrabold bg-white/15 px-2 py-0.5 rounded-full text-amber-200">10 Models</span>
+        </div>
+
+        <div id="ebBrochureDirectoryList" class="divide-y divide-slate-200"></div>
+
+        <div class="bg-slate-950 text-white px-3 py-1.5 flex items-center justify-between text-[9.5px]">
+          <span class="font-bold text-amber-300">Ganesh Cars Pvt Ltd • Vellore</span>
+          <span class="text-slate-300">Direct Official PDF Links</span>
+        </div>
       </div>
     </section>
 
@@ -980,9 +1105,9 @@
           <a href="https://maps.google.com/?q=Ganesh+Cars+Pvt+Ltd+No+32+New+Bye+Pass+Road+Vellore+632004" target="_blank" rel="noopener" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-extrabold text-xs py-3 rounded-xl shadow flex items-center justify-center gap-2">
             <span>📍 Open Vellore Showroom in Google Maps</span>
           </a>
-          <button onclick="shareVelloreLocation()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-3 rounded-xl shadow flex items-center justify-center gap-2">
+          <a href="https://wa.me/?text=Ganesh%20Cars%20Pvt%20Ltd%20(Maruti%20Suzuki%20Arena)%0ANo.%2032%2C%20New%20Bye%20Pass%20Road%2C%20Vellore%20-%20632004%0AGoogle%20Maps%20Location%3A%0Ahttps%3A%2F%2Fmaps.google.com%2F%3Fq%3DGanesh%2BCars%2BPvt%2BLtd%2BNo%2B32%2BNew%2BBye%2BPass%2BRoad%2BVellore%2B632004" target="_blank" rel="noopener" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-3 rounded-xl shadow flex items-center justify-center gap-2">
             <span>Share Showroom Location Link on WhatsApp</span>
-          </button>
+          </a>
         </div>
       </div>
     </section>
@@ -1043,6 +1168,14 @@
 
   <!-- Toast Notification -->
   <div id="toastBox" class="fixed bottom-12 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 whitespace-nowrap"></div>
+
+  <!-- Android Keyboard Accessory Toolbar (Safe: Only activates on non-iOS Android devices when typing) -->
+  <div id="androidKeyboardBar" class="hidden fixed left-0 right-0 bottom-0 z-50 bg-slate-900 border-t border-amber-400/60 px-3 py-1.5 flex items-center justify-between shadow-2xl">
+    <span id="androidKbLabel" class="text-[11px] font-bold text-amber-200 truncate pr-2">Typing...</span>
+    <button type="button" onmousedown="event.preventDefault(); dismissActiveKeyboard();" ontouchstart="event.preventDefault(); dismissActiveKeyboard();" class="bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-black text-xs px-4 py-1.5 rounded-lg shadow shrink-0">
+      ✓ Done
+    </button>
+  </div>
 
   <!-- Custom Non-Blocking Confirm Modal -->
   <div id="confirmModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
@@ -1148,17 +1281,7 @@ const CAR_KNOWLEDGE = {
       "இந்த செக்மெண்டிலேயே முதன்முறையாக Electric Sunroof, 360 டிகிரி கேமரா மற்றும் வயர்லெஸ் சார்ஜர் போன்ற பிரீமியம் வசதிகள் உள்ளன.",
       "மறுவிற்பனை மதிப்பு (Resale Value) மிக அதிகம் மற்றும் பராமரிப்புச் செலவு மிகவும் குறைவு என்பதை வாடிக்கையாளரிடம் அழுத்தமாகக் கூறவும்."
     ],
-    colors: [
-      { name: "Gallant Red", hex: "#991B1B" },
-      { name: "Alluring Blue", hex: "#1D4ED8" },
-      { name: "Nutmeg Brown", hex: "#5C4033" },
-      { name: "Pearl Arctic White", hex: "#F8FAFC" },
-      { name: "Metallic Magma Grey", hex: "#475569" },
-      { name: "Splendid Silver", hex: "#CBD5E1" },
-      { name: "Bluish Black", hex: "#0F172A" }
-    ],
-    bodyStyle: "sedan",
-    trimColumns: ["LXi / LXi CNG", "VXi / VXi AGS / VXi CNG", "ZXi / ZXi AGS / ZXi CNG", "ZXi+ / ZXi+ AGS"],
+    trimColumns: ["LXi / CNG", "VXi / AGS / CNG", "ZXi / AGS / CNG", "ZXi+ / AGS"],
     featureMatrix: [
       { name: "6 Airbags, ESP & Hill Hold", vals: [true, true, true, true] },
       { name: "Halogen Projector Headlamps", vals: [true, true, false, false] },
@@ -1200,16 +1323,7 @@ const CAR_KNOWLEDGE = {
       "இளைஞர்கள் மற்றும் குடும்பத்தினர் விரும்பும் ஸ்போர்ட்டி லுக், 9-இன்ச் டச்ஸ்கிரீன் மற்றும் ரியர் ஏசி வென்ட்கள் உள்ளன.",
       "மற்ற ஹேட்ச்பேக் கார்களை விட Swift காருக்கு எப்போதும் உடனடி ரீசேல் மதிப்பு (High Resale Value) உண்டு."
     ],
-    colors: [
-      { name: "Sizzling Red", hex: "#DC2626" },
-      { name: "Luster Blue", hex: "#2563EB" },
-      { name: "Novel Orange", hex: "#EA580C" },
-      { name: "Pearl Arctic White", hex: "#F8FAFC" },
-      { name: "Magma Grey", hex: "#475569" },
-      { name: "Splendid Silver", hex: "#CBD5E1" }
-    ],
-    bodyStyle: "hatchback",
-    trimColumns: ["LXi / LXi CNG", "VXi / VXi AGS / VXi CNG", "ZXi / ZXi AGS / ZXi CNG", "ZXi+ / ZXi+ AGS"],
+    trimColumns: ["LXi / CNG", "VXi / AGS / CNG", "ZXi / AGS / CNG", "ZXi+ / AGS"],
     featureMatrix: [
       { name: "6 Airbags, ESP & Hill Hold", vals: [true, true, true, true] },
       { name: "All 4 Power Windows & Keyless", vals: [true, true, true, true] },
@@ -1249,16 +1363,7 @@ const CAR_KNOWLEDGE = {
       "Electric Sunroof, Head-Up Display (HUD) மற்றும் 360 டிகிரி கேமரா ஆகியவை பிரீமியம் SUV அனுபவத்தைத் தருகின்றன.",
       "மற்ற டர்போ SUV கார்களை விட Brezza பராமரிப்புச் செலவு மிகக் குறைவு மற்றும் நீண்ட ஆயுள் கொண்ட இன்ஜின்."
     ],
-    colors: [
-      { name: "Sizzling Red", hex: "#B91C1C" },
-      { name: "Brave Khaki", hex: "#57534E" },
-      { name: "Exuberant Blue", hex: "#1E40AF" },
-      { name: "Pearl Arctic White", hex: "#F8FAFC" },
-      { name: "Magma Grey", hex: "#475569" },
-      { name: "Splendid Silver", hex: "#CBD5E1" }
-    ],
-    bodyStyle: "suv",
-    trimColumns: ["LXi / LXi CNG", "VXi / VXi AT / VXi CNG", "ZXi / ZXi AT / ZXi CNG", "ZXi+ / ZXi+ AT"],
+    trimColumns: ["LXi / CNG", "VXi / AT / CNG", "ZXi / AT / CNG", "ZXi+ / AT"],
     featureMatrix: [
       { name: "6 Airbags, ESP & Hill Hold", vals: [true, true, true, true] },
       { name: "Projector Headlamps & Rear AC", vals: [true, true, true, true] },
@@ -1298,15 +1403,7 @@ const CAR_KNOWLEDGE = {
       "6-Speed Automatic கியர்பாக்ஸ் மற்றும் Paddle Shifters இருப்பதால் நீண்ட தூரப் பயணங்கள் களைப்பின்றி இருக்கும்.",
       "குடும்பப் பயன்பாடு மற்றும் டிராவல்ஸ் இரண்டிற்கும் இந்தியாவின் நம்பர் 1 MPV கார் இதுவே."
     ],
-    colors: [
-      { name: "Pearl Metallic Dignity Brown", hex: "#5C4033" },
-      { name: "Pearl Metallic Oxford Blue", hex: "#1E3A8A" },
-      { name: "Pearl Arctic White", hex: "#F8FAFC" },
-      { name: "Metallic Magma Grey", hex: "#475569" },
-      { name: "Splendid Silver", hex: "#CBD5E1" }
-    ],
-    bodyStyle: "mpv",
-    trimColumns: ["LXi (O)", "VXi (O) / VXi AT / VXi CNG", "ZXi (O) / ZXi AT / ZXi CNG", "ZXi+ / ZXi+ AT"],
+    trimColumns: ["LXi (O)", "VXi / AT / CNG", "ZXi / AT / CNG", "ZXi+ / AT"],
     featureMatrix: [
       { name: "4 Airbags, ESP & Hill Hold", vals: [true, true, true, true] },
       { name: "Projector Headlamps & 7-Seats", vals: [true, true, true, true] },
@@ -1345,16 +1442,7 @@ const CAR_KNOWLEDGE = {
       "341 லிட்டர் பெரிய பூட் ஸ்பேஸ் (Boot Space) இருப்பதால் குடும்பப் பயணத்திற்குத் தேவையான பொருட்களை எளிதாக வைக்கலாம்.",
       "குறைந்த பராமரிப்பு மற்றும் அதிக ரீசேல் மதிப்பு கொண்ட நம்பகமான குடும்பக் கார்."
     ],
-    colors: [
-      { name: "Poolside Blue", hex: "#0284C7" },
-      { name: "Nutmeg Brown", hex: "#5C4033" },
-      { name: "Solid White", hex: "#F8FAFC" },
-      { name: "Magma Grey", hex: "#475569" },
-      { name: "Silky Silver", hex: "#CBD5E1" },
-      { name: "Gallant Red", hex: "#B91C1C" }
-    ],
-    bodyStyle: "hatchback",
-    trimColumns: ["LXi / LXi CNG", "VXi / VXi AGS / VXi CNG", "ZXi / ZXi AGS", "ZXi+ / ZXi+ AGS"],
+    trimColumns: ["LXi / CNG", "VXi / AGS / CNG", "ZXi / AGS", "ZXi+ / AGS"],
     featureMatrix: [
       { name: "Dual Airbags, ABS+EBD & Sensors", vals: [true, true, true, true] },
       { name: "341L Boot & Central Locking", vals: [true, true, true, true] },
@@ -1393,16 +1481,7 @@ const CAR_KNOWLEDGE = {
       "AGS ஆட்டோமேட்டிக் மாடலில் Hill Hold வசதி இருப்பதால் மேம்பாலங்களில் வண்டி பின்னோக்கி நகராமல் பாதுகாப்பாகச் செல்லும்.",
       "313 லிட்டர் பெரிய பூட் ஸ்பேஸ் மற்றும் நவீன 7-இன்ச் டச்ஸ்கிரீன் வசதியுடன் பட்ஜெட்டிற்கு ஏற்ற பிரீமியம் ஹேட்ச்பேக்."
     ],
-    colors: [
-      { name: "Speedy Blue", hex: "#1D4ED8" },
-      { name: "Caffeine Brown", hex: "#5C4033" },
-      { name: "Solid Fire Red", hex: "#DC2626" },
-      { name: "Arctic White", hex: "#F8FAFC" },
-      { name: "Glistening Grey", hex: "#475569" },
-      { name: "Silky Silver", hex: "#CBD5E1" }
-    ],
-    bodyStyle: "hatchback",
-    trimColumns: ["LXi", "VXi / VXi AGS / VXi CNG", "ZXi / ZXi AGS", "ZXi+ / ZXi+ AGS"],
+    trimColumns: ["LXi", "VXi / AGS / CNG", "ZXi / AGS", "ZXi+ / AGS"],
     featureMatrix: [
       { name: "Dual Airbags, ABS & Idle Start-Stop", vals: [true, true, true, true] },
       { name: "All 4 Power Windows & 60:40 Split", vals: [false, true, true, true] },
@@ -1439,16 +1518,7 @@ const CAR_KNOWLEDGE = {
       "பெட்ரோலில் 25.30 km/l மற்றும் CNG-யில் 32.73 km/kg மைலேஜ் தருவதால் பைக் செலவிற்கு இணையாகக் காரில் பயணிக்கலாம்.",
       "முதல் முறையாக கார் வாங்குபவர்களுக்கு மிகச் சிறந்த தேர்வாகும்."
     ],
-    colors: [
-      { name: "Solid Sizzle Orange", hex: "#EA580C" },
-      { name: "Pearl Starry Blue", hex: "#1E40AF" },
-      { name: "Solid Fire Red", hex: "#DC2626" },
-      { name: "Solid White", hex: "#F8FAFC" },
-      { name: "Metallic Granite Grey", hex: "#475569" },
-      { name: "Metallic Silky Silver", hex: "#CBD5E1" }
-    ],
-    bodyStyle: "suv",
-    trimColumns: ["STD", "LXi / LXi CNG", "VXi / VXi AGS / VXi CNG", "VXi+ / VXi+ AGS"],
+    trimColumns: ["STD", "LXi / CNG", "VXi / AGS / CNG", "VXi+ / AGS"],
     featureMatrix: [
       { name: "Dual Airbags, ABS & 180mm Clearance", vals: [true, true, true, true] },
       { name: "Air Conditioner & Power Steering", vals: [false, true, true, true] },
@@ -1485,16 +1555,7 @@ const CAR_KNOWLEDGE = {
       "குறைந்த விலையில் ஆட்டோமேட்டிக் (AGS) கியர்பாக்ஸ் வசதி இருப்பதால் புதிய டிரைவர்களும் எளிதாக ஓட்டலாம்.",
       "எந்த ஊருக்குச் சென்றாலும் உடனடி சர்வீஸ் மற்றும் அதிக மறுவிற்பனை மதிப்பு (Resale Value) கொண்டது."
     ],
-    colors: [
-      { name: "Speedy Blue", hex: "#1D4ED8" },
-      { name: "Earth Gold", hex: "#B45309" },
-      { name: "Sizzling Red", hex: "#DC2626" },
-      { name: "Solid White", hex: "#F8FAFC" },
-      { name: "Granite Grey", hex: "#475569" },
-      { name: "Silky Silver", hex: "#CBD5E1" }
-    ],
-    bodyStyle: "hatchback",
-    trimColumns: ["STD", "LXi / LXi CNG", "VXi / VXi AGS / VXi CNG", "VXi+ / VXi+ AGS"],
+    trimColumns: ["STD", "LXi / CNG", "VXi / AGS / CNG", "VXi+ / AGS"],
     featureMatrix: [
       { name: "Dual Airbags, ABS+EBD & Sensors", vals: [true, true, true, true] },
       { name: "Air Conditioner & Power Steering", vals: [false, true, true, true] },
@@ -1531,15 +1592,7 @@ const CAR_KNOWLEDGE = {
       "அகலமான ஸ்லைடிங் கதவுகள் (Sliding Doors) இருப்பதால் எளிதாக ஏறி இறங்கவும், சரக்குகளை ஏற்றவும் வசதியாக இருக்கும்.",
       "குறைந்த முதலீட்டில் அதிக வருமானம் ஈட்டித் தரும் நம்பகமான வாகனம்."
     ],
-    colors: [
-      { name: "Metallic Brisk Blue", hex: "#1E40AF" },
-      { name: "Solid White", hex: "#F8FAFC" },
-      { name: "Metallic Glistening Grey", hex: "#475569" },
-      { name: "Metallic Silky Silver", hex: "#CBD5E1" },
-      { name: "Pearl Midnight Black", hex: "#0F172A" }
-    ],
-    bodyStyle: "mpv",
-    trimColumns: ["5 STR STD", "7 STR STD", "5 STR AC / AC CNG"],
+    trimColumns: ["5 STR STD", "7 STR STD", "5 STR AC / CNG"],
     featureMatrix: [
       { name: "Dual Airbags, ABS+EBD & Sensors", vals: [true, true, true] },
       { name: "1.2L K12N Engine & Sliding Doors", vals: [true, true, true] },
@@ -1552,11 +1605,121 @@ const CAR_KNOWLEDGE = {
       { name: "7 STR STD (Petrol)", highlights: "7-Seater Layout, Dual Airbags, ABS+EBD, Sliding Doors" },
       { name: "5 STR AC (Petrol / CNG)", highlights: "Factory-Fitted Air Conditioner & Heater, 26.78 km/kg CNG Option" }
     ]
+  },
+  "VICTORIS": {
+    tagline: "Flagship Arena SUV • Strong Hybrid, AllGrip AWD & 5-Star Safety",
+    sub: "1.5L Strong Hybrid & K15C Smart Hybrid / S-CNG | Level-2 ADAS | Panoramic Sunroof",
+    specs: [
+      { label: "Engine", val: "1.5L Strong Hybrid / Smart Hybrid / S-CNG" },
+      { label: "Mileage", val: "27.97 km/l Hybrid | 21.18 km/l Petrol" },
+      { label: "Safety", val: "6 Airbags Std, Level-2 ADAS, 360° HD Cam" },
+      { label: "SUV Tech", val: "Panoramic Sunroof, Ventilated Seats, HUD" }
+    ],
+    usps: [
+      { title: "Segment-Leading 27.97 km/l Strong Hybrid Efficiency", desc: "Self-charging EV + Petrol powertrain delivers extraordinary city & highway mileage." },
+      { title: "Level-2 ADAS & 6 Airbags Standard Protection", desc: "Adaptive Cruise Control, Lane Keep Assist, Blind Spot Monitor, and 360° HD Camera." },
+      { title: "First-Class Panoramic Sunroof & Ventilated Seats", desc: "Dual-pane panoramic sunroof, front ventilated seats, HUD, and 10.1\" SmartPlay Pro+." },
+      { title: "AllGrip Select AWD & Underbody S-CNG Option", desc: "True all-weather SUV capability plus factory-fitted S-CNG with full boot space." }
+    ],
+    tamilPitch: [
+      "Maruti Arena-வின் பிரம்மாண்ட ஃபிளாக்ஷிப் SUV மாடலான Victoris-ல் Strong Hybrid மூலம் 27.97 km/l வரை அபார மைலேஜ் கிடைக்கிறது.",
+      "பாதுகாப்பிற்காக 6 ஏர்பேக்குகள் ஸ்டாண்டர்டாகவும், Level-2 ADAS, 360 டிகிரி கேமரா மற்றும் Head-Up Display (HUD) வசதிகளும் உள்ளன.",
+      "பெரிய Panoramic Sunroof, Ventilated Front Seats மற்றும் 10.1-இன்ச் SmartPlay Pro+ டச்ஸ்கிரீன் பிரீமியம் சொகுசு அனுபவத்தைத் தருகிறது.",
+      "Creta மற்றும் Seltos கார்களை விட மிகக் குறைந்த எரிபொருள் செலவு, குறைந்த சர்வீஸ் செலவு மற்றும் அதிக ரீசேல் மதிப்பு கொண்ட SUV."
+    ],
+    trimColumns: ["LXi / CNG", "VXi / AT / CNG", "ZXi / ZXi+ (Std)", "ZXi(O) / ZXi+(O)"],
+    featureMatrix: [
+      { name: "6 Airbags, ESP & Hill Hold Std", vals: [true, true, true, true] },
+      { name: "Auto Climate Control & Rear AC", vals: [true, true, true, true] },
+      { name: "7\" SmartPlay Pro & Reverse Cam", vals: [false, true, true, false] },
+      { name: "LED Projector Headlamps & Alloys", vals: [false, false, true, true] },
+      { name: "Cruise Control & Auto Headlamps", vals: [false, true, true, true] },
+      { name: "Panoramic Sunroof (Only in (O))", vals: [false, false, false, true] },
+      { name: "10.1\" SmartPlay Pro+ & Wireless Chg", vals: [false, false, true, true] },
+      { name: "Ventilated Seats, HUD & 360° Cam", vals: [false, false, true, true] },
+      { name: "Level-2 ADAS & Strong Hybrid Tech", vals: [false, false, true, true] }
+    ],
+    variants: [
+      { name: "LXi (1.5L 5MT / S-CNG)", highlights: "6 Airbags, ESP, Hill Hold, Auto AC, Rear AC Vents, Push Start/Stop" },
+      { name: "VXi (1.5L 5MT / 6AT / S-CNG)", highlights: "7\" SmartPlay Pro, Reverse Camera, Cruise Control, Roof Rails, Connected Tech" },
+      { name: "ZXi / ZXi+ (Std 5MT / 6AT / Hybrid)", highlights: "LED Projector Headlamps, Precision Cut Alloys, Auto Headlamps (No Panoramic Sunroof)" },
+      { name: "ZXi (O) / ZXi+ (O) (Optional)", highlights: "Panoramic Sunroof, Level-2 ADAS, Ventilated Seats, 360° HD Camera, HUD, 10.1\" Screen" }
+    ]
   }
 };
 
+const DEFAULT_BROCHURE_DIRECTORY = [
+  { model: "VICTORIS", subtitle: "Flagship Arena SUV • Strong Hybrid & AllGrip", url: "https://www.marutisuzuki.com/arena/victoris" },
+  { model: "DAZZLING NEW DZIRE", subtitle: "5-Star GNCAP Sedan • Z-Series & S-CNG", url: "https://www.marutisuzuki.com/arena/dzire" },
+  { model: "SWIFT", subtitle: "Epic New Swift • 1.2L Z-Series & S-CNG", url: "https://www.marutisuzuki.com/arena/swift" },
+  { model: "BREZZA", subtitle: "City-Bred Compact SUV • 1.5L Smart Hybrid", url: "https://www.marutisuzuki.com/arena/brezza" },
+  { model: "ERTIGA", subtitle: "India's #1 7-Seater Family & Fleet MPV", url: "https://www.marutisuzuki.com/arena/ertiga" },
+  { model: "WAGON-R", subtitle: "Tall-Boy Hatchback • 1.0L / 1.2L & S-CNG", url: "https://www.marutisuzuki.com/arena/wagonr" },
+  { model: "CELERIO", subtitle: "26.68 km/l Mileage Leader • DualJet ISS", url: "https://www.marutisuzuki.com/arena/celerio" },
+  { model: "S-PRESSO", subtitle: "Mini-SUV Stance • 180mm Ground Clearance", url: "https://www.marutisuzuki.com/arena/s-presso" },
+  { model: "ALTO K10", subtitle: "India's Most Trusted Entry Hatchback", url: "https://www.marutisuzuki.com/arena/alto-k10" },
+  { model: "EECO", subtitle: "5 & 7 Seater Family & Business Van", url: "https://www.marutisuzuki.com/arena/eeco" }
+];
+
+let customBrochureLinks = JSON.parse(localStorage.getItem("gc_custom_brochure_links") || "{}");
+
+function getBrochureUrlForModel(modelName) {
+  if (customBrochureLinks[modelName] && customBrochureLinks[modelName].trim()) {
+    return customBrochureLinks[modelName].trim();
+  }
+  const found = DEFAULT_BROCHURE_DIRECTORY.find(d => d.model === modelName);
+  return found ? found.url : "https://www.marutisuzuki.com/arena";
+}
+
 // ==================== COMPETITOR COMPARISON MATRIX ====================
 const COMPARISONS = [
+  {
+    id: "victoris_creta",
+    arenaModel: "VICTORIS",
+    rivalName: "Hyundai Creta",
+    otherRivals: ["Kia Seltos", "Toyota Hyryder"],
+    title: "Victoris vs Hyundai Creta",
+    arenaName: "Maruti Victoris",
+    rows: [
+      ["1. Mileage (Hybrid / Petrol)", "27.97 km/l Strong Hybrid | 21.18 Petrol", "17.4 – 18.4 km/l Petrol (No Hybrid)"],
+      ["2. Factory S-CNG Option", "Available (Full Boot Underbody CNG)", "Not Available"],
+      ["3. Safety & ADAS Suite", "6 Airbags Std + Level-2 ADAS + 360° Cam", "6 Airbags + ADAS (Top Variant Only)"],
+      ["4. Sunroof & Cabin Comfort", "Panoramic Sunroof + Ventilated Seats", "Panoramic Sunroof + Ventilated Seats"],
+      ["5. Cockpit Tech & HUD", "Head-Up Display (HUD) + 10.1\" Pro+", "10.25\" Screen (No HUD)"],
+      ["6. All-Wheel Drive Option", "AllGrip Select AWD Available", "Front-Wheel Drive Only"],
+      ["7. Service Network Reach", "4,500+ Arena Workshops Nationwide", "Limited Rural/Tier-3 Service"],
+      ["8. 5-Yr Maintenance & Resale", "Lowest Running Cost & #1 SUV Resale", "Higher Spares & Maintenance Cost"]
+    ],
+    tamilNotes: [
+      "Hyundai Creta-வில் இல்லாத Strong Hybrid (27.97 km/l) மற்றும் கம்பெனி ஃபிட்டட் S-CNG ஆப்ஷன் Victoris-ல் உள்ளது.",
+      "Victoris-ல் Head-Up Display (HUD), Panoramic Sunroof, Ventilated Seats மற்றும் Level-2 ADAS ஆகிய அனைத்து பிரீமியம் வசதிகளும் உள்ளன.",
+      "பெட்ரோல் செலவில் Creta-வை விட லிட்டருக்கு 9 கி.மீ வரை கூடுதல் மைலேஜ் தருவதால் ஆண்டுக்கு ₹45,000+ சேமிக்கலாம்.",
+      "Maruti Suzuki-யின் குறைந்த சர்வீஸ் செலவு மற்றும் அதிக ரீசேல் மதிப்பு Victoris-ன் மிகப் பெரிய பலம்."
+    ]
+  },
+  {
+    id: "victoris_seltos",
+    arenaModel: "VICTORIS",
+    rivalName: "Kia Seltos",
+    otherRivals: ["Hyundai Creta", "Honda Elevate"],
+    title: "Victoris vs Kia Seltos",
+    arenaName: "Maruti Victoris",
+    rows: [
+      ["1. Fuel Efficiency Leader", "27.97 km/l Strong Hybrid | 21.18 Petrol", "17.0 – 17.9 km/l Petrol"],
+      ["2. Factory S-CNG SUV", "Available with Underbody Twin-Cylinder", "Not Available"],
+      ["3. Safety & Driver Assist", "6 Airbags Std + Level-2 ADAS + 360° Cam", "6 Airbags + ADAS (Higher Trims)"],
+      ["4. Sunroof & Comfort", "Panoramic Sunroof + Ventilated Front Seats", "Panoramic Sunroof + Ventilated Seats"],
+      ["5. Ride Comfort & Suspension", "Tuned for Indian Roads & Speed Breakers", "Stiffer Sporty Ride Quality"],
+      ["6. Drivetrain Versatility", "2WD, AllGrip AWD & Strong Hybrid", "2WD Only"],
+      ["7. Spare Parts & Service", "Affordable Spares Across Every Town", "Expensive Body & Service Parts"],
+      ["8. Long-Term Resale Value", "Highest Pre-Owned Demand & Resale", "Moderate Resale Value"]
+    ],
+    tamilNotes: [
+      "Kia Seltos-ஐ விட Victoris Strong Hybrid லிட்டருக்கு சுமார் 10 கி.மீ கூடுதல் மைலேஜ் (27.97 km/l) தருகிறது.",
+      "இந்திய சாலைகளுக்கு ஏற்ற மென்மையான சஸ்பென்ஷன் மற்றும் AllGrip AWD வசதி Victoris-ல் உள்ளது.",
+      "உதிரிபாகங்கள் விலை, சர்வீஸ் நெட்வொர்க் மற்றும் மறுவிற்பனை விலையில் Victoris நிகரற்றது."
+    ]
+  },
   {
     id: "dzire_aura",
     arenaModel: "DAZZLING NEW DZIRE",
@@ -1698,12 +1861,467 @@ const COMPARISONS = [
   }
 ];
 
+// ==================== FULL 8-ROW SPECS DICTIONARY FOR ALL ARENA & RIVAL MODELS ====================
+const ARENA_COMPARE_SPECS = {
+  "VICTORIS": {
+    name: "Maruti Victoris",
+    specs: [
+      "6 Airbags Std + Level-2 ADAS + 360° Cam",
+      "27.97 km/l Strong Hybrid | 21.18 Petrol",
+      "Available (Full Boot Underbody S-CNG)",
+      "Panoramic Sunroof (in (O)) + Ventilated Seats",
+      "Head-Up Display (HUD) + 10.1\" Pro+",
+      "1.5L Strong Hybrid / K15C Smart Hybrid",
+      "AllGrip AWD Option + Spacious 5-Seater",
+      "Lowest Running Cost & #1 SUV Resale"
+    ]
+  },
+  "DAZZLING NEW DZIRE": {
+    name: "New Dzire",
+    specs: [
+      "5-Star GNCAP | 6 Airbags & ESP Std",
+      "24.79 – 25.71 km/l (Best-in-Class)",
+      "33.73 km/kg (Highest Sedan CNG)",
+      "Electric Sunroof + 360° HD Camera",
+      "9\" SmartPlay Pro+ Wireless CarPlay",
+      "1.2L Z-Series High-Torque Dual VVT",
+      "382L Boot + Rear AC & Fast Charging",
+      "Lowest Maintenance & #1 Sedan Resale"
+    ]
+  },
+  "SWIFT": {
+    name: "All-New Swift",
+    specs: [
+      "6 Airbags, ESP & Hill Hold Std",
+      "24.80 – 25.75 km/l (Segment #1)",
+      "32.85 km/kg Factory S-CNG",
+      "LED Projector Headlamps + Reverse Cam",
+      "9\" SmartPlay Pro+ + Arkamys Sound",
+      "1.2L Z-Series Z12E Petrol / S-CNG",
+      "Rear AC Vents + Dual Fast USB Ports",
+      "#1 Hatchback Resale in India"
+    ]
+  },
+  "BREZZA": {
+    name: "Maruti Brezza",
+    specs: [
+      "6 Airbags, ESP, Hill Hold | 4-Star GNCAP",
+      "19.89 km/l Petrol (Smart Hybrid)",
+      "25.51 km/kg Factory S-CNG SUV",
+      "Electric Sunroof + 360° HD Camera",
+      "Head-Up Display (HUD) + 9\" Pro+ Screen",
+      "1.5L 4-Cyl Smooth K15C Smart Hybrid",
+      "198mm Ground Clearance + 328L Boot",
+      "Fastest Service & Highest SUV Resale"
+    ]
+  },
+  "ERTIGA": {
+    name: "Maruti Ertiga",
+    specs: [
+      "4 Airbags, ESP & Hill Hold Std",
+      "20.51 km/l (Smart Hybrid Tech)",
+      "26.11 km/kg Factory S-CNG MPV",
+      "Projector Headlamps + Machined Alloys",
+      "7\" SmartPlay Pro + Cruise Control",
+      "1.5L K15C Smart Hybrid + 6-Speed AT",
+      "True 7-Seater + Roof-Mounted Rear AC",
+      "India's #1 MPV Resale Value"
+    ]
+  },
+  "WAGON-R": {
+    name: "Maruti Wagon-R",
+    specs: [
+      "Dual Airbags, ABS+EBD, ESP & Hill Hold",
+      "25.19 km/l (Idle Start-Stop)",
+      "34.05 km/kg (Segment Leader CNG)",
+      "Front Fog Lamps + Rear Wiper/Washer",
+      "7\" SmartPlay Studio + Steering Controls",
+      "1.0L & Smooth 1.2L 4-Cyl DualJet",
+      "Tall-Boy Cabin + 341L Large Boot",
+      "Unmatched Family Car Resale Value"
+    ]
+  },
+  "CELERIO": {
+    name: "Maruti Celerio",
+    specs: [
+      "Dual Airbags, ABS+EBD & Hill Hold (AGS)",
+      "26.68 km/l (India's #1 Petrol Mileage)",
+      "34.43 km/kg Factory S-CNG",
+      "Push Button Start/Stop + 15\" Black Alloys",
+      "7\" SmartPlay Studio + Steering Controls",
+      "1.0L K10C DualJet Dual VVT ISS",
+      "313L Segment-Leading Boot Space",
+      "Lowest Running Cost & High Resale"
+    ]
+  },
+  "S-PRESSO": {
+    name: "Maruti S-Presso",
+    specs: [
+      "Dual Airbags, ABS+EBD, ESP & Hill Hold",
+      "25.30 km/l Petrol (Idle Start-Stop)",
+      "32.73 km/kg Factory S-CNG",
+      "180mm High SUV Ground Clearance",
+      "7\" SmartPlay Studio + Digital Cluster",
+      "1.0L K10C DualJet Petrol / AGS",
+      "Commanding High Seating + 4.5m Radius",
+      "Ultra-Low Maintenance & High Resale"
+    ]
+  },
+  "ALTO K10": {
+    name: "Maruti Alto K10",
+    specs: [
+      "Dual Airbags, ABS+EBD, ESP & Sensors",
+      "24.90 km/l Petrol (K10C DualJet)",
+      "33.85 km/kg Factory S-CNG",
+      "Compact City Agility + Roof Antenna",
+      "7\" SmartPlay Studio + 4 Speakers",
+      "1.0L K10C DualJet 5MT / AGS Auto",
+      "Comfortable 5-Seater + HEARTECT Body",
+      "Lowest Total Ownership Cost & #1 Resale"
+    ]
+  },
+  "EECO": {
+    name: "Maruti Eeco",
+    specs: [
+      "Dual Airbags, ABS+EBD & Reverse Sensors",
+      "19.71 km/l Petrol (1.2L K12N)",
+      "26.78 km/kg Factory S-CNG",
+      "Wide Sliding Doors + Reclining Front Seats",
+      "Digital Instrument Cluster + Heater/AC",
+      "1.2L K12N 4-Cyl High-Torque Engine",
+      "5 & 7-Seater Options + 540L Cargo Boot",
+      "Highest Commercial & Family Resale"
+    ]
+  }
+};
+
+const CUSTOM_RIVAL_DB = [
+  {
+    keys: ["sonet", "kia sonet"],
+    name: "Kia Sonet",
+    specs: [
+      "6 Airbags + ADAS (Top Variant Only)",
+      "18.4 – 19.2 km/l Petrol",
+      "Not Available (No Factory CNG)",
+      "Sunroof + 360° Cam (Higher Trims Only)",
+      "8\" / 10.25\" Touchscreen (No HUD)",
+      "1.2L NA / 1.0L Turbo Petrol",
+      "385L Boot (Tighter Rear Knee Room)",
+      "Expensive Spares & Service Cost"
+    ],
+    tamilNotes: [
+      "Kia Sonet காரில் கம்பெனி ஃபிட்டட் CNG ஆப்ஷன் கிடையாது; ஆனால் Maruti கார்களில் அதிக மைலேஜ் தரும் S-CNG உள்ளது.",
+      "Kia Sonet-ஐ விட Maruti கார்களின் பராமரிப்புச் செலவு, உதிரிபாகங்கள் விலை மற்றும் ரீசேல் மதிப்பு மிகச் சிறந்தது.",
+      "வேலூர் மற்றும் சுற்றுவட்டார நகரங்களில் Maruti சர்வீஸ் சென்டர்கள் எளிதில் அணுகக்கூடியவை."
+    ]
+  },
+  {
+    keys: ["venue", "hyundai venue"],
+    name: "Hyundai Venue",
+    specs: [
+      "6 Airbags + ADAS (Top Variant Only)",
+      "17.5 – 18.3 km/l Petrol",
+      "Not Available (No Factory CNG)",
+      "Electric Sunroof (No 360° Camera)",
+      "8\" Touchscreen (No Head-Up Display)",
+      "1.2L Kappa / 1.0L Turbo Petrol",
+      "350L Boot + Compact Rear Seat",
+      "Higher Maintenance & Lower Resale"
+    ],
+    tamilNotes: [
+      "Hyundai Venue-வில் 360 டிகிரி கேமரா, Head-Up Display மற்றும் கம்பெனி CNG வசதி கிடையாது.",
+      "மைலேஜ் மற்றும் குறைந்த சர்வீஸ் செலவில் Maruti கார் Venue-வை விட ஆண்டுக்கு ₹30,000+ மிச்சப்படுத்தும்."
+    ]
+  },
+  {
+    keys: ["creta", "hyundai creta"],
+    name: "Hyundai Creta",
+    specs: [
+      "6 Airbags + ADAS (Top Variant Only)",
+      "17.4 – 18.4 km/l Petrol (No Hybrid)",
+      "Not Available (No Factory CNG)",
+      "Panoramic Sunroof + Ventilated Seats",
+      "10.25\" Screen (No Head-Up Display)",
+      "1.5L MPi / 1.5L Turbo Petrol",
+      "Front-Wheel Drive Only (No AWD)",
+      "Higher Spares & Maintenance Cost"
+    ],
+    tamilNotes: [
+      "Hyundai Creta-வில் இல்லாத Strong Hybrid (27.97 km/l) மற்றும் கம்பெனி S-CNG ஆப்ஷன் Victoris-ல் உள்ளது.",
+      "பெட்ரோல் செலவில் Creta-வை விட லிட்டருக்கு 9 கி.மீ வரை கூடுதல் மைலேஜ் கிடைக்கும்."
+    ]
+  },
+  {
+    keys: ["seltos", "kia seltos"],
+    name: "Kia Seltos",
+    specs: [
+      "6 Airbags + ADAS (Higher Trims)",
+      "17.0 – 17.9 km/l Petrol",
+      "Not Available (No Factory CNG)",
+      "Panoramic Sunroof + Ventilated Seats",
+      "10.25\" Dual Screen Cockpit",
+      "1.5L NA / 1.5L Turbo Petrol",
+      "Stiffer Ride Quality + 2WD Only",
+      "Expensive Body & Service Parts"
+    ],
+    tamilNotes: [
+      "Kia Seltos-ஐ விட Maruti SUV-களில் மென்மையான சஸ்பென்ஷன், குறைந்த உதிரிபாக விலை மற்றும் அதிக மைலேஜ் கிடைக்கும்."
+    ]
+  },
+  {
+    keys: ["punch", "tata punch"],
+    name: "Tata Punch",
+    specs: [
+      "5-Star GNCAP | Dual Airbags (No ESP Std)",
+      "18.8 – 20.09 km/l Petrol",
+      "26.99 km/kg iCNG",
+      "Sunroof in Top Trim (No 360° Cam)",
+      "7\" / 10.25\" Touchscreen",
+      "1.2L 3-Cyl Revotron (More Vibration)",
+      "366L Boot + Compact Cabin",
+      "Longer Service Wait & Lower Resale"
+    ],
+    tamilNotes: [
+      "Tata Punch-ல் 3-சிலிண்டர் இன்ஜின் அதிர்வு (Vibration) அதிகம்; Maruti கார்களில் மிக ஸ்மூத்தான இன்ஜின் மற்றும் 25+ km/l மைலேஜ் கிடைக்கும்.",
+      "Maruti-யின் விரைவான சர்வீஸ் மற்றும் அதிக ரீசேல் மதிப்பு Punch-ஐ விட மிகச் சிறந்தது."
+    ]
+  },
+  {
+    keys: ["exter", "hyundai exter"],
+    name: "Hyundai Exter",
+    specs: [
+      "6 Airbags Standard",
+      "19.2 – 19.4 km/l Petrol",
+      "27.1 km/kg Hy-CNG",
+      "Single-Pane Sunroof (No 360° Cam)",
+      "8\" Touchscreen + Dashcam",
+      "1.2L 4-Cyl Kappa Petrol",
+      "391L Boot + Tall Stance",
+      "Higher Spare Parts & Service Cost"
+    ],
+    tamilNotes: [
+      "Hyundai Exter-ஐ விட Maruti கார்களில் 5–6 km/l கூடுதல் மைலேஜும் குறைந்த சர்வீஸ் செலவும் கிடைக்கும்."
+    ]
+  },
+  {
+    keys: ["tigor", "tata tigor"],
+    name: "Tata Tigor",
+    specs: [
+      "4-Star GNCAP | Dual Airbags",
+      "19.28 km/l Petrol",
+      "26.49 km/kg iCNG",
+      "No Sunroof / No 360° Camera",
+      "7\" Harman Touchscreen",
+      "1.2L 3-Cyl Revotron Engine",
+      "419L Boot (Smaller Rear Cabin)",
+      "Lower Resale & Higher Maintenance"
+    ],
+    tamilNotes: [
+      "Tata Tigor-ஐ விட Maruti கார்களில் 6 ஏர்பேக்குகள், அதிக மைலேஜ் (25.71 km/l Petrol / 33.73 km/kg CNG) மற்றும் மிக அதிக ரீசேல் மதிப்பு உள்ளது."
+    ]
+  },
+  {
+    keys: ["tiago", "tata tiago"],
+    name: "Tata Tiago",
+    specs: [
+      "4-Star GNCAP | Dual Airbags",
+      "19.0 – 20.09 km/l Petrol",
+      "26.49 km/kg iCNG",
+      "No Sunroof / Basic Styling",
+      "7\" Harman Touchscreen",
+      "1.2L 3-Cyl Revotron (Noisy Cabin)",
+      "242L Small Boot Space",
+      "Lower Resale Value"
+    ],
+    tamilNotes: [
+      "Tata Tiago-வை விட Maruti கார்களில் அதிக மைலேஜ், ஸ்மூத்தான இன்ஜின் மற்றும் குறைந்த சர்வீஸ் செலவு கிடைக்கும்."
+    ]
+  },
+  {
+    keys: ["altroz", "tata altroz"],
+    name: "Tata Altroz",
+    specs: [
+      "5-Star GNCAP | 6 Airbags (Select Trims)",
+      "19.33 km/l Petrol",
+      "26.20 km/kg iCNG",
+      "Sunroof + 360° Cam (Top Trim)",
+      "10.25\" Touchscreen",
+      "1.2L 3-Cyl Revotron Engine",
+      "345L Boot + Low Ground Clearance",
+      "Higher Maintenance & Moderate Resale"
+    ],
+    tamilNotes: [
+      "Tata Altroz-ஐ விட Maruti கார்களில் பெட்ரோல் & CNG மைலேஜ் மிக அதிகம் மற்றும் சர்வீஸ் செலவு பாதியாகக் குறையும்."
+    ]
+  },
+  {
+    keys: ["nexon", "tata nexon"],
+    name: "Tata Nexon",
+    specs: [
+      "5-Star GNCAP | 6 Airbags Std",
+      "17.44 km/l Petrol",
+      "24.0 km/kg iCNG",
+      "Electric Sunroof + 360° Camera",
+      "10.25\" Screen (No Head-Up Display)",
+      "1.2L 3-Cyl Turbo (More Vibration)",
+      "382L Boot + 208mm Clearance",
+      "Longer Service Wait & Lower Resale"
+    ],
+    tamilNotes: [
+      "Tata Nexon-ஐ விட Maruti SUV-களில் 4-சிலிண்டர் ஸ்மூத் இன்ஜின், சிறந்த மைலேஜ் மற்றும் நம்பகமான சர்வீஸ் உள்ளது."
+    ]
+  },
+  {
+    keys: ["aura", "hyundai aura"],
+    name: "Hyundai Aura",
+    specs: [
+      "2-Star GNCAP | 6 Airbags",
+      "17.0 – 20.5 km/l Petrol",
+      "28.4 km/kg CNG",
+      "Not Available (No Sunroof / 360° Cam)",
+      "8\" Wired Touchscreen",
+      "1.2L Kappa 4-Cyl",
+      "402L Boot + Rear AC",
+      "Higher Spares & Moderate Resale"
+    ],
+    tamilNotes: [
+      "Hyundai Aura-வை விட Maruti கார்களில் 5–6 km/l கூடுதல் மைலேஜ் மற்றும் அதிக மறுவிற்பனை மதிப்பு உள்ளது."
+    ]
+  },
+  {
+    keys: ["amaze", "honda amaze"],
+    name: "Honda Amaze",
+    specs: [
+      "6 Airbags + ADAS (Top Trim)",
+      "18.65 – 19.46 km/l Petrol",
+      "Not Available (No Factory CNG)",
+      "No Sunroof / No 360° Camera",
+      "8\" Touchscreen",
+      "1.2L i-VTEC Petrol",
+      "416L Boot Space",
+      "Limited Tier-2/3 Service & Moderate Resale"
+    ],
+    tamilNotes: [
+      "Honda Amaze-ல் கம்பெனி CNG வசதி இல்லை; Maruti கார்களில் 33+ km/kg CNG மைலேஜும் பரவலான சர்வீஸ் நெட்வொர்க்கும் உள்ளது."
+    ]
+  },
+  {
+    keys: ["carens", "kia carens"],
+    name: "Kia Carens",
+    specs: [
+      "6 Airbags + ESP Std",
+      "15.7 – 16.5 km/l Petrol",
+      "Not Available (No Factory CNG)",
+      "Sunroof in Higher Trims Only",
+      "8\" / 10.25\" Touchscreen",
+      "1.5L NA / 1.5L Turbo Petrol",
+      "7-Seater + Roof AC Vents",
+      "Expensive Spares & Higher Price"
+    ],
+    tamilNotes: [
+      "Kia Carens-ஐ விட Maruti கார்களில் விலை மிகக் குறைவு, S-CNG வசதி உள்ளது மற்றும் பராமரிப்புச் செலவு மிகவும் சிக்கனமானது."
+    ]
+  },
+  {
+    keys: ["kwid", "renault kwid"],
+    name: "Renault Kwid",
+    specs: [
+      "1-Star GNCAP | Dual Airbags",
+      "21.46 – 22.3 km/l Petrol",
+      "Not Available (No Factory CNG)",
+      "Basic Styling (No Rear Power Windows)",
+      "8\" MediaNAV Touchscreen",
+      "1.0L 3-Cyl SCe Engine",
+      "279L Boot Space",
+      "Very Low Resale & Limited Service"
+    ],
+    tamilNotes: [
+      "Renault Kwid-ஐ விட Maruti கார்களில் அதிக மைலேஜ் (25+ km/l Petrol & 33+ km/kg CNG), சிறந்த ரீசேல் மதிப்பு மற்றும் எங்கும் கிடைக்கும் சர்வீஸ் வசதி உள்ளது."
+    ]
+  },
+  {
+    keys: ["3xo", "xuv 3xo", "xuv300", "mahindra"],
+    name: "Mahindra XUV 3XO",
+    specs: [
+      "5-Star BNCAP | 6 Airbags + ADAS",
+      "18.06 – 20.1 km/l Petrol",
+      "Not Available (No Factory CNG)",
+      "Panoramic Sunroof + 360° Cam (Top)",
+      "10.25\" Screen (No Head-Up Display)",
+      "1.2L 3-Cyl Turbo Petrol",
+      "364L Boot Space",
+      "Higher Fuel & Maintenance Cost"
+    ],
+    tamilNotes: [
+      "Mahindra XUV 3XO-வில் CNG ஆப்ஷன் கிடையாது; Maruti SUV-களில் அதிக மைலேஜ், குறைந்த சர்வீஸ் செலவு மற்றும் நம்பகமான எலக்ட்ரானிக்ஸ் உள்ளது."
+    ]
+  },
+  {
+    keys: ["hyryder", "toyota hyryder", "taisor", "glanza", "rumion"],
+    name: "Toyota Rival",
+    specs: [
+      "6 Airbags + ESP & Hill Hold",
+      "19.3 – 27.97 km/l",
+      "25.5 – 26.6 km/kg CNG",
+      "Similar Platform Features",
+      "9\" SmartPlay Infotainment",
+      "1.2L / 1.5L K-Series / Hybrid",
+      "Comparable Cabin & Boot Space",
+      "Longer Waiting Period vs Arena"
+    ],
+    tamilNotes: [
+      "Maruti Arena கார்களில் உடனடி டெலிவரி (Ready Stock), சிறப்பான சலுகைகள் மற்றும் பரந்த சர்வீஸ் நெட்வொர்க் கிடைக்கும்."
+    ]
+  }
+];
+
+const COMPARISON_ROW_LABELS = [
+  "1. Safety Rating & Airbags",
+  "2. Petrol Mileage (ARAI)",
+  "3. Factory S-CNG Option",
+  "4. Sunroof & Exterior Tech",
+  "5. Infotainment & Cockpit",
+  "6. Engine & Transmission",
+  "7. Cabin, Space & Utility",
+  "8. Service Cost & Resale"
+];
+
+function lookupCustomRival(inputText) {
+  const clean = (inputText || "").trim();
+  if (!clean) return null;
+  const lower = clean.toLowerCase();
+  const matched = CUSTOM_RIVAL_DB.find(item => item.keys.some(k => lower.includes(k) || k.includes(lower)));
+  if (matched) {
+    return {
+      label: clean,
+      specs: matched.specs,
+      tamilNotes: matched.tamilNotes
+    };
+  }
+  return {
+    label: clean,
+    specs: [
+      "Standard Segment Airbags & ABS",
+      "17.5 – 19.5 km/l Petrol (Approx.)",
+      "Limited / No Factory CNG Option",
+      "Select Features in Top Trims Only",
+      "7\" – 8\" Standard Touchscreen",
+      "1.0L – 1.5L Segment Engine",
+      "Standard 5-Seater Cabin & Boot",
+      "Higher Spares & Moderate Resale"
+    ],
+    tamilNotes: [
+      `${clean} காருடன் ஒப்பிடும்போது Maruti Suzuki Arena கார்களில் அதிக மைலேஜ், குறைந்த பராமரிப்புச் செலவு மற்றும் மிக அதிக மறுவிற்பனை மதிப்பு (Resale Value) கிடைக்கும்.`,
+      `வேலூர் மற்றும் இந்தியா முழுவதும் 4,500-க்கும் மேற்பட்ட Maruti சர்வீஸ் சென்டர்கள் இருப்பதால் உதிரிபாகங்கள் உடனடியாகக் கிடைக்கும்.`
+    ]
+  };
+}
+
 // ==================== APPLICATION STATE ====================
 let priceListData = [...FALLBACK_PRICE_LIST];
 let stockData = [...FALLBACK_STOCK];
 let customerHistory = JSON.parse(localStorage.getItem("gc_customer_history") || "[]");
 let execProfile = JSON.parse(localStorage.getItem("gc_exec_profile") || '{"execName":"","execMobile":"","tlName":"","tlMobile":"","cmName":"","cmMobile":""}');
-let brandAssets = JSON.parse(localStorage.getItem("gc_brand_assets") || '{"msLogo":"","gcLogo":"","gcStamp":""}');
 let activeCustomerState = { name: "", mobile: "", address: "", lastModel: "DAZZLING NEW DZIRE" };
 let lastStockUpdatedTimestamp = localStorage.getItem("gc_stock_last_updated") || `${getTodayFormatted()} | 09:30 AM`;
 let pendingDeleteIndex = null;
@@ -1729,7 +2347,6 @@ const QUOTE_ROWS_CONFIG = [
 // ==================== INITIALIZATION ====================
 window.addEventListener("DOMContentLoaded", () => {
   loadExecProfileUI();
-  applyBrandAssets();
   updateHistoryBadge();
   populateModelDropdowns();
   populateKnowledgeModules();
@@ -1738,7 +2355,86 @@ window.addEventListener("DOMContentLoaded", () => {
   renderHistoryTable();
   refreshAllQuoteLiveDisplays();
   syncGoogleSheet(false);
+  initAndroidKeyboardHelper();
 });
+
+// ==================== ANDROID KEYBOARD ✓ DONE HELPER (iOS-SAFE) ====================
+function isAppleMobileDevice() {
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function dismissActiveKeyboard() {
+  const activeEl = document.activeElement;
+  if (activeEl && typeof activeEl.blur === "function") {
+    activeEl.blur();
+  }
+  const bar = document.getElementById("androidKeyboardBar");
+  if (bar) bar.classList.add("hidden");
+}
+
+function applyEnterKeyHintDone(root = document) {
+  root.querySelectorAll("input").forEach(inp => {
+    if (!inp.hasAttribute("enterkeyhint")) {
+      inp.setAttribute("enterkeyhint", "done");
+    }
+  });
+}
+
+function initAndroidKeyboardHelper() {
+  applyEnterKeyHintDone(document);
+  const observer = new MutationObserver(() => applyEnterKeyHintDone(document));
+  observer.observe(document.body, { childList: true, subtree: true });
+
+  // Handle Enter key on single-line inputs to cleanly close keyboard
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target && e.target.tagName === "INPUT") {
+      e.preventDefault();
+      dismissActiveKeyboard();
+    }
+  });
+
+  // Only show floating Done bar on Android / non-iOS touch devices (iOS has native toolbar)
+  if (isAppleMobileDevice()) return;
+
+  const bar = document.getElementById("androidKeyboardBar");
+  const labelEl = document.getElementById("androidKbLabel");
+  if (!bar) return;
+
+  const positionBarAboveKeyboard = () => {
+    if (bar.classList.contains("hidden")) return;
+    if (window.visualViewport) {
+      const vv = window.visualViewport;
+      const offsetBottom = Math.max(0, window.innerHeight - (vv.height + vv.offsetTop));
+      bar.style.bottom = offsetBottom + "px";
+    } else {
+      bar.style.bottom = "0px";
+    }
+  };
+
+  document.addEventListener("focusin", (e) => {
+    const t = e.target;
+    if (!t || (t.tagName !== "INPUT" && t.tagName !== "TEXTAREA")) return;
+    if (t.readOnly || t.disabled) return;
+    const fieldHint = t.getAttribute("placeholder") || t.previousElementSibling?.textContent || "Editing Field";
+    if (labelEl) labelEl.textContent = fieldHint.trim();
+    bar.classList.remove("hidden");
+    setTimeout(positionBarAboveKeyboard, 60);
+  });
+
+  document.addEventListener("focusout", () => {
+    setTimeout(() => {
+      const act = document.activeElement;
+      if (!act || (act.tagName !== "INPUT" && act.tagName !== "TEXTAREA")) {
+        bar.classList.add("hidden");
+      }
+    }, 120);
+  });
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", positionBarAboveKeyboard);
+    window.visualViewport.addEventListener("scroll", positionBarAboveKeyboard);
+  }
+}
 
 // ==================== TOAST NOTIFICATION ====================
 let toastTimeout = null;
@@ -1845,42 +2541,10 @@ function navigate(viewName) {
   }
 
   applyCustomerStateToInputs();
+  if (viewName === "brochure") renderBrochureDirectory();
   if (viewName === "comparison") syncComparisonPrimaryModelFromLastQuote();
   if (viewName === "rough" || viewName === "proforma") refreshAllQuoteLiveDisplays();
   window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-// ==================== BRAND LOGOS & STAMP UPLOADER ====================
-function uploadBrandAsset(key, inputEl) {
-  const file = inputEl.files && inputEl.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (ev) => {
-    brandAssets[key] = ev.target.result;
-    localStorage.setItem("gc_brand_assets", JSON.stringify(brandAssets));
-    applyBrandAssets();
-    showToast("Logo / Stamp Updated!");
-  };
-  reader.readAsDataURL(file);
-}
-
-function resetBrandAssets() {
-  brandAssets = { msLogo: "", gcLogo: "", gcStamp: "" };
-  localStorage.removeItem("gc_brand_assets");
-  applyBrandAssets();
-  showToast("Default Logos Restored");
-}
-
-function applyBrandAssets() {
-  if (brandAssets.msLogo) {
-    document.getElementById("piLeftLogoContainer").innerHTML = `<img src="${brandAssets.msLogo}" alt="Maruti Suzuki Arena" style="max-height:54px;max-width:124px;object-fit:contain;" />`;
-  }
-  if (brandAssets.gcLogo) {
-    document.getElementById("piRightLogoContainer").innerHTML = `<img src="${brandAssets.gcLogo}" alt="Ganesh Cars" style="max-height:54px;max-width:120px;object-fit:contain;" />`;
-  }
-  if (brandAssets.gcStamp) {
-    document.getElementById("piStampContainer").innerHTML = `<img src="${brandAssets.gcStamp}" alt="Ganesh Cars Round Stamp" style="width:92px;height:92px;object-fit:contain;" />`;
-  }
 }
 
 function getMobileForCurrentModule(prefix) {
@@ -1927,7 +2591,7 @@ function saveExecProfile() {
   refreshAllQuoteLiveDisplays();
   renderBestMyCar();
   renderComparison();
-  renderEBrochure();
+  renderBrochureDirectory();
 }
 
 function updateExecSummaryLabel() {
@@ -2061,6 +2725,7 @@ async function syncGoogleSheet(manual = false) {
       priceListData = parsedPrices;
       localStorage.setItem("gc_cached_prices", JSON.stringify(parsedPrices));
       populateModelDropdowns();
+      onBmcModelChange();
       refreshAllQuoteLiveDisplays();
     }
     if (parsedStock.length > 0) {
@@ -2293,17 +2958,7 @@ function generateQuotePreview(prefix) {
   return true;
 }
 
-// ==================== PNG CAPTURE & DIRECT WHATSAPP ROUTING (FIXED FOR iOS HOME SCREEN APP) ====================
-async function captureElementCanvas(elementId) {
-  const el = document.getElementById(elementId);
-  return await html2canvas(el, {
-    scale: 2.5,
-    backgroundColor: "#FFFFFF",
-    useCORS: true,
-    logging: false
-  });
-}
-
+// ==================== PNG CAPTURE & DIRECT WHATSAPP ROUTING ====================
 function triggerBlobDownload(blob, fileName) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -2324,114 +2979,150 @@ function canvasToPngBlob(canvas) {
   });
 }
 
-function openDirectWhatsApp(phoneDigits, messageText) {
+function buildWhatsAppDirectHref(phoneDigits, messageText) {
   const encoded = encodeURIComponent(messageText);
-  const waUrl = phoneDigits && phoneDigits.length === 10
-    ? `https://api.whatsapp.com/send?phone=91${phoneDigits}&text=${encoded}`
-    : phoneDigits && phoneDigits.length > 10
-      ? `https://api.whatsapp.com/send?phone=${phoneDigits}&text=${encoded}`
-      : `https://api.whatsapp.com/send?text=${encoded}`;
-  window.location.href = waUrl;
+  let cleanPhone = (phoneDigits || "").replace(/\D/g, "");
+  if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
+  return cleanPhone
+    ? `https://wa.me/${cleanPhone}?text=${encoded}`
+    : `https://wa.me/?text=${encoded}`;
 }
 
-async function shareQuoteWithDirectWA(elementId, filePrefix, quotePrefix) {
-  generateQuotePreview(quotePrefix);
-
-  const phoneDigits = getMobileForCurrentModule(quotePrefix);
-  const custName = getNameForCurrentModule(quotePrefix);
-  const info = updateLiveCardOnly(quotePrefix);
-
-  const greeting = custName && custName !== "Customer" ? `Hello ${custName},\n` : "";
-  const msg = quotePrefix === "rq"
-    ? `${greeting}*Quotation* details:\nModel: *${info.model}*\nVariant: *${info.variantFull}*\nNet Onroad Price: *${formatINR(info.netOnRoad)}*`
-    : `${greeting}*Proforma Invoice* from *Ganesh Cars Pvt Ltd, Vellore*\nModel: *${info.model}*\nVariant: *${info.variantFull}*\nNet Onroad Price: *${formatINR(info.netOnRoad)}*`;
-
-  showToast("Preparing PNG for WhatsApp...");
-  try {
-    const canvas = await captureElementCanvas(elementId);
-    const blob = await canvasToPngBlob(canvas);
-    const fileName = `${filePrefix}_${getTodayFormatted().replace(/\//g, "-")}.png`;
-    const file = new File([blob], fileName, { type: "image/png" });
-
-    // Always use Native Mobile Share Sheet first on iOS/Android so PNG attaches directly to WhatsApp without trapping iOS PWA
-    if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
-      try {
-        await navigator.share({
-          files: [file],
-          title: quotePrefix === "rq" ? "Quotation" : "Ganesh Cars Proforma Invoice",
-          text: msg
-        });
-        return;
-      } catch (shareErr) {
-        if (shareErr && shareErr.name === "AbortError") return;
-      }
-    }
-
-    // Desktop fallback: download PNG & open WhatsApp Web
-    triggerBlobDownload(blob, fileName);
-    setTimeout(() => openDirectWhatsApp(phoneDigits, msg), 400);
-  } catch (e) {
-    openDirectWhatsApp(phoneDigits, msg);
-  }
+function openDirectWhatsApp(phoneDigits, messageText) {
+  const waWebUrl = buildWhatsAppDirectHref(phoneDigits, messageText);
+  const a = document.createElement("a");
+  a.href = waWebUrl;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
 }
 
-async function shareModuleToWA(elementId, filePrefix, modPrefix) {
-  const phoneDigits = getMobileForCurrentModule(modPrefix);
-  const custName = getNameForCurrentModule(modPrefix);
-  const greeting = custName && custName !== "Customer" ? `Hello ${custName},\n` : "";
-  const msg = `${greeting}*Ganesh Cars Pvt Ltd (Maruti Suzuki Arena), Vellore*\nSharing *${filePrefix.replace(/_/g, " ")}* details.`;
-
-  showToast("Preparing card for WhatsApp...");
-  try {
-    const canvas = await captureElementCanvas(elementId);
-    const blob = await canvasToPngBlob(canvas);
-    const fileName = `${filePrefix}_${getTodayFormatted().replace(/\//g, "-")}.png`;
-    const file = new File([blob], fileName, { type: "image/png" });
-
-    if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
-      try {
-        await navigator.share({
-          files: [file],
-          title: "Ganesh Cars Pvt Ltd",
-          text: msg
-        });
-        return;
-      } catch (shareErr) {
-        if (shareErr && shareErr.name === "AbortError") return;
-      }
-    }
-
-    triggerBlobDownload(blob, fileName);
-    setTimeout(() => openDirectWhatsApp(phoneDigits, msg), 400);
-  } catch (e) {
-    openDirectWhatsApp(phoneDigits, msg);
-  }
+async function captureElementCanvas(elementId) {
+  const el = document.getElementById(elementId);
+  return await html2canvas(el, {
+    scale: 2,
+    backgroundColor: "#FFFFFF",
+    useCORS: true,
+    logging: false
+  });
 }
 
 async function downloadCardAsPNG(elementId, filePrefix) {
-  showToast("Generating High-Res PNG...");
+  showToast("Generating PNG Image...");
   try {
     const canvas = await captureElementCanvas(elementId);
     const blob = await canvasToPngBlob(canvas);
     const fileName = `${filePrefix}_${getTodayFormatted().replace(/\//g, "-")}.png`;
-    const file = new File([blob], fileName, { type: "image/png" });
-
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-    if (isIOS && navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
-      await navigator.share({ files: [file], title: fileName });
-      return;
-    }
-
     triggerBlobDownload(blob, fileName);
     showToast("PNG Downloaded!");
   } catch (e) {
-    if (!e || e.name !== "AbortError") {
-      showToast("Could not generate PNG. Please try again.");
+    showToast("Could not generate PNG");
+  }
+}
+
+function shareQuoteWithDirectWA(elementId, filePrefix, quotePrefix) {
+  generateQuotePreview(quotePrefix);
+  shareOnlyPNGToWhatsApp(elementId, filePrefix);
+}
+
+function shareModuleToWA(elementId, filePrefix, modulePrefix) {
+  shareOnlyPNGToWhatsApp(elementId, filePrefix);
+}
+
+function openCustomerChatOnly(prefix) {
+  const phoneDigits = getMobileForCurrentModule(prefix);
+  if (!phoneDigits || phoneDigits.length < 10) {
+    showToast("Enter 10-digit Customer Mobile first!");
+    return;
+  }
+  let cleanPhone = phoneDigits;
+  if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
+  const a = document.createElement("a");
+  a.href = `https://wa.me/${cleanPhone}`;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+function copyQuoteCardPNG(elementId, quotePrefix) {
+  generateQuotePreview(quotePrefix);
+  copyCardOnlyPNG(elementId);
+}
+
+function copyCardOnlyPNG(elementId) {
+  showToast("Copying PNG Image...");
+  const blobPromise = captureElementCanvas(elementId).then(canvas => canvasToPngBlob(canvas));
+
+  if (navigator.clipboard && window.ClipboardItem) {
+    try {
+      const clipItem = new ClipboardItem({ "image/png": blobPromise });
+      navigator.clipboard.write([clipItem]).then(() => {
+        showToast("✅ PNG Copied! Tap Customer Chat & Paste");
+      }).catch(async () => {
+        const blob = await blobPromise;
+        triggerBlobDownload(blob, `GaneshCars_${getTodayFormatted().replace(/\//g, "-")}.png`);
+        showToast("PNG Saved to Photos/Downloads!");
+      });
+      return;
+    } catch (e) {}
+  }
+
+  blobPromise.then(blob => {
+    triggerBlobDownload(blob, `GaneshCars_${getTodayFormatted().replace(/\//g, "-")}.png`);
+    showToast("PNG Saved to Photos/Downloads!");
+  }).catch(() => showToast("Could not copy PNG"));
+}
+
+async function copyBlobToClipboard(blob) {
+  try {
+    if (navigator.clipboard && window.ClipboardItem) {
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+async function shareOnlyPNGToWhatsApp(elementId, filePrefix) {
+  showToast("Preparing PNG Image...");
+  try {
+    const canvas = await captureElementCanvas(elementId);
+    const blob = await canvasToPngBlob(canvas);
+    await copyBlobToClipboard(blob);
+    const fileName = `${filePrefix}_${getTodayFormatted().replace(/\//g, "-")}.png`;
+    const file = new File([blob], fileName, { type: "image/png" });
+
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        files: [file]
+      });
+      showToast("PNG Shared!");
+    } else {
+      triggerBlobDownload(blob, fileName);
+      showToast("PNG Copied & Downloaded!");
+    }
+  } catch (err) {
+    if (err && err.name !== "AbortError") {
+      try {
+        const canvas = await captureElementCanvas(elementId);
+        const blob = await canvasToPngBlob(canvas);
+        const fileName = `${filePrefix}_${getTodayFormatted().replace(/\//g, "-")}.png`;
+        triggerBlobDownload(blob, fileName);
+        showToast("PNG Saved to Photos/Downloads!");
+      } catch (e) {
+        showToast("Could not generate PNG");
+      }
     }
   }
 }
 
-// ==================== MODULE 3, 4, 5: BEST MY CAR, COMPARISON, E-BROCHURE ====================
+// ==================== MODULE 3, 4, 5: BEST MY CAR, COMPARISON, E-BROCHURE DIRECTORY ====================
 function populateKnowledgeModules() {
   const modelKeys = Object.keys(CAR_KNOWLEDGE);
 
@@ -2446,20 +3137,354 @@ function populateKnowledgeModules() {
   cmpRivSel.innerHTML = COMPARISONS.map((c, i) => `<option value="${i}">${c.rivalName} (vs ${c.arenaName})</option>`).join("");
   syncComparisonPrimaryModelFromLastQuote();
 
-  const ebSel = document.getElementById("ebModelSelect");
-  ebSel.innerHTML = modelKeys.map(k => `<option value="${k}">${k}</option>`).join("");
-  renderEBrochure();
+  renderBrochureDirectory();
+}
+
+function getBrochureWhatsAppHref(modelName) {
+  const phoneDigits = getMobileForCurrentModule("eb");
+  const custName = getNameForCurrentModule("eb");
+  const pdfUrl = getBrochureUrlForModel(modelName);
+  const execLine = execProfile.execName
+    ? `\n\nFor Test Drive & Booking:\n*${execProfile.execName}*${execProfile.execMobile ? ` (${execProfile.execMobile})` : ""}`
+    : "";
+  const greeting = custName && custName !== "Customer" ? `Hello ${custName},\n` : "";
+  const msg = `${greeting}*Ganesh Cars Pvt Ltd (Maruti Suzuki Arena), Vellore*\n\nModel: *${modelName}*\n📄 *Official Maruti Suzuki E-Brochure & PDF Link:*\n${pdfUrl}${execLine}`;
+  return buildWhatsAppDirectHref(phoneDigits, msg);
+}
+
+function renderBrochureDirectory() {
+  const listEl = document.getElementById("ebBrochureDirectoryList");
+  if (!listEl) return;
+
+  listEl.innerHTML = DEFAULT_BROCHURE_DIRECTORY.map((item, idx) => {
+    const pdfUrl = getBrochureUrlForModel(item.model);
+    const waHref = getBrochureWhatsAppHref(item.model);
+    return `
+      <div class="px-3 py-2.5 flex items-center justify-between gap-2 ${idx % 2 === 0 ? "bg-white" : "bg-slate-50/70"}">
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-black text-blue-950 truncate">${idx + 1}. ${item.model}</p>
+          <p class="text-[10px] font-medium text-slate-500 truncate">${item.subtitle}</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <a href="${pdfUrl}" target="_blank" rel="noopener noreferrer" class="bg-blue-900 hover:bg-blue-800 text-white font-extrabold text-[10.5px] px-2.5 py-1.5 rounded-lg shadow-sm flex items-center gap-1">
+            <span>📄 View PDF</span>
+          </a>
+          <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10.5px] px-2.5 py-1.5 rounded-lg shadow-sm flex items-center gap-1">
+            <span>📲 Share</span>
+          </a>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function toggleEbLinkEditor() {
+  const panel = document.getElementById("ebLinkEditorPanel");
+  const btn = document.getElementById("ebEditLinksToggleBtn");
+  const isHidden = panel.classList.contains("hidden");
+  if (isHidden) {
+    const container = document.getElementById("ebLinkEditorInputs");
+    container.innerHTML = DEFAULT_BROCHURE_DIRECTORY.map(item => `
+      <div class="bg-white border border-amber-200 rounded-lg p-2">
+        <label class="block text-[10px] font-black text-blue-950 mb-0.5">${item.model}</label>
+        <input type="url" data-eb-model="${item.model}" value="${getBrochureUrlForModel(item.model)}" class="w-full border border-slate-300 rounded px-2 py-1 text-[11px] text-slate-800 focus:outline-none focus:border-blue-700" />
+      </div>
+    `).join("");
+    panel.classList.remove("hidden");
+    btn.textContent = "✕ Close";
+  } else {
+    panel.classList.add("hidden");
+    btn.textContent = "⚙ Edit Links";
+  }
+}
+
+function saveCustomBrochureLinks() {
+  const inputs = document.querySelectorAll("#ebLinkEditorInputs input[data-eb-model]");
+  const updated = {};
+  inputs.forEach(inp => {
+    const m = inp.getAttribute("data-eb-model");
+    const val = (inp.value || "").trim();
+    if (m && val) updated[m] = val;
+  });
+  customBrochureLinks = updated;
+  localStorage.setItem("gc_custom_brochure_links", JSON.stringify(customBrochureLinks));
+  renderBrochureDirectory();
+  toggleEbLinkEditor();
+  showToast("E-Brochure PDF Links Updated!");
+}
+
+function resetCustomBrochureLinks() {
+  customBrochureLinks = {};
+  localStorage.removeItem("gc_custom_brochure_links");
+  renderBrochureDirectory();
+  toggleEbLinkEditor();
+  showToast("Reset to Official Maruti Links!");
 }
 
 function onBmcModelChange() {
   const key = document.getElementById("bmcModelSelect").value;
-  const sheetVariants = priceListData.filter(p => p.model === key).map(p => `${p.variant} ${p.colorType}`);
+  const sheetVariants = priceListData.filter(p => p.model.includes(key) || key.includes(p.model)).map(p => `${p.variant} ${p.colorType}`);
   const fallbackVariants = (CAR_KNOWLEDGE[key]?.variants || []).map(v => v.name);
   const list = sheetVariants.length > 0 ? sheetVariants : fallbackVariants;
 
   const varSel = document.getElementById("bmcVariantSelect");
   varSel.innerHTML = list.map((v, idx) => `<option value="${idx}">${v}</option>`).join("");
   renderBestMyCar();
+}
+
+function detectTrimTierIndex(variantText, totalCols) {
+  const u = (variantText || "").toUpperCase();
+  if (totalCols === 3) {
+    if (u.includes("AC")) return 2;
+    if (u.includes("7 STR")) return 1;
+    return 0;
+  }
+  if (u.includes("ZXI+") || u.includes("VXI+") || u.includes("HYBRID") || u.includes("ALLGRIP")) return 3;
+  if (u.includes("ZXI")) return 2;
+  if (u.includes("VXI")) return 1;
+  if (u.includes("LXI")) return totalCols === 4 && u.includes("STD") ? 1 : (u.includes("STD") ? 1 : 0);
+  if (u.includes("STD")) return 0;
+  return 0;
+}
+
+function buildStrictVariant4Boxes(modelKey, variantText, tierIdx, isCNG, isAGS, isHybrid, isAWD, exactHighlightStr) {
+  const u = (variantText || "").toUpperCase();
+  const transLabel = isAGS ? (u.includes("6AT") || u.includes("AT") ? "6-Speed Automatic" : "Auto Gear Shift (AGS)") : "5-Speed Manual";
+
+  if (modelKey === "VICTORIS") {
+    if (isHybrid) {
+      return [
+        { label: "ENGINE & TECH", val: "1.5L Strong Hybrid (EV + Petrol)" },
+        { label: "HYBRID MILEAGE", val: "27.97 km/l (ARAI Certified)" },
+        { label: "SAFETY & ADAS", val: "6 Airbags, Level-2 ADAS, 360° Cam" },
+        { label: "CABIN & TECH", val: exactHighlightStr }
+      ];
+    }
+    if (isCNG) {
+      return [
+        { label: "ENGINE & FUEL", val: `1.5L K15C S-CNG (${transLabel})` },
+        { label: "S-CNG MILEAGE", val: "26.60 km/kg (Underbody CNG)" },
+        { label: "SAFETY", val: "6 Airbags, ESP, Hill Hold, ABS+EBD" },
+        { label: "CONFIRMED FEATURES", val: exactHighlightStr }
+      ];
+    }
+    if (tierIdx === 0) {
+      return [
+        { label: "ENGINE", val: `1.5L K15C Smart Hybrid (${transLabel})` },
+        { label: "PETROL MILEAGE", val: "21.18 km/l (ARAI Certified)" },
+        { label: "SAFETY", val: "6 Airbags, ESP, Hill Hold, ABS+EBD" },
+        { label: "CONFIRMED FEATURES", val: "Auto Climate Control, Rear AC, Push Start/Stop" }
+      ];
+    }
+    if (tierIdx === 1) {
+      return [
+        { label: "ENGINE", val: `1.5L K15C Smart Hybrid (${transLabel})` },
+        { label: "PETROL MILEAGE", val: "21.18 km/l (ARAI Certified)" },
+        { label: "SAFETY", val: "6 Airbags, ESP, Hill Hold, Reverse Cam" },
+        { label: "CONFIRMED FEATURES", val: "7\" SmartPlay Pro, Cruise Control, Roof Rails" }
+      ];
+    }
+    if (tierIdx === 2) {
+      const hasOptionalSunroof = u.includes("(O)") || u.includes("OPTIONAL");
+      return [
+        { label: "ENGINE", val: `1.5L K15C Smart Hybrid (${transLabel})` },
+        { label: "PETROL MILEAGE", val: "21.18 km/l (ARAI Certified)" },
+        { label: "SAFETY", val: "6 Airbags, ESP, Hill Hold, LED Projectors" },
+        { label: "CONFIRMED FEATURES", val: hasOptionalSunroof ? "Panoramic Sunroof, Alloy Wheels, Auto Headlamps" : "LED Projector Headlamps, Alloy Wheels, Auto Headlamps" }
+      ];
+    }
+    const hasTopOptionalSunroof = u.includes("(O)") || u.includes("OPTIONAL");
+    return [
+      { label: "ENGINE", val: `1.5L K15C ${isAWD ? "AllGrip AWD" : "Smart Hybrid"} (${transLabel})` },
+      { label: "PETROL MILEAGE", val: "21.18 km/l (ARAI Certified)" },
+      { label: "SAFETY & ADAS", val: "6 Airbags, Level-2 ADAS, 360° HD Cam" },
+      { label: "CONFIRMED FEATURES", val: hasTopOptionalSunroof ? "Panoramic Sunroof, HUD, Ventilated Seats, 10.1\" Screen" : "HUD, Ventilated Seats, 360° Cam, 10.1\" SmartPlay Pro+" }
+    ];
+  }
+
+  if (modelKey === "DAZZLING NEW DZIRE") {
+    const mil = isCNG ? { label: "S-CNG MILEAGE", val: "33.73 km/kg (Factory S-CNG)" } : { label: "PETROL MILEAGE", val: `${isAGS ? "25.71" : "24.79"} km/l (Z-Series)` };
+    const safe = tierIdx === 3
+      ? "5-Star GNCAP | 6 Airbags, ESP & 360° Cam"
+      : "5-Star GNCAP | 6 Airbags, ESP & Hill Hold";
+    return [
+      { label: "ENGINE", val: `1.2L Z12E ${isCNG ? "S-CNG" : "Dual VVT"} (${transLabel})` },
+      mil,
+      { label: "SAFETY", val: safe },
+      { label: "CONFIRMED FEATURES", val: exactHighlightStr }
+    ];
+  }
+
+  if (modelKey === "SWIFT") {
+    const mil = isCNG ? { label: "S-CNG MILEAGE", val: "32.85 km/kg (Factory S-CNG)" } : { label: "PETROL MILEAGE", val: `${isAGS ? "25.75" : "24.80"} km/l (Z-Series)` };
+    const safe = tierIdx === 3
+      ? "6 Airbags, ESP, Hill Hold & Reverse Cam"
+      : "6 Airbags, ESP & Hill Hold Standard";
+    return [
+      { label: "ENGINE", val: `1.2L Z12E ${isCNG ? "S-CNG" : "Dual VVT"} (${transLabel})` },
+      mil,
+      { label: "SAFETY", val: safe },
+      { label: "CONFIRMED FEATURES", val: exactHighlightStr }
+    ];
+  }
+
+  if (modelKey === "BREZZA") {
+    const mil = isCNG ? { label: "S-CNG MILEAGE", val: "25.51 km/kg (Factory S-CNG)" } : { label: "PETROL MILEAGE", val: "19.89 km/l (Smart Hybrid)" };
+    const safe = tierIdx === 3
+      ? "6 Airbags, ESP, Hill Hold & 360° Cam"
+      : tierIdx === 2
+        ? "6 Airbags, ESP, Hill Hold & Reverse Cam"
+        : "6 Airbags, ESP & Hill Hold Standard";
+    return [
+      { label: "ENGINE", val: `1.5L K15C ${isCNG ? "S-CNG" : "Smart Hybrid"} (${transLabel})` },
+      mil,
+      { label: "SAFETY", val: safe },
+      { label: "CONFIRMED FEATURES", val: exactHighlightStr }
+    ];
+  }
+
+  if (modelKey === "ERTIGA") {
+    const mil = isCNG ? { label: "S-CNG MILEAGE", val: "26.11 km/kg (Factory S-CNG)" } : { label: "PETROL MILEAGE", val: "20.51 km/l (Smart Hybrid)" };
+    const safe = "4 Airbags, ABS+EBD, ESP & Hill Hold";
+    return [
+      { label: "ENGINE", val: `1.5L K15C ${isCNG ? "S-CNG" : "Smart Hybrid"} (${transLabel})` },
+      mil,
+      { label: "SAFETY", val: safe },
+      { label: "CONFIRMED FEATURES", val: exactHighlightStr }
+    ];
+  }
+
+  if (modelKey === "WAGON-R") {
+    const is12L = u.includes("1.2");
+    const mil = isCNG ? { label: "S-CNG MILEAGE", val: "34.05 km/kg (Factory S-CNG)" } : { label: "PETROL MILEAGE", val: "25.19 km/l (Idle Start-Stop)" };
+    const safe = isAGS ? "Dual Airbags, ABS+EBD, ESP & Hill Hold" : "Dual Airbags, ABS+EBD & Rear Sensors";
+    return [
+      { label: "ENGINE", val: `${is12L ? "1.2L 4-Cyl" : "1.0L K10C"} ${isCNG ? "S-CNG" : "DualJet"} (${transLabel})` },
+      mil,
+      { label: "SAFETY", val: safe },
+      { label: "CONFIRMED FEATURES", val: exactHighlightStr }
+    ];
+  }
+
+  if (modelKey === "CELERIO") {
+    const mil = isCNG ? { label: "S-CNG MILEAGE", val: "34.43 km/kg (Factory S-CNG)" } : { label: "PETROL MILEAGE", val: "26.68 km/l (Idle Start-Stop)" };
+    const safe = isAGS ? "Dual Airbags, ABS+EBD, ESP & Hill Hold" : "Dual Airbags, ABS+EBD & Rear Sensors";
+    return [
+      { label: "ENGINE", val: `1.0L K10C ${isCNG ? "S-CNG" : "DualJet ISS"} (${transLabel})` },
+      mil,
+      { label: "SAFETY", val: safe },
+      { label: "CONFIRMED FEATURES", val: exactHighlightStr }
+    ];
+  }
+
+  if (modelKey === "S-PRESSO") {
+    const mil = isCNG ? { label: "S-CNG MILEAGE", val: "32.73 km/kg (Factory S-CNG)" } : { label: "PETROL MILEAGE", val: "25.30 km/l (Idle Start-Stop)" };
+    const safe = isAGS ? "Dual Airbags, ABS+EBD, ESP & Hill Hold" : "Dual Airbags, ABS+EBD & 180mm Clearance";
+    return [
+      { label: "ENGINE", val: `1.0L K10C ${isCNG ? "S-CNG" : "DualJet ISS"} (${transLabel})` },
+      mil,
+      { label: "SAFETY", val: safe },
+      { label: "CONFIRMED FEATURES", val: exactHighlightStr }
+    ];
+  }
+
+  if (modelKey === "ALTO K10") {
+    const mil = isCNG ? { label: "S-CNG MILEAGE", val: "33.85 km/kg (Factory S-CNG)" } : { label: "PETROL MILEAGE", val: "24.90 km/l (K10C DualJet)" };
+    const safe = isAGS ? "Dual Airbags, ABS+EBD, ESP & Hill Hold" : "Dual Airbags, ABS+EBD & Rear Sensors";
+    return [
+      { label: "ENGINE", val: `1.0L K10C ${isCNG ? "S-CNG" : "DualJet"} (${transLabel})` },
+      mil,
+      { label: "SAFETY", val: safe },
+      { label: "CONFIRMED FEATURES", val: exactHighlightStr }
+    ];
+  }
+
+  // EECO
+  const eecoMil = isCNG ? { label: "S-CNG MILEAGE", val: "26.78 km/kg (Factory S-CNG)" } : { label: "PETROL MILEAGE", val: "19.71 km/l (1.2L K12N)" };
+  return [
+    { label: "ENGINE", val: `1.2L K12N ${isCNG ? "S-CNG" : "DualJet Petrol"} (5MT)` },
+    eecoMil,
+    { label: "SAFETY", val: "Dual Airbags, ABS+EBD & Rear Sensors" },
+    { label: "CONFIRMED FEATURES", val: exactHighlightStr }
+  ];
+}
+
+function getVariantSpecificPitchData(modelKey, variantText) {
+  const data = CAR_KNOWLEDGE[modelKey];
+  if (!data) return null;
+
+  const upperVar = (variantText || "").toUpperCase();
+  const isCNG = upperVar.includes("CNG");
+  const isAGS = upperVar.includes("AGS") || upperVar.includes("AT");
+  const isHybrid = upperVar.includes("HYBRID");
+  const isAWD = upperVar.includes("ALLGRIP") || upperVar.includes("4WD");
+  const cols = data.trimColumns || ["LXi", "VXi", "ZXi", "ZXi+"];
+
+  let tierIdx = detectTrimTierIndex(variantText, cols.length);
+  if (modelKey === "CELERIO" && upperVar.includes("LXI")) tierIdx = 0;
+  if (modelKey === "WAGON-R" && upperVar.includes("LXI")) tierIdx = 0;
+
+  const availableFeatures = (data.featureMatrix || [])
+    .filter(row => row.vals[tierIdx] === true)
+    .map(row => row.name);
+
+  const matchedVariantObj = (data.variants || [])[Math.min(tierIdx, (data.variants || []).length - 1)];
+  let exactHighlightStr = matchedVariantObj ? matchedVariantObj.highlights : availableFeatures.join(", ");
+  if (modelKey === "VICTORIS" && tierIdx >= 2 && !isHybrid) {
+    const hasOpt = upperVar.includes("(O)") || upperVar.includes("OPTIONAL");
+    if (tierIdx === 2) {
+      exactHighlightStr = hasOpt
+        ? "Panoramic Sunroof, LED Projector Headlamps, Precision Cut Alloys, Auto Headlamps"
+        : "LED Projector Headlamps, Precision Cut Alloys, Auto Headlamps";
+    } else {
+      exactHighlightStr = hasOpt
+        ? "Panoramic Sunroof, Level-2 ADAS, Ventilated Seats, 360° HD Camera, HUD, 10.1\" Screen"
+        : "Level-2 ADAS, Ventilated Seats, 360° HD Camera, Head-Up Display (HUD), 10.1\" Screen";
+    }
+  }
+
+  const baseSpecs = buildStrictVariant4Boxes(
+    modelKey,
+    variantText,
+    tierIdx,
+    isCNG,
+    isAGS,
+    isHybrid,
+    isAWD,
+    exactHighlightStr
+  );
+
+  const cleanVarTitle = variantText.split("(")[0].trim();
+  const variantUsps = [
+    {
+      title: `${cleanVarTitle} — Confirmed Features`,
+      desc: exactHighlightStr
+    },
+    ...availableFeatures.slice(0, 3).map(feat => ({
+      title: `Included Standard: ${feat}`,
+      desc: `Available directly in this selected variant (${cleanVarTitle}).`
+    }))
+  ];
+
+  const tamilPoints = [
+    `நீங்கள் தேர்வு செய்துள்ள ${cleanVarTitle} வேரியண்ட்டில் உண்மையில் உள்ள வசதிகள் மட்டுமே இங்கே காட்டப்பட்டுள்ளன (தவறான கமிட்மென்ட் எதுவும் இல்லை):`,
+    `இந்த வேரியண்ட்டில் கிடைக்கும் முக்கிய அம்சங்கள்: ${exactHighlightStr}.`,
+    isCNG
+      ? `இது கம்பெனி ஃபிட்டட் S-CNG வேரியண்ட் என்பதால் பாதுகாப்பு, வாரண்டி மற்றும் மிக அதிக மைலேஜ் கிடைக்கும்.`
+      : isAGS
+        ? `இது ஆட்டோமேட்டிக் (AGS/AT) வேரியண்ட் என்பதால் சிட்டி டிராபிக்கில் கியர் மாற்றும் சிரமமின்றி மிக எளிதாக ஓட்டலாம்.`
+        : `இந்த வேரியண்ட்டில் ${availableFeatures.slice(0, 3).join(", ")} ஆகிய வசதிகள் அனைத்தும் ஸ்டாண்டர்டாக வருகின்றன.`,
+    `மேல் வேரியண்ட்களில் மட்டுமே உள்ள கூடுதல் வசதிகள் தேவைப்பட்டால் அடுத்த வேரியண்ட்டிற்கு அப்கிரேட் செய்யலாம் என்பதை வாடிக்கையாளரிடம் தெளிவாகக் கூறவும்.`
+  ];
+
+  const trimTagline = availableFeatures.slice(0, 2).join(" • ") || data.tagline;
+
+  return {
+    tagline: trimTagline,
+    specs: baseSpecs,
+    usps: variantUsps,
+    tamilPoints
+  };
 }
 
 function renderBestMyCar() {
@@ -2469,20 +3494,22 @@ function renderBestMyCar() {
 
   const varSel = document.getElementById("bmcVariantSelect");
   const selectedVariantText = varSel.options[varSel.selectedIndex]?.text || "";
+  const pitch = getVariantSpecificPitchData(key, selectedVariantText);
 
   document.getElementById("bmcCardTitle").textContent = key;
   document.getElementById("bmcCardVariant").textContent = selectedVariantText;
-  document.getElementById("bmcCardTagline").textContent = data.tagline;
   document.getElementById("bmcExecFooter").textContent = execProfile.execName ? `${execProfile.execName} • ${execProfile.execMobile}` : "Arena Sales Desk";
 
-  document.getElementById("bmcSpecsGrid").innerHTML = data.specs.map(s => `
+  const specsToRender = pitch ? pitch.specs : data.specs;
+  document.getElementById("bmcSpecsGrid").innerHTML = specsToRender.map(s => `
     <div class="bg-white p-2 rounded-xl border border-slate-200">
       <p class="text-[9px] font-bold uppercase text-blue-800">${s.label}</p>
       <p class="text-[11px] font-extrabold text-slate-900 mt-0.5 leading-snug">${s.val}</p>
     </div>
   `).join("");
 
-  document.getElementById("bmcUspList").innerHTML = data.usps.map((u, idx) => `
+  const uspsToRender = pitch ? pitch.usps : data.usps;
+  document.getElementById("bmcUspList").innerHTML = uspsToRender.map((u, idx) => `
     <div class="flex items-start gap-2 bg-blue-50/60 p-2 rounded-xl border border-blue-100">
       <span class="w-5 h-5 rounded-full bg-blue-950 text-amber-300 text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
       <div>
@@ -2492,14 +3519,20 @@ function renderBestMyCar() {
     </div>
   `).join("");
 
-  document.getElementById("bmcTamilPoints").innerHTML = data.tamilPitch.map(pt => `<li>${pt}</li>`).join("");
+  const tamilHeading = document.getElementById("bmcTamilHeading");
+  if (tamilHeading) {
+    tamilHeading.textContent = `${selectedVariantText.split("(")[0].trim()} — இந்த வேரியண்ட்டின் சரியான விவரங்கள்`;
+  }
+  const tamilList = pitch ? pitch.tamilPoints : data.tamilPitch;
+  document.getElementById("bmcTamilPoints").innerHTML = tamilList.map(pt => `<li>${pt}</li>`).join("");
 }
 
 function syncComparisonPrimaryModelFromLastQuote() {
   const lastM = (activeCustomerState.lastModel || "").toUpperCase();
   const cmpPriSel = document.getElementById("cmpPrimaryModelSelect");
-  if (lastM && [...cmpPriSel.options].some(o => o.value === lastM)) {
-    cmpPriSel.value = lastM;
+  if (lastM) {
+    const matchedOpt = [...cmpPriSel.options].find(o => o.value === lastM || lastM.includes(o.value) || o.value.includes(lastM));
+    if (matchedOpt) cmpPriSel.value = matchedOpt.value;
   }
   onCmpPrimaryModelChange();
 }
@@ -2532,23 +3565,46 @@ function renderComparison() {
   const baseCmp = COMPARISONS[idx] || COMPARISONS[0];
   const customRival = (document.getElementById("cmpCustomRivalInput").value || "").trim();
 
-  const arenaLabel = priModel || baseCmp.arenaName;
-  const rivalLabel = customRival || baseCmp.rivalName;
+  const arenaData = ARENA_COMPARE_SPECS[priModel];
+  const arenaLabel = arenaData ? arenaData.name : (priModel || baseCmp.arenaName);
+
+  let rivalLabel = baseCmp.rivalName;
+  let rowsToShow = [];
+  let notes = baseCmp.tamilNotes;
+
+  if (customRival) {
+    const customInfo = lookupCustomRival(customRival);
+    rivalLabel = customInfo.label;
+    const arenaSpecs = arenaData ? arenaData.specs : baseCmp.rows.map(r => r[1]);
+    rowsToShow = COMPARISON_ROW_LABELS.map((featLabel, i) => [
+      featLabel,
+      arenaSpecs[i] || "-",
+      customInfo.specs[i] || "-"
+    ]);
+    notes = customInfo.tamilNotes;
+  } else if (priModel === baseCmp.arenaModel) {
+    rivalLabel = baseCmp.rivalName;
+    rowsToShow = baseCmp.rows;
+    notes = baseCmp.tamilNotes;
+  } else {
+    rivalLabel = baseCmp.rivalName;
+    const arenaSpecs = arenaData ? arenaData.specs : baseCmp.rows.map(r => r[1]);
+    rowsToShow = COMPARISON_ROW_LABELS.map((featLabel, i) => [
+      featLabel,
+      arenaSpecs[i] || "-",
+      baseCmp.rows[i] ? baseCmp.rows[i][2] : "-"
+    ]);
+    notes = [
+      `${arenaLabel} மற்றும் ${rivalLabel} கார்களை ஒப்பிடும்போது, ${arenaLabel} அதிக மைலேஜ், குறைந்த சர்வீஸ் செலவு மற்றும் அதிக ரீசேல் மதிப்பைத் தருகிறது.`,
+      `Maruti Suzuki-யின் நம்பகமான இன்ஜின் மற்றும் 4,500+ சர்வீஸ் நெட்வொர்க் ${arenaLabel}-ன் மிகப் பெரிய பலமாகும்.`
+    ];
+  }
 
   document.getElementById("cmpHeaderTitle").textContent = `${arenaLabel} vs ${rivalLabel}`;
+  const cmpSubEl = document.getElementById("cmpHeaderSub");
+  if (cmpSubEl) cmpSubEl.textContent = `${priModel} • Segment Comparison`;
   document.getElementById("cmpColArena").textContent = arenaLabel;
   document.getElementById("cmpColRival").textContent = rivalLabel;
-
-  const arenaKnowledge = CAR_KNOWLEDGE[priModel];
-  const rowsToShow = baseCmp.rows.map((r, rIdx) => {
-    let arenaCell = r[1];
-    if (rIdx === 1 && arenaKnowledge?.specs?.[1]) arenaCell = arenaKnowledge.specs[1].val;
-    if (rIdx === 2 && arenaKnowledge?.specs?.[2]) arenaCell = arenaKnowledge.specs[2].val;
-    if (rIdx === 5 && arenaKnowledge?.specs?.[0]) arenaCell = arenaKnowledge.specs[0].val;
-    if (rIdx === 6 && arenaKnowledge?.specs?.[3]) arenaCell = arenaKnowledge.specs[3].val;
-    const rivalCell = customRival ? `${customRival} (Standard Segment Spec)` : r[2];
-    return [r[0], arenaCell, rivalCell];
-  });
 
   document.getElementById("cmpTableBody").innerHTML = rowsToShow.map(r => `
     <tr>
@@ -2558,137 +3614,7 @@ function renderComparison() {
     </tr>
   `).join("");
 
-  const notes = customRival
-    ? [
-        `${arenaLabel} மாடலின் மைலேஜ், குறைந்த சர்வீஸ் செலவு மற்றும் அதிக மறுவிற்பனை மதிப்பை ${rivalLabel} காருடன் நேரடியாக ஒப்பிட்டு வாடிக்கையாளரிடம் விளக்கவும்.`,
-        `வாடிக்கையாளர் கேட்கும் முக்கிய 8 அம்சங்களில் (பாதுகாப்பு, பெட்ரோல்/CNG மைலேஜ், இடவசதி, சர்வீஸ் நெட்வொர்க், ரீசேல் மதிப்பு) ${arenaLabel} தரும் நன்மைகளைத் தெளிவாகக் கூறவும்.`
-      ]
-    : baseCmp.tamilNotes;
-
   document.getElementById("cmpTamilPoints").innerHTML = notes.map(n => `<li>${n}</li>`).join("");
-}
-
-function renderEBrochure() {
-  const key = document.getElementById("ebModelSelect").value;
-  const data = CAR_KNOWLEDGE[key];
-  if (!data) return;
-
-  document.getElementById("ebTitle").textContent = key;
-  document.getElementById("ebSub").textContent = data.sub;
-  document.getElementById("ebExecName").textContent = execProfile.execName || "Arena Sales Executive";
-  document.getElementById("ebExecPhone").textContent = execProfile.execMobile ? `📞 ${execProfile.execMobile}` : "Vellore Showroom";
-
-  const cols = data.trimColumns || ["LXi", "VXi", "ZXi", "ZXi+"];
-  const rows = data.featureMatrix || [];
-  const headHtml = `
-    <thead>
-      <tr class="bg-blue-950 text-white">
-        <th class="text-left p-2 font-extrabold border-b border-r border-slate-300 min-w-[130px]">Key Features</th>
-        ${cols.map(c => `<th class="text-center p-1.5 font-extrabold border-b border-r last:border-r-0 border-slate-300 leading-tight">${c}</th>`).join("")}
-      </tr>
-    </thead>
-  `;
-  const bodyHtml = `
-    <tbody>
-      ${rows.map((r, idx) => `
-        <tr class="${idx % 2 === 0 ? "bg-white" : "bg-slate-50"}">
-          <td class="p-1.5 font-bold text-slate-800 border-b border-r border-slate-200 leading-tight">${r.name}</td>
-          ${r.vals.map(hasFeat => `
-            <td class="p-1.5 text-center border-b border-r last:border-r-0 border-slate-200 font-black text-xs ${hasFeat ? "text-emerald-600" : "text-rose-500"}">
-              ${hasFeat ? "✔" : "✘"}
-            </td>
-          `).join("")}
-        </tr>
-      `).join("")}
-    </tbody>
-  `;
-  document.getElementById("ebFeatureMatrixTable").innerHTML = headHtml + bodyHtml;
-
-  const colorsGrid = document.getElementById("ebColorsGrid");
-  colorsGrid.innerHTML = data.colors.map(c => `
-    <div class="flex items-center gap-1.5 border border-slate-300 rounded-full px-2.5 py-1 bg-slate-50">
-      <span class="w-3.5 h-3.5 rounded-full border border-slate-400 shrink-0" style="background-color:${c.hex}"></span>
-      <span class="text-[10px] font-bold text-slate-800">${c.name}</span>
-    </div>
-  `).join("");
-
-  const galleryBox = document.getElementById("ebVehicleGalleryBox");
-  galleryBox.classList.add("hidden");
-  document.getElementById("ebVehImgChevron").textContent = "▼";
-  galleryBox.innerHTML = data.colors.map(c => `
-    <div class="bg-white rounded-xl border border-slate-300 p-2.5 shadow-sm">
-      <div class="flex items-center justify-between mb-1.5">
-        <span class="text-xs font-black text-blue-950">${key} — ${c.name}</span>
-        <span class="w-4 h-4 rounded-full border border-slate-400" style="background-color:${c.hex}"></span>
-      </div>
-      <div class="bg-gradient-to-b from-slate-100 to-slate-200 rounded-lg py-3 px-2 flex justify-center items-center">
-        ${buildColoredCarSVG(data.bodyStyle || "sedan", c.hex)}
-      </div>
-    </div>
-  `).join("");
-
-  document.getElementById("ebTechBar").innerHTML = data.specs.slice(0, 3).map(s => `
-    <div>
-      <p class="text-[9px] font-bold uppercase text-slate-500">${s.label}</p>
-      <p class="text-[10px] font-extrabold text-blue-950 leading-tight mt-0.5">${s.val}</p>
-    </div>
-  `).join("");
-}
-
-function toggleBrochureVehicleImages() {
-  const box = document.getElementById("ebVehicleGalleryBox");
-  const chev = document.getElementById("ebVehImgChevron");
-  const isHidden = box.classList.contains("hidden");
-  box.classList.toggle("hidden");
-  chev.textContent = isHidden ? "▲" : "▼";
-}
-
-function buildColoredCarSVG(style, bodyHex) {
-  const strokeCol = bodyHex.toUpperCase() === "#F8FAFC" ? "#64748B" : "#0F172A";
-  if (style === "suv") {
-    return `
-      <svg width="240" height="86" viewBox="0 0 260 92" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="130" cy="83" rx="108" ry="6" fill="#94A3B8" opacity="0.45"/>
-        <path d="M26 62 L34 38 L78 34 L106 16 L194 16 L216 36 L236 42 L238 62 Z" fill="${bodyHex}" stroke="${strokeCol}" stroke-width="2"/>
-        <polygon points="108,21 150,21 150,35 86,35" fill="#1E293B"/>
-        <polygon points="156,21 190,21 206,35 156,35" fill="#1E293B"/>
-        <rect x="24" y="58" width="214" height="7" rx="3" fill="#1E293B"/>
-        <circle cx="68" cy="66" r="16" fill="#0F172A"/><circle cx="68" cy="66" r="8" fill="#CBD5E1"/>
-        <circle cx="194" cy="66" r="16" fill="#0F172A"/><circle cx="194" cy="66" r="8" fill="#CBD5E1"/>
-      </svg>`;
-  }
-  if (style === "mpv") {
-    return `
-      <svg width="240" height="86" viewBox="0 0 260 92" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="130" cy="83" rx="112" ry="6" fill="#94A3B8" opacity="0.45"/>
-        <path d="M22 64 L30 40 L72 36 L102 15 L218 15 L234 38 L238 64 Z" fill="${bodyHex}" stroke="${strokeCol}" stroke-width="2"/>
-        <polygon points="104,20 144,20 144,35 80,35" fill="#1E293B"/>
-        <polygon points="150,20 184,20 184,35 150,35" fill="#1E293B"/>
-        <polygon points="190,20 214,20 224,35 190,35" fill="#1E293B"/>
-        <circle cx="66" cy="67" r="15" fill="#0F172A"/><circle cx="66" cy="67" r="7.5" fill="#CBD5E1"/>
-        <circle cx="196" cy="67" r="15" fill="#0F172A"/><circle cx="196" cy="67" r="7.5" fill="#CBD5E1"/>
-      </svg>`;
-  }
-  if (style === "hatchback") {
-    return `
-      <svg width="240" height="86" viewBox="0 0 260 92" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="130" cy="83" rx="105" ry="6" fill="#94A3B8" opacity="0.45"/>
-        <path d="M28 64 L36 42 L78 38 L108 18 L188 18 L216 40 L232 64 Z" fill="${bodyHex}" stroke="${strokeCol}" stroke-width="2"/>
-        <polygon points="110,23 148,23 148,37 86,37" fill="#1E293B"/>
-        <polygon points="154,23 184,23 202,37 154,37" fill="#1E293B"/>
-        <circle cx="70" cy="67" r="15" fill="#0F172A"/><circle cx="70" cy="67" r="7.5" fill="#CBD5E1"/>
-        <circle cx="190" cy="67" r="15" fill="#0F172A"/><circle cx="190" cy="67" r="7.5" fill="#CBD5E1"/>
-      </svg>`;
-  }
-  return `
-    <svg width="240" height="86" viewBox="0 0 260 92" xmlns="http://www.w3.org/2000/svg">
-      <ellipse cx="130" cy="83" rx="112" ry="6" fill="#94A3B8" opacity="0.45"/>
-      <path d="M20 64 L28 43 L74 38 L106 18 L178 18 L206 37 L238 42 L240 64 Z" fill="${bodyHex}" stroke="${strokeCol}" stroke-width="2"/>
-      <polygon points="108,23 144,23 144,37 82,37" fill="#1E293B"/>
-      <polygon points="150,23 175,23 194,37 150,37" fill="#1E293B"/>
-      <circle cx="68" cy="67" r="15" fill="#0F172A"/><circle cx="68" cy="67" r="7.5" fill="#CBD5E1"/>
-      <circle cx="194" cy="67" r="15" fill="#0F172A"/><circle cx="194" cy="67" r="7.5" fill="#CBD5E1"/>
-    </svg>`;
 }
 
 // ==================== MODULE 6: STOCK DETAILS ====================
@@ -2776,12 +3702,6 @@ function renderStockTable() {
       </tr>
     `;
   }).join("");
-}
-
-// ==================== MODULE 7: ABOUT GANESH CARS ====================
-function shareVelloreLocation() {
-  const msg = "Ganesh Cars Pvt Ltd (Maruti Suzuki Arena)\nNo. 32, New Bye Pass Road, Vellore - 632004\nGoogle Maps Location:\nhttps://maps.google.com/?q=Ganesh+Cars+Pvt+Ltd+No+32+New+Bye+Pass+Road+Vellore+632004";
-  window.location.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
 }
 
 // ==================== MODULE 8: CUSTOMER HISTORY ====================
