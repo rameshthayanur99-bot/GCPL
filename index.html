@@ -470,6 +470,11 @@
             <div class="w-8 h-8 rounded-lg bg-teal-50 text-teal-800 flex items-center justify-center shrink-0 font-black text-[10px] border border-teal-200">LOG</div>
             <h3 class="text-xs font-extrabold text-slate-900 leading-tight">8. Customer History</h3>
           </button>
+
+          <button onclick="navigate('vehiclestatus')" class="module-btn bg-white p-3 rounded-2xl card-shadow border border-slate-200 text-left flex items-center gap-2.5 hover:border-blue-600 col-span-2">
+            <div class="w-8 h-8 rounded-lg bg-cyan-50 text-cyan-800 flex items-center justify-center shrink-0 font-black text-[10px] border border-cyan-200">VIN</div>
+            <h3 class="text-xs font-extrabold text-slate-900 leading-tight">9. Vehicle Status</h3>
+          </button>
         </div>
       </div>
 
@@ -624,7 +629,6 @@
       <div id="piOutputWrapper" class="space-y-2.5">
         <div class="overflow-x-auto rounded-xl shadow-lg border border-slate-400 bg-white">
           <div id="piCaptureCard" class="quote-paper w-[620px] min-w-[620px] mx-auto border-2 border-black bg-white">
-            <!-- Subtle Centered GANESH Car Watermark -->
             <div class="pointer-events-none select-none absolute left-[41%] top-[35%] -translate-x-1/2 -translate-y-1/2 opacity-[0.22] z-0 flex flex-col items-center">
               <svg width="165" height="44" viewBox="0 0 180 48" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M12 37 C22 36 30 33 42 21 C56 9 86 7 118 11 C138 14 152 21 164 31 L148 34 L168 36" stroke="#64748B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -633,7 +637,6 @@
             </div>
 
             <div class="relative z-10">
-              <!-- 1. Dealership Header -->
               <div class="flex items-center justify-between border-b border-black bg-white px-2.5 py-2">
                 <div id="piLeftLogoContainer" style="width:136px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;">
                   <svg width="132" height="58" viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg" aria-label="Maruti Suzuki Arena Logo">
@@ -655,7 +658,7 @@
 
                 <div style="flex:1;text-align:center;padding:0 4px;">
                   <div style="font-size:16px;font-weight:800;color:#000000;line-height:1.25;">GANESH CARS PVT LTD</div>
-                  <div id="piHeaderAddressDisp" style="font-size:11px;font-weight:700;color:#000000;line-height:1.3;white-space:pre-line;">NO.32 NEW BYE PASS ROAD,VELLORE - 632004</div>
+                  <div id="piHeaderAddressDisp" style="font-size:11px;font-weight:700;color:#000000;line-height:1.3;">NO.32 NEW BYE PASS ROAD,VELLORE - 632004</div>
                   <div style="font-size:11px;font-weight:700;color:#000000;line-height:1.3;">GST:33AADCG0632L1ZV</div>
                   <div style="font-size:11px;font-weight:700;color:#000000;line-height:1.3;">PAN:AADCG0632L</div>
                 </div>
@@ -669,12 +672,10 @@
                 </div>
               </div>
 
-              <!-- 2. Navy Proforma Invoice Banner -->
               <div style="background-color:#1b4978;color:#ffffff;height:28px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;border-bottom:1px solid #000000;letter-spacing:0.3px;">
                 Proforma Invoice
               </div>
 
-              <!-- 3. Customer Name, Date (Green Box) & Address Grid -->
               <div style="display:flex;width:100%;border-bottom:1px solid #000000;">
                 <div style="width:45%;border-right:1px solid #000000;padding:6px 8px;min-height:82px;display:flex;flex-direction:column;justify-content:flex-start;gap:4px;">
                   <div style="font-size:11px;font-weight:700;">Customer Name &amp; Address :</div>
@@ -688,16 +689,13 @@
                 </div>
               </div>
 
-              <!-- 4. Model & Variant Row (#d9e8f5) -->
               <div style="display:flex;width:100%;min-height:26px;background-color:#d9e8f5;border-bottom:1px solid #000000;">
                 <div id="piOutModel" style="width:45%;border-right:1px solid #000000;padding:2px 8px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;"></div>
                 <div id="piOutVariant" style="width:55%;padding:2px 8px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;"></div>
               </div>
 
-              <!-- 5. Itemized Price Breakdown Rows -->
               <div id="piOutTableBody" class="w-full"></div>
 
-              <!-- 6. Terms & Condition Apply -->
               <div class="border-b border-black px-2 py-2 bg-white" style="font-size:9.8px;font-weight:700;line-height:1.45;color:#000000;">
                 <div style="font-size:11px;text-decoration:underline;margin-bottom:2px;">Terms &amp; Condition Apply</div>
                 <div id="piTermDateLine"></div>
@@ -709,7 +707,6 @@
                 <div style="color:#d9251d;">* Payment on the form of a DD\Cheque\NEFT\RTGS - favouing of Ganesh Cars Pvt.Ltd. bank account only.</div>
               </div>
 
-              <!-- 7. Footer: Bank Details & Circular Rubber Stamp -->
               <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-bottom:1px solid #000000;background:#ffffff;">
                 <div style="width:65%;">
                   <div style="font-size:11px;font-weight:700;text-decoration:underline;margin-bottom:3px;">Bank Details:</div>
@@ -750,17 +747,16 @@
                 </div>
               </div>
 
-              <!-- 8. Executive / Team Leader / Cluster Manager Bottom Rows -->
               <div class="w-full bg-white">
-                <div class="pi-bottom-row" id="piRowExec">
+                <div id="piRowExec" class="pi-bottom-row">
                   <div>Executive Name :&nbsp;<span id="piOutExecName"></span></div>
                   <div>Contact No:&nbsp;<span id="piOutExecMob"></span></div>
                 </div>
-                <div class="pi-bottom-row" id="piRowTl">
+                <div id="piRowTl" class="pi-bottom-row">
                   <div>Team Leader Name :&nbsp;<span id="piOutTlName"></span></div>
                   <div>Contact No:&nbsp;<span id="piOutTlMob"></span></div>
                 </div>
-                <div class="pi-bottom-row" id="piRowCm" style="border-bottom:none;">
+                <div id="piRowCm" class="pi-bottom-row" style="border-bottom:none;">
                   <div>CLUSTER MANAGER NAME :&nbsp;<span id="piOutCmName"></span></div>
                   <div>Contact No:&nbsp;<span id="piOutCmMob"></span></div>
                 </div>
@@ -924,9 +920,9 @@
           </table>
         </div>
 
-        <div class="bg-blue-950 text-white px-3 py-1.5 text-[9.5px] flex items-center justify-between">
+        <div class="bg-slate-950 text-white px-3.5 py-2 flex items-center justify-between text-[10px]">
           <span class="font-bold text-amber-300" id="cmpBranchFooter">Ganesh Cars • Vellore</span>
-          <span id="cmpExecFooter" class="font-semibold"></span>
+          <span id="cmpExecFooter" class="font-semibold">Arena Sales Desk</span>
         </div>
       </div>
 
@@ -946,7 +942,7 @@
       </div>
     </section>
 
-    <!-- ==================== MODULE 5: CAR E-BROCHURE (OFFICIAL PDF DIRECTORY) ==================== -->
+    <!-- ==================== MODULE 5: CAR E-BROCHURE ==================== -->
     <section id="view-brochure" class="hidden space-y-2.5">
       <div class="bg-white rounded-2xl p-3 card-shadow border border-slate-200 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
@@ -1191,6 +1187,146 @@
       </div>
     </section>
 
+    <!-- ==================== MODULE 9: VEHICLE STATUS ==================== -->
+    <section id="view-vehiclestatus" class="hidden space-y-3">
+      <!-- 1. TOP INPUT SECTION -->
+      <div class="bg-white rounded-2xl p-3.5 card-shadow border border-slate-200 space-y-2.5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <div>
+            <h2 class="text-sm font-black text-blue-950">9. Vehicle Status</h2>
+            <p class="text-[10px] font-semibold text-slate-500">Live Google Sheet: Dispatch</p>
+          </div>
+          <button onclick="syncDispatchSheet(true)" class="text-[10px] font-extrabold bg-blue-900 hover:bg-blue-800 text-white px-2.5 py-1.5 rounded-lg shadow-sm shrink-0">↻ Refresh</button>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1.5">Input Chassis Number (VIN)</label>
+          <div class="flex gap-2">
+            <input
+              type="text"
+              id="vsVinInput"
+              maxlength="17"
+              placeholder="Last 6 digits (e.g. 661953)"
+              onkeydown="if(event.key==='Enter'){ event.preventDefault(); checkVehicleStatus(); }"
+              class="flex-1 border-2 border-slate-300 rounded-xl px-3 py-2 text-sm font-black tracking-widest uppercase bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700"
+            />
+            <button onclick="checkVehicleStatus()" class="navy-grad text-white font-extrabold text-xs px-5 py-2 rounded-xl shadow">
+              OK
+            </button>
+          </div>
+          <p class="text-[10px] font-semibold text-slate-500 mt-1" id="vsSyncInfoText">Ready to check from Dispatch sheet</p>
+        </div>
+      </div>
+
+      <!-- Not Found / Empty State -->
+      <div id="vsNotFoundBox" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-4 text-center">
+        <p class="text-xs font-black text-rose-800" id="vsNotFoundMsg">No matching VIN found in Dispatch sheet.</p>
+      </div>
+
+      <!-- 2. MILD COLOR OUTPUT REPORT CARD -->
+      <div id="vsReportWrap" class="hidden space-y-2.5">
+        <div id="vsCaptureCard" class="rounded-2xl overflow-hidden border-2 border-blue-200 shadow-lg" style="background: linear-gradient(180deg, #F0F7FF 0%, #F8FAFC 100%);">
+          <!-- Report Header -->
+          <div class="navy-grad text-white px-4 py-2.5 flex items-center justify-between">
+            <div>
+              <h3 class="text-xs font-black tracking-wide uppercase">Vehicle Dispatch Status</h3>
+              <p class="text-[10px] font-semibold text-amber-300" id="vsHeaderVinText">VIN / Chassis No: -</p>
+            </div>
+            <span class="bg-white/15 border border-white/25 text-[10px] font-extrabold px-2.5 py-1 rounded-full text-amber-200">
+              Ganesh Cars
+            </span>
+          </div>
+
+          <!-- Report Body (Clean Divider + Wide Value Layout) -->
+          <div class="divide-y divide-blue-100/90 text-xs">
+            <!-- 0. Chassis No (VIN) -->
+            <div class="flex items-start px-4 py-2.5 bg-blue-50/80">
+              <span class="w-[38%] shrink-0 font-bold text-blue-900 pr-2">Chassis No (VIN)</span>
+              <span class="w-[62%] font-mono font-black text-blue-950 tracking-wider break-words" id="vsOutVin">-</span>
+            </div>
+
+            <!-- 1. Model -->
+            <div class="flex items-start px-4 py-2.5 bg-white/70">
+              <span class="w-[38%] shrink-0 font-bold text-slate-500 pr-2">Model</span>
+              <span class="w-[62%] font-black text-slate-900 break-words" id="vsOutModel">-</span>
+            </div>
+
+            <!-- 2. Colour -->
+            <div class="flex items-start px-4 py-2.5 bg-white/40">
+              <span class="w-[38%] shrink-0 font-bold text-slate-500 pr-2">Colour</span>
+              <span class="w-[62%] font-extrabold text-slate-900 break-words" id="vsOutColour">-</span>
+            </div>
+
+            <!-- 3. For -->
+            <div class="flex items-start px-4 py-2.5 bg-white/70">
+              <span class="w-[38%] shrink-0 font-bold text-slate-500 pr-2">For</span>
+              <span class="w-[62%] font-extrabold text-blue-900 break-words" id="vsOutFor">-</span>
+            </div>
+
+            <!-- 4. MUL Invoice Date -->
+            <div class="flex items-start px-4 py-2.5 bg-white/40">
+              <span class="w-[38%] shrink-0 font-bold text-slate-500 pr-2">MUL Invoice Date</span>
+              <span class="w-[62%] font-extrabold text-slate-900 break-words" id="vsOutMulInvDate">-</span>
+            </div>
+
+            <!-- 5. Vehicle Status -->
+            <div class="flex items-center px-4 py-2.5 bg-blue-50/70">
+              <span class="w-[38%] shrink-0 font-bold text-slate-700 pr-2">Vehicle Status</span>
+              <div class="w-[62%]">
+                <span id="vsOutStatusBadge" class="inline-block font-black px-2.5 py-0.5 rounded-full text-[11px] bg-emerald-100 text-emerald-900 border border-emerald-300">-</span>
+              </div>
+            </div>
+
+            <!-- Extra Details (Hidden when In Transit / Transit) -->
+            <div id="vsExtraDetails" class="divide-y divide-blue-100/90">
+              <!-- 6. Dispatch Date & Time (Single Line with clear gap) -->
+              <div class="px-4 py-2.5 bg-blue-50/90">
+                <span class="block text-[10px] font-bold text-blue-800 uppercase tracking-wide mb-1">Dispatch Date &amp; Time</span>
+                <div class="flex items-center gap-6 text-sm font-black text-slate-900 whitespace-nowrap">
+                  <span id="vsOutDispatchDate">-</span>
+                  <span id="vsOutDispatchTime" class="text-blue-700"></span>
+                </div>
+              </div>
+
+              <!-- 7. Consignor (Truck Name) -->
+              <div class="px-4 py-2.5 bg-white/70">
+                <span class="block text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-0.5">Consignor (Truck Name)</span>
+                <span class="block font-extrabold text-slate-900 break-words leading-snug" id="vsOutConsignor">-</span>
+              </div>
+
+              <!-- 8. Truck No -->
+              <div class="flex items-start px-4 py-2.5 bg-white/40">
+                <span class="w-[38%] shrink-0 font-bold text-slate-500 pr-2">Truck No</span>
+                <span class="w-[62%] font-mono font-black text-slate-900 break-words" id="vsOutTruckNo">-</span>
+              </div>
+
+              <!-- 9. Vehicle Location -->
+              <div class="px-4 py-2.5 bg-white/70">
+                <span class="block text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-0.5">Vehicle Location</span>
+                <span class="block font-extrabold text-emerald-800 break-words leading-snug" id="vsOutLocation">-</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtle Footer -->
+          <div class="bg-slate-900 text-white px-4 py-1.5 flex items-center justify-between text-[9.5px]">
+            <span class="font-bold text-amber-300" id="vsBranchFooter">Ganesh Cars • Vellore</span>
+            <span class="text-slate-300">Dispatch Tracking Report</span>
+          </div>
+        </div>
+
+        <!-- 3. ACTION BUTTONS -->
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="copyCardOnlyPNG('vsCaptureCard')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs py-3 rounded-xl shadow flex items-center justify-center gap-1.5">
+            📋 Copy PNG
+          </button>
+          <button onclick="shareOnlyPNGToWhatsApp('vsCaptureCard', 'Vehicle_Status')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-3 rounded-xl shadow flex items-center justify-center gap-1.5">
+            Share to WhatsApp
+          </button>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Toast Notification -->
@@ -1221,7 +1357,7 @@
 const SHEET_ID = "19ibiJP7vS4WEs4flZ5hAuhNn8RrtOKNU2tkd5tPchjQ";
 const PRICE_LIST_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=PRIC%20LIST`;
 const STOCK_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=STOCK`;
-
+const DISPATCH_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Dispatch`;
 // ==================== FALLBACK PRICE LIST ====================
 const FALLBACK_PRICE_LIST = [
   { model: "ALTO K10", variant: "ALTO K10 STD 1L 5MT", colorType: "(M)", exShowroom: 369853, insurance: 17371, roadTax: 44402, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15396, msp: 7669, sosKit: 0, autoCard: 885 },
@@ -2723,7 +2859,7 @@ function syncVehicleAcrossModules(modelName, variantIndex = 0, source = "") {
 
 // ==================== NAVIGATION ====================
 function navigate(viewName) {
-  const views = ["home", "rough", "proforma", "bestcar", "comparison", "brochure", "stock", "about", "history"];
+  const views = ["home", "rough", "proforma", "bestcar", "comparison", "brochure", "stock", "about", "history", "vehiclestatus"];
   views.forEach(v => {
     const el = document.getElementById("view-" + v);
     if (el) el.classList.toggle("hidden", v !== viewName);
@@ -2760,6 +2896,11 @@ function navigate(viewName) {
   if (viewName === "brochure") renderBrochureDirectory();
   if (viewName === "comparison") syncComparisonPrimaryModelFromLastQuote();
   if (viewName === "rough" || viewName === "proforma") refreshAllQuoteLiveDisplays();
+  if (viewName === "vehiclestatus") {
+    const vsBr = document.getElementById("vsBranchFooter");
+    if (vsBr) vsBr.textContent = `Ganesh Cars • ${getBranchLocationLabel()}`;
+    if (dispatchData.length === 0) syncDispatchSheet(false);
+  }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -4011,6 +4152,189 @@ function downloadHistoryPDF() {
 
   doc.save(`Ganesh_Cars_Customer_History_${getTodayFormatted()}.pdf`);
   showToast("A4 Landscape PDF Downloaded!");
+}
+
+// ==================== MODULE 9: VEHICLE STATUS (DISPATCH SHEET) ====================
+let dispatchData = [];
+try {
+  dispatchData = JSON.parse(localStorage.getItem("gc_cached_dispatch") || "[]");
+} catch (e) {
+  dispatchData = [];
+}
+
+async function syncDispatchSheet(manual = false) {
+  const infoEl = document.getElementById("vsSyncInfoText");
+  if (infoEl) infoEl.textContent = "Syncing Dispatch sheet...";
+  try {
+    const res = await fetch(DISPATCH_CSV_URL, { cache: "no-store" });
+    if (!res.ok) throw new Error("Dispatch fetch failed");
+    const csvText = await res.text();
+    const rows = parseCSV(csvText);
+    if (rows.length < 2) throw new Error("Empty Dispatch sheet");
+
+    let headerIdx = 0;
+    for (let i = 0; i < Math.min(rows.length, 10); i++) {
+      const lower = rows[i].map(h => h.trim().toLowerCase());
+      if (lower.some(h => h === "vin" || h.includes("chassis"))) {
+        headerIdx = i;
+        break;
+      }
+    }
+
+    const headers = rows[headerIdx].map(h => h.trim().toLowerCase());
+    const findCol = (patterns) => headers.findIndex(h => patterns.some(p => h === p || h.includes(p)));
+
+    const idxVin = findCol(["vin", "chassis no", "chassis"]);
+    const idxModel = findCol(["model"]);
+    const idxColour = findCol(["colour", "color"]);
+    const idxFor = findCol(["for"]);
+    const idxInvOn = findCol(["invoiced on", "invoice date", "invoiced"]);
+    const idxStatus = findCol(["vehicle status", "veh. status", "veh status", "status"]);
+    const idxDispDT = findCol([
+      "dispatch date & time",
+      "despatch date & time",
+      "dispatch date and time",
+      "despatch date and time",
+      "dispatched date",
+      "despatched date",
+      "dispatch date",
+      "despatch date",
+      "dispatched on",
+      "despatched on",
+      "disp date",
+      "disp. date",
+      "dispatch dt",
+      "despatch dt",
+      "date & time",
+      "date and time"
+    ]);
+    const idxConsignor = findCol([
+      "consignor",
+      "consigner",
+      "truck name",
+      "transporter name",
+      "transporter",
+      "carrier name",
+      "carrier",
+      "logistics name",
+      "logistics"
+    ]);
+    const idxTruckNo = findCol(["truck no", "truck number", "truck#", "lorry no", "vehicle no", "veh no", "truck"]);
+    const idxLocation = findCol(["vehicle location", "location"]);
+
+    const parsed = [];
+    for (let i = headerIdx + 1; i < rows.length; i++) {
+      const r = rows[i];
+      const vinVal = idxVin >= 0 ? (r[idxVin] || "").trim() : "";
+      if (!vinVal) continue;
+      parsed.push({
+        vin: vinVal,
+        model: idxModel >= 0 ? (r[idxModel] || "").trim() : "",
+        colour: idxColour >= 0 ? (r[idxColour] || "").trim() : "",
+        forCode: idxFor >= 0 ? (r[idxFor] || "").trim() : "",
+        invoicedOn: idxInvOn >= 0 ? (r[idxInvOn] || "").trim() : "",
+        status: idxStatus >= 0 ? (r[idxStatus] || "").trim() : "",
+        dispatchDT: idxDispDT >= 0 ? (r[idxDispDT] || "").trim() : "",
+        consignor: idxConsignor >= 0 ? (r[idxConsignor] || "").trim() : "",
+        truckNo: idxTruckNo >= 0 ? (r[idxTruckNo] || "").trim() : "",
+        location: idxLocation >= 0 ? (r[idxLocation] || "").trim() : ""
+      });
+    }
+
+    dispatchData = parsed;
+    localStorage.setItem("gc_cached_dispatch", JSON.stringify(parsed));
+    if (infoEl) infoEl.textContent = `● Dispatch Sheet Ready (${parsed.length} records)`;
+    if (manual) showToast(`Dispatch sheet synced (${parsed.length} records)`);
+  } catch (e) {
+    if (infoEl) {
+      infoEl.textContent = dispatchData.length > 0
+        ? `● Offline Ready (${dispatchData.length} cached records)`
+        : "Could not sync Dispatch sheet. Check sheet name & sharing.";
+    }
+    if (manual) showToast("Dispatch sync failed — check internet/sheet");
+  }
+}
+
+function splitDispatchDateTime(raw) {
+  const s = (raw || "").trim();
+  if (!s) return { date: "-", time: "" };
+  const parts = s.split(/\s+/);
+  if (parts.length === 1) return { date: parts[0], time: "" };
+  return { date: parts[0], time: parts.slice(1).join(" ") };
+}
+
+function formatDispatchForCode(code) {
+  const c = (code || "").trim();
+  const up = c.toUpperCase();
+  if (up === "C6") return "C6 Vellore";
+  if (up === "5P") return "5P Avadi";
+  return c || "-";
+}
+
+function checkVehicleStatus() {
+  const inputVal = (document.getElementById("vsVinInput").value || "").trim().toUpperCase();
+  const notFoundBox = document.getElementById("vsNotFoundBox");
+  const notFoundMsg = document.getElementById("vsNotFoundMsg");
+  const reportWrap = document.getElementById("vsReportWrap");
+
+  if (!inputVal) {
+    showToast("Please enter Chassis Number (VIN)");
+    return;
+  }
+
+  // Last Match Rule: search from bottom to top so duplicate VIN picks the last row
+  let matched = null;
+  for (let i = dispatchData.length - 1; i >= 0; i--) {
+    const rowVin = (dispatchData[i].vin || "").trim().toUpperCase();
+    if (rowVin === inputVal || rowVin.endsWith(inputVal)) {
+      matched = dispatchData[i];
+      break;
+    }
+  }
+
+  if (!matched) {
+    reportWrap.classList.add("hidden");
+    notFoundBox.classList.remove("hidden");
+    notFoundMsg.textContent = `No record found for VIN "${inputVal}" in Dispatch sheet.`;
+    return;
+  }
+
+  notFoundBox.classList.add("hidden");
+  reportWrap.classList.remove("hidden");
+
+  const displayVin = matched.vin || inputVal;
+  document.getElementById("vsHeaderVinText").textContent = `VIN / Chassis No: ${displayVin}`;
+  document.getElementById("vsOutVin").textContent = displayVin;
+  document.getElementById("vsOutModel").textContent = matched.model || "-";
+  document.getElementById("vsOutColour").textContent = matched.colour || "-";
+  document.getElementById("vsOutFor").textContent = formatDispatchForCode(matched.forCode);
+  document.getElementById("vsOutMulInvDate").textContent = matched.invoicedOn || "-";
+
+  const st = (matched.status || "-").trim();
+  const stLower = st.toLowerCase();
+  const isTransit = stLower === "in transit" || stLower === "transit";
+
+  const badgeEl = document.getElementById("vsOutStatusBadge");
+  badgeEl.textContent = st;
+  badgeEl.className = isTransit
+    ? "inline-block font-black px-2.5 py-0.5 rounded-full text-[11px] bg-amber-100 text-amber-900 border border-amber-300"
+    : "inline-block font-black px-2.5 py-0.5 rounded-full text-[11px] bg-emerald-100 text-emerald-900 border border-emerald-300";
+
+  const extraEl = document.getElementById("vsExtraDetails");
+  if (isTransit) {
+    extraEl.classList.add("hidden");
+  } else {
+    extraEl.classList.remove("hidden");
+    const dt = splitDispatchDateTime(matched.dispatchDT);
+    document.getElementById("vsOutDispatchDate").textContent = dt.date;
+    document.getElementById("vsOutDispatchTime").textContent = dt.time;
+    document.getElementById("vsOutConsignor").textContent = matched.consignor || "-";
+    document.getElementById("vsOutTruckNo").textContent = matched.truckNo || "-";
+    document.getElementById("vsOutLocation").textContent = matched.location || "-";
+  }
+
+  const vsBr = document.getElementById("vsBranchFooter");
+  if (vsBr) vsBr.textContent = `Ganesh Cars • ${getBranchLocationLabel()}`;
 }
 </script>
 </body>
