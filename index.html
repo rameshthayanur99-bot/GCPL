@@ -20,7 +20,6 @@
         c.height = size;
         const ctx = c.getContext("2d");
 
-        // 1. Full Navy-Blue Gradient Background
         const bgGrad = ctx.createLinearGradient(0, 0, size, size);
         bgGrad.addColorStop(0, "#0A2463");
         bgGrad.addColorStop(0.55, "#081C4F");
@@ -28,7 +27,6 @@
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, size, size);
 
-        // 2. Inner Golden Rounded Square Frame
         const pad = 34;
         const innerSize = size - pad * 2;
         const r = 64;
@@ -57,7 +55,6 @@
         ctx.stroke();
         ctx.restore();
 
-        // 3. White Car Roofline Silhouette
         ctx.save();
         ctx.strokeStyle = "#FFFFFF";
         ctx.lineWidth = 14;
@@ -72,13 +69,11 @@
         ctx.stroke();
         ctx.restore();
 
-        // 4. "GANESH" White Bold Title
         ctx.fillStyle = "#FFFFFF";
         ctx.font = "900 66px Arial, Helvetica, sans-serif";
         ctx.textAlign = "center";
         ctx.fillText("GANESH", size / 2, 236);
 
-        // 5. Horizontal Gold Divider Line
         ctx.strokeStyle = "#E5B94C";
         ctx.lineWidth = 4;
         ctx.beginPath();
@@ -86,13 +81,11 @@
         ctx.lineTo(406, 266);
         ctx.stroke();
 
-        // 6. "29" Gold Number
         ctx.fillStyle = "#F5B82E";
         ctx.font = "900 124px Arial, Helvetica, sans-serif";
         ctx.textAlign = "left";
         ctx.fillText("29", 104, 396);
 
-        // 7. "YEARS OF / SETTING THE / BENCHMARK." Badge
         ctx.fillStyle = "#FFFFFF";
         ctx.font = "800 23px Arial, Helvetica, sans-serif";
         ctx.fillText("YEARS OF", 256, 326);
@@ -107,7 +100,6 @@
         ctx.font = "900 20px Arial, Helvetica, sans-serif";
         ctx.fillText("BENCHMARK.", 264, 388);
 
-        // 8. Gold Curved Underline Accent
         ctx.strokeStyle = "#F59E0B";
         ctx.lineWidth = 6;
         ctx.lineCap = "round";
@@ -345,44 +337,87 @@
     <!-- ==================== VIEW 0: HOME DASHBOARD ==================== -->
     <section id="view-home" class="space-y-3">
 
-      <!-- 1. EXECUTIVE QUICK PROFILE BAR -->
+      <!-- 1. TEAM PROFILE BAR -->
       <div class="bg-white rounded-2xl p-3 card-shadow border border-slate-200">
         <div class="flex items-center justify-between cursor-pointer" onclick="toggleExecProfile()">
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="w-8 h-8 rounded-xl bg-blue-950 text-amber-300 flex items-center justify-center text-xs font-black shrink-0">ID</span>
             <div class="min-w-0">
-              <p class="text-xs font-extrabold text-slate-900 truncate" id="execSummaryLabel">Set Executive Profile (Tap Edit)</p>
-              <p class="text-[10px] text-slate-500 truncate">Auto-fills Proforma Invoice, E-Brochure &amp; PDF Reports</p>
+              <p class="text-xs font-extrabold text-slate-900 truncate" id="execSummaryLabel">Team Profile (Tap Edit)</p>
+              <p class="text-[10px] text-slate-500 truncate">Long-press a member to select active user</p>
             </div>
           </div>
           <span id="execToggleIcon" class="text-[11px] font-extrabold text-blue-900 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-lg shrink-0">Edit ▼</span>
         </div>
 
-        <div id="execProfileForm" class="hidden mt-3 pt-3 border-t border-slate-100 space-y-3 text-xs">
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Executive Name</label>
-              <input type="text" id="profExecName" oninput="saveExecProfile()" placeholder="e.g. Karthik S" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+        <div id="execProfileForm" class="hidden mt-3 pt-3 border-t border-slate-100 space-y-2.5 text-xs">
+          <p class="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5">
+            💡 Long-press any member box below (Executive / TL / CM) to enable <b>Selection Mode</b> (Light Green).
+          </p>
+
+          <!-- Executive Box (Long-Press for Selection Mode) -->
+          <div id="profBoxExec" onpointerdown="startProfileLongPress('exec')" onpointerup="cancelProfileLongPress()" onpointerleave="cancelProfileLongPress()" onpointercancel="cancelProfileLongPress()" oncontextmenu="event.preventDefault(); selectProfileUser('exec');" class="rounded-xl p-2 border border-slate-200 bg-slate-50 transition-colors cursor-pointer select-none">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] font-extrabold uppercase text-slate-700">Executive</span>
+              <span id="profBadgeExec" class="hidden text-[9px] font-black bg-emerald-600 text-white px-2 py-0.5 rounded-full">✓ ACTIVE USER</span>
             </div>
-            <div>
-              <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Executive Mobile</label>
-              <input type="tel" id="profExecMobile" oninput="saveExecProfile()" placeholder="e.g. 9876543210" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[9.5px] font-bold text-slate-600 mb-0.5">Executive Name</label>
+                <input type="text" id="profExecName" oninput="saveExecProfile()" onpointerdown="event.stopPropagation()" placeholder="e.g. Karthik S" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700" />
+              </div>
+              <div>
+                <label class="block text-[9.5px] font-bold text-slate-600 mb-0.5">Executive Mobile</label>
+                <input type="tel" id="profExecMobile" oninput="saveExecProfile()" onpointerdown="event.stopPropagation()" placeholder="e.g. 9876543210" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700" />
+              </div>
             </div>
-            <div>
-              <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Team Leader Name</label>
-              <input type="text" id="profTlName" oninput="saveExecProfile()" placeholder="TL Name" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+          </div>
+
+          <!-- Team Leader Box (Long-Press for Selection Mode) -->
+          <div id="profBoxTl" onpointerdown="startProfileLongPress('tl')" onpointerup="cancelProfileLongPress()" onpointerleave="cancelProfileLongPress()" onpointercancel="cancelProfileLongPress()" oncontextmenu="event.preventDefault(); selectProfileUser('tl');" class="rounded-xl p-2 border border-slate-200 bg-slate-50 transition-colors cursor-pointer select-none">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] font-extrabold uppercase text-slate-700">Team Leader</span>
+              <span id="profBadgeTl" class="hidden text-[9px] font-black bg-emerald-600 text-white px-2 py-0.5 rounded-full">✓ ACTIVE USER</span>
             </div>
-            <div>
-              <label class="block text-[10px] font-bold text-slate-600 mb-0.5">TL Contact No</label>
-              <input type="tel" id="profTlMobile" oninput="saveExecProfile()" placeholder="TL Mobile" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[9.5px] font-bold text-slate-600 mb-0.5">Team Leader Name</label>
+                <input type="text" id="profTlName" oninput="saveExecProfile()" onpointerdown="event.stopPropagation()" placeholder="TL Name" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700" />
+              </div>
+              <div>
+                <label class="block text-[9.5px] font-bold text-slate-600 mb-0.5">TL Contact No</label>
+                <input type="tel" id="profTlMobile" oninput="saveExecProfile()" onpointerdown="event.stopPropagation()" placeholder="TL Mobile" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700" />
+              </div>
             </div>
-            <div>
-              <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Cluster Manager Name</label>
-              <input type="text" id="profCmName" oninput="saveExecProfile()" placeholder="CM Name" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+          </div>
+
+          <!-- Cluster Manager Box (Long-Press for Selection Mode) -->
+          <div id="profBoxCm" onpointerdown="startProfileLongPress('cm')" onpointerup="cancelProfileLongPress()" onpointerleave="cancelProfileLongPress()" onpointercancel="cancelProfileLongPress()" oncontextmenu="event.preventDefault(); selectProfileUser('cm');" class="rounded-xl p-2 border border-slate-200 bg-slate-50 transition-colors cursor-pointer select-none">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] font-extrabold uppercase text-slate-700">Cluster Manager</span>
+              <span id="profBadgeCm" class="hidden text-[9px] font-black bg-emerald-600 text-white px-2 py-0.5 rounded-full">✓ ACTIVE USER</span>
             </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[9.5px] font-bold text-slate-600 mb-0.5">Cluster Manager Name</label>
+                <input type="text" id="profCmName" oninput="saveExecProfile()" onpointerdown="event.stopPropagation()" placeholder="CM Name" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700" />
+              </div>
+              <div>
+                <label class="block text-[9.5px] font-bold text-slate-600 mb-0.5">CM Contact No</label>
+                <input type="tel" id="profCmMobile" oninput="saveExecProfile()" onpointerdown="event.stopPropagation()" placeholder="CM Mobile" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 4th Input: Branch Location & Conditional Branch Address -->
+          <div class="rounded-xl p-2 border border-blue-200 bg-blue-50/60 space-y-2">
             <div>
-              <label class="block text-[10px] font-bold text-slate-600 mb-0.5">CM Contact No</label>
-              <input type="tel" id="profCmMobile" oninput="saveExecProfile()" placeholder="CM Mobile" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+              <label class="block text-[10px] font-bold text-blue-950 mb-0.5">Branch Location</label>
+              <input type="text" id="profBranchLocation" oninput="saveExecProfile()" placeholder="Vellore" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-white focus:outline-none focus:border-blue-700" />
+            </div>
+            <div id="profBranchAddressWrap" class="hidden">
+              <label class="block text-[10px] font-bold text-blue-950 mb-0.5">Branch Address</label>
+              <textarea id="profBranchAddress" rows="2" oninput="autoExpandTextarea(this); saveExecProfile()" placeholder="Enter full branch address for Proforma Invoice" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700 resize-none leading-snug"></textarea>
             </div>
           </div>
         </div>
@@ -620,7 +655,7 @@
 
                 <div style="flex:1;text-align:center;padding:0 4px;">
                   <div style="font-size:16px;font-weight:800;color:#000000;line-height:1.25;">GANESH CARS PVT LTD</div>
-                  <div style="font-size:11px;font-weight:700;color:#000000;line-height:1.3;">NO.32 NEW BYE PASS ROAD,VELLORE - 632004</div>
+                  <div id="piHeaderAddressDisp" style="font-size:11px;font-weight:700;color:#000000;line-height:1.3;white-space:pre-line;">NO.32 NEW BYE PASS ROAD,VELLORE - 632004</div>
                   <div style="font-size:11px;font-weight:700;color:#000000;line-height:1.3;">GST:33AADCG0632L1ZV</div>
                   <div style="font-size:11px;font-weight:700;color:#000000;line-height:1.3;">PAN:AADCG0632L</div>
                 </div>
@@ -717,15 +752,15 @@
 
               <!-- 8. Executive / Team Leader / Cluster Manager Bottom Rows -->
               <div class="w-full bg-white">
-                <div class="pi-bottom-row">
+                <div class="pi-bottom-row" id="piRowExec">
                   <div>Executive Name :&nbsp;<span id="piOutExecName"></span></div>
                   <div>Contact No:&nbsp;<span id="piOutExecMob"></span></div>
                 </div>
-                <div class="pi-bottom-row">
+                <div class="pi-bottom-row" id="piRowTl">
                   <div>Team Leader Name :&nbsp;<span id="piOutTlName"></span></div>
                   <div>Contact No:&nbsp;<span id="piOutTlMob"></span></div>
                 </div>
-                <div class="pi-bottom-row" style="border-bottom:none;">
+                <div class="pi-bottom-row" id="piRowCm" style="border-bottom:none;">
                   <div>CLUSTER MANAGER NAME :&nbsp;<span id="piOutCmName"></span></div>
                   <div>Contact No:&nbsp;<span id="piOutCmMob"></span></div>
                 </div>
@@ -754,7 +789,6 @@
 
     <!-- ==================== MODULE 3: BEST MY CAR ==================== -->
     <section id="view-bestcar" class="hidden space-y-2.5">
-      <!-- Top Selector & Auto-Synced Customer Input Bar -->
       <div class="bg-white rounded-xl p-2.5 card-shadow border border-slate-200 space-y-2">
         <div class="grid grid-cols-2 gap-1.5">
           <div>
@@ -803,7 +837,7 @@
         <div class="p-3 space-y-2" id="bmcUspList"></div>
 
         <div class="bg-slate-950 text-white px-3.5 py-2 flex items-center justify-between text-[10px]">
-          <span class="font-bold text-amber-300">Ganesh Cars Pvt Ltd • Vellore</span>
+          <span class="font-bold text-amber-300" id="bmcBranchFooter">Ganesh Cars • Vellore</span>
           <span id="bmcExecFooter" class="font-semibold"></span>
         </div>
       </div>
@@ -890,8 +924,9 @@
           </table>
         </div>
 
-        <div class="bg-blue-950 text-white px-3 py-1.5 text-[9.5px] flex justify-center">
-          <span>Ganesh Cars Pvt Ltd, Vellore</span>
+        <div class="bg-blue-950 text-white px-3 py-1.5 text-[9.5px] flex items-center justify-between">
+          <span class="font-bold text-amber-300" id="cmpBranchFooter">Ganesh Cars • Vellore</span>
+          <span id="cmpExecFooter" class="font-semibold"></span>
         </div>
       </div>
 
@@ -936,7 +971,6 @@
         </div>
       </div>
 
-      <!-- In-App PDF Link Manager (Hidden unless Edit Links tapped) -->
       <div id="ebLinkEditorPanel" class="hidden bg-amber-50 border-2 border-amber-400 rounded-2xl p-3 card-shadow space-y-2.5">
         <div class="flex items-center justify-between border-b border-amber-200 pb-2">
           <div>
@@ -951,7 +985,6 @@
         </button>
       </div>
 
-      <!-- Clean Model List with Right-Hand View PDF & Share Buttons -->
       <div class="bg-white rounded-2xl overflow-hidden border-2 border-blue-950 shadow-lg">
         <div class="navy-grad text-white px-3 py-2 flex items-center justify-between">
           <div class="flex items-center gap-2">
@@ -979,7 +1012,7 @@
         <div id="ebBrochureDirectoryList" class="divide-y divide-slate-200"></div>
 
         <div class="bg-slate-950 text-white px-3 py-1.5 flex items-center justify-between text-[9.5px]">
-          <span class="font-bold text-amber-300">Ganesh Cars Pvt Ltd • Vellore</span>
+          <span class="font-bold text-amber-300" id="ebBranchFooter">Ganesh Cars • Vellore</span>
           <span class="text-slate-300">Direct Official PDF Links</span>
         </div>
       </div>
@@ -1163,7 +1196,7 @@
   <!-- Toast Notification -->
   <div id="toastBox" class="fixed bottom-12 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 whitespace-nowrap"></div>
 
-  <!-- Android Keyboard Accessory Toolbar (Safe: Only activates on non-iOS Android devices when typing) -->
+  <!-- Android Keyboard Accessory Toolbar -->
   <div id="androidKeyboardBar" class="hidden fixed left-0 right-0 bottom-0 z-50 bg-slate-900 border-t border-amber-400/60 px-3 py-1.5 flex items-center justify-between shadow-2xl">
     <span id="androidKbLabel" class="text-[11px] font-bold text-amber-200 truncate pr-2">Typing...</span>
     <button type="button" onmousedown="event.preventDefault(); dismissActiveKeyboard();" ontouchstart="event.preventDefault(); dismissActiveKeyboard();" class="bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-black text-xs px-4 py-1.5 rounded-lg shadow shrink-0">
@@ -1855,7 +1888,6 @@ const COMPARISONS = [
   }
 ];
 
-// ==================== FULL 8-ROW SPECS DICTIONARY FOR ALL ARENA & RIVAL MODELS ====================
 const ARENA_COMPARE_SPECS = {
   "VICTORIS": {
     name: "Maruti Victoris",
@@ -2005,8 +2037,7 @@ const CUSTOM_RIVAL_DB = [
     ],
     tamilNotes: [
       "Kia Sonet காரில் கம்பெனி ஃபிட்டட் CNG ஆப்ஷன் கிடையாது; ஆனால் Maruti கார்களில் அதிக மைலேஜ் தரும் S-CNG உள்ளது.",
-      "Kia Sonet-ஐ விட Maruti கார்களின் பராமரிப்புச் செலவு, உதிரிபாகங்கள் விலை மற்றும் ரீசேல் மதிப்பு மிகச் சிறந்தது.",
-      "வேலூர் மற்றும் சுற்றுவட்டார நகரங்களில் Maruti சர்வீஸ் சென்டர்கள் எளிதில் அணுகக்கூடியவை."
+      "Kia Sonet-ஐ விட Maruti கார்களின் பராமரிப்புச் செலவு, உதிரிபாகங்கள் விலை மற்றும் ரீசேல் மதிப்பு மிகச் சிறந்தது."
     ]
   },
   {
@@ -2041,8 +2072,7 @@ const CUSTOM_RIVAL_DB = [
       "Higher Spares & Maintenance Cost"
     ],
     tamilNotes: [
-      "Hyundai Creta-வில் இல்லாத Strong Hybrid (27.97 km/l) மற்றும் கம்பெனி S-CNG ஆப்ஷன் Victoris-ல் உள்ளது.",
-      "பெட்ரோல் செலவில் Creta-வை விட லிட்டருக்கு 9 கி.மீ வரை கூடுதல் மைலேஜ் கிடைக்கும்."
+      "Hyundai Creta-வில் இல்லாத Strong Hybrid (27.97 km/l) மற்றும் கம்பெனி S-CNG ஆப்ஷன் Victoris-ல் உள்ளது."
     ]
   },
   {
@@ -2076,8 +2106,7 @@ const CUSTOM_RIVAL_DB = [
       "Longer Service Wait & Lower Resale"
     ],
     tamilNotes: [
-      "Tata Punch-ல் 3-சிலிண்டர் இன்ஜின் அதிர்வு (Vibration) அதிகம்; Maruti கார்களில் மிக ஸ்மூத்தான இன்ஜின் மற்றும் 25+ km/l மைலேஜ் கிடைக்கும்.",
-      "Maruti-யின் விரைவான சர்வீஸ் மற்றும் அதிக ரீசேல் மதிப்பு Punch-ஐ விட மிகச் சிறந்தது."
+      "Tata Punch-ல் 3-சிலிண்டர் இன்ஜின் அதிர்வு (Vibration) அதிகம்; Maruti கார்களில் மிக ஸ்மூத்தான இன்ஜின் மற்றும் 25+ km/l மைலேஜ் கிடைக்கும்."
     ]
   },
   {
@@ -2286,11 +2315,7 @@ function lookupCustomRival(inputText) {
   const lower = clean.toLowerCase();
   const matched = CUSTOM_RIVAL_DB.find(item => item.keys.some(k => lower.includes(k) || k.includes(lower)));
   if (matched) {
-    return {
-      label: clean,
-      specs: matched.specs,
-      tamilNotes: matched.tamilNotes
-    };
+    return { label: clean, specs: matched.specs, tamilNotes: matched.tamilNotes };
   }
   return {
     label: clean,
@@ -2315,7 +2340,12 @@ function lookupCustomRival(inputText) {
 let priceListData = [...FALLBACK_PRICE_LIST];
 let stockData = [...FALLBACK_STOCK];
 let customerHistory = JSON.parse(localStorage.getItem("gc_customer_history") || "[]");
-let execProfile = JSON.parse(localStorage.getItem("gc_exec_profile") || '{"execName":"","execMobile":"","tlName":"","tlMobile":"","cmName":"","cmMobile":""}');
+let execProfile = JSON.parse(localStorage.getItem("gc_exec_profile") || '{"execName":"","execMobile":"","tlName":"","tlMobile":"","cmName":"","cmMobile":"","branchLocation":"Vellore","branchAddress":"","selectedRole":"exec"}');
+if (!execProfile.branchLocation) execProfile.branchLocation = "Vellore";
+if (!execProfile.selectedRole) execProfile.selectedRole = "exec";
+if (typeof execProfile.branchAddress !== "string") execProfile.branchAddress = "";
+
+let profileLongPressTimer = null;
 let activeCustomerState = { name: "", mobile: "", address: "", lastModel: "DAZZLING NEW DZIRE", lastVariantIndex: 0 };
 let lastStockUpdatedTimestamp = localStorage.getItem("gc_stock_last_updated") || `${getTodayFormatted()} | 09:30 AM`;
 let pendingDeleteIndex = null;
@@ -2352,25 +2382,21 @@ window.addEventListener("DOMContentLoaded", () => {
   initAndroidKeyboardHelper();
 });
 
-// ==================== ANDROID KEYBOARD ✓ DONE HELPER (iOS-SAFE) ====================
+// ==================== ANDROID KEYBOARD ✓ DONE HELPER ====================
 function isAppleMobileDevice() {
   return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 }
 
 function dismissActiveKeyboard() {
   const activeEl = document.activeElement;
-  if (activeEl && typeof activeEl.blur === "function") {
-    activeEl.blur();
-  }
+  if (activeEl && typeof activeEl.blur === "function") activeEl.blur();
   const bar = document.getElementById("androidKeyboardBar");
   if (bar) bar.classList.add("hidden");
 }
 
 function applyEnterKeyHintDone(root = document) {
   root.querySelectorAll("input").forEach(inp => {
-    if (!inp.hasAttribute("enterkeyhint")) {
-      inp.setAttribute("enterkeyhint", "done");
-    }
+    if (!inp.hasAttribute("enterkeyhint")) inp.setAttribute("enterkeyhint", "done");
   });
 }
 
@@ -2416,9 +2442,7 @@ function initAndroidKeyboardHelper() {
   document.addEventListener("focusout", () => {
     setTimeout(() => {
       const act = document.activeElement;
-      if (!act || (act.tagName !== "INPUT" && act.tagName !== "TEXTAREA")) {
-        bar.classList.add("hidden");
-      }
+      if (!act || (act.tagName !== "INPUT" && act.tagName !== "TEXTAREA")) bar.classList.add("hidden");
     }, 120);
   });
 
@@ -2443,7 +2467,145 @@ function showToast(msg) {
   }, 2600);
 }
 
-// ==================== CUSTOMER DETAILS & MODEL/VARIANT LIVE SYNC ACROSS ALL 4 MODULES ====================
+// ==================== TEAM PROFILE & SELECTION MODE ====================
+function getActiveProfileUser() {
+  const role = execProfile.selectedRole || "exec";
+  if (role === "tl" && (execProfile.tlName || execProfile.tlMobile)) {
+    return { name: execProfile.tlName || "", mobile: execProfile.tlMobile || "", role: "tl" };
+  }
+  if (role === "cm" && (execProfile.cmName || execProfile.cmMobile)) {
+    return { name: execProfile.cmName || "", mobile: execProfile.cmMobile || "", role: "cm" };
+  }
+  return { name: execProfile.execName || "", mobile: execProfile.execMobile || "", role: "exec" };
+}
+
+function getBranchLocationLabel() {
+  return (execProfile.branchLocation || "").trim() || "Vellore";
+}
+
+function getProformaHeaderAddress() {
+  const loc = getBranchLocationLabel();
+  if (loc.toLowerCase() === "vellore") {
+    return "NO.32 NEW BYE PASS ROAD,VELLORE - 632004";
+  }
+  const addr = (execProfile.branchAddress || "").trim();
+  return addr ? addr : loc;
+}
+
+function updateBranchAddressVisibility() {
+  const wrap = document.getElementById("profBranchAddressWrap");
+  if (!wrap) return;
+  const loc = (document.getElementById("profBranchLocation")?.value || "Vellore").trim();
+  const isVellore = loc === "" || loc.toLowerCase() === "vellore";
+  wrap.classList.toggle("hidden", isVellore);
+}
+
+function startProfileLongPress(role) {
+  cancelProfileLongPress();
+  profileLongPressTimer = setTimeout(() => {
+    selectProfileUser(role);
+  }, 500);
+}
+
+function cancelProfileLongPress() {
+  if (profileLongPressTimer) {
+    clearTimeout(profileLongPressTimer);
+    profileLongPressTimer = null;
+  }
+}
+
+function selectProfileUser(role) {
+  execProfile.selectedRole = role;
+  localStorage.setItem("gc_exec_profile", JSON.stringify(execProfile));
+  updateProfileSelectionUI();
+  updateExecSummaryLabel();
+  refreshAllQuoteLiveDisplays();
+  renderBestMyCar();
+  renderComparison();
+  renderBrochureDirectory();
+  const labelMap = { exec: "Executive", tl: "Team Leader", cm: "Cluster Manager" };
+  showToast(`${labelMap[role]} selected as Active User!`);
+}
+
+function updateProfileSelectionUI() {
+  const activeRole = execProfile.selectedRole || "exec";
+  const roles = [
+    { key: "exec", boxId: "profBoxExec", badgeId: "profBadgeExec" },
+    { key: "tl", boxId: "profBoxTl", badgeId: "profBadgeTl" },
+    { key: "cm", boxId: "profBoxCm", badgeId: "profBadgeCm" }
+  ];
+  roles.forEach(r => {
+    const box = document.getElementById(r.boxId);
+    const badge = document.getElementById(r.badgeId);
+    const isSel = r.key === activeRole;
+    if (box) {
+      box.classList.toggle("bg-emerald-100", isSel);
+      box.classList.toggle("border-emerald-500", isSel);
+      box.classList.toggle("bg-slate-50", !isSel);
+      box.classList.toggle("border-slate-200", !isSel);
+    }
+    if (badge) badge.classList.toggle("hidden", !isSel);
+  });
+}
+
+function toggleExecProfile() {
+  const form = document.getElementById("execProfileForm");
+  const icon = document.getElementById("execToggleIcon");
+  const isHidden = form.classList.contains("hidden");
+  form.classList.toggle("hidden");
+  icon.textContent = isHidden ? "Done ▲" : "Edit ▼";
+}
+
+function loadExecProfileUI() {
+  document.getElementById("profExecName").value = execProfile.execName || "";
+  document.getElementById("profExecMobile").value = execProfile.execMobile || "";
+  document.getElementById("profTlName").value = execProfile.tlName || "";
+  document.getElementById("profTlMobile").value = execProfile.tlMobile || "";
+  document.getElementById("profCmName").value = execProfile.cmName || "";
+  document.getElementById("profCmMobile").value = execProfile.cmMobile || "";
+  document.getElementById("profBranchLocation").value = execProfile.branchLocation || "Vellore";
+  document.getElementById("profBranchAddress").value = execProfile.branchAddress || "";
+  updateBranchAddressVisibility();
+  updateProfileSelectionUI();
+  updateExecSummaryLabel();
+}
+
+function saveExecProfile() {
+  const locInput = (document.getElementById("profBranchLocation").value || "").trim();
+  execProfile = {
+    ...execProfile,
+    execName: document.getElementById("profExecName").value.trim(),
+    execMobile: document.getElementById("profExecMobile").value.trim(),
+    tlName: document.getElementById("profTlName").value.trim(),
+    tlMobile: document.getElementById("profTlMobile").value.trim(),
+    cmName: document.getElementById("profCmName").value.trim(),
+    cmMobile: document.getElementById("profCmMobile").value.trim(),
+    branchLocation: locInput || "Vellore",
+    branchAddress: document.getElementById("profBranchAddress").value.trim(),
+    selectedRole: execProfile.selectedRole || "exec"
+  };
+  localStorage.setItem("gc_exec_profile", JSON.stringify(execProfile));
+  updateBranchAddressVisibility();
+  updateProfileSelectionUI();
+  updateExecSummaryLabel();
+  refreshAllQuoteLiveDisplays();
+  renderBestMyCar();
+  renderComparison();
+  renderBrochureDirectory();
+}
+
+function updateExecSummaryLabel() {
+  const el = document.getElementById("execSummaryLabel");
+  const active = getActiveProfileUser();
+  const branch = getBranchLocationLabel();
+  if (active.name) {
+    el.textContent = `${active.name}${active.mobile ? " • " + active.mobile : ""} (${branch})`;
+  } else {
+    el.textContent = `Team Profile — ${branch} (Tap Edit)`;
+  }
+}
+
+// ==================== CUSTOMER DETAILS & MODEL/VARIANT LIVE SYNC ====================
 function autoExpandTextarea(el) {
   if (!el) return;
   el.style.height = "auto";
@@ -2507,7 +2669,6 @@ function syncVehicleAcrossModules(modelName, variantIndex = 0, source = "") {
     activeCustomerState.lastModel = upperModel;
     activeCustomerState.lastVariantIndex = variantIndex;
 
-    // 1. Sync Rough Quotation & Proforma Invoice (Model + Variant)
     ["rq", "pi"].forEach(prefix => {
       if (prefix === source) return;
       const modSel = document.getElementById(prefix + "Model");
@@ -2526,7 +2687,6 @@ function syncVehicleAcrossModules(modelName, variantIndex = 0, source = "") {
       }
     });
 
-    // 2. Sync Best My Car (Model + Variant)
     if (source !== "bmc") {
       const bmcMod = document.getElementById("bmcModelSelect");
       if (bmcMod) {
@@ -2544,7 +2704,6 @@ function syncVehicleAcrossModules(modelName, variantIndex = 0, source = "") {
       }
     }
 
-    // 3. Sync Comparison (Model ONLY - no Variant)
     if (source !== "cmp") {
       const cmpPriSel = document.getElementById("cmpPrimaryModelSelect");
       if (cmpPriSel) {
@@ -2552,9 +2711,7 @@ function syncVehicleAcrossModules(modelName, variantIndex = 0, source = "") {
         if (matchedOpt) {
           cmpPriSel.value = matchedOpt.value;
           const matchIdx = COMPARISONS.findIndex(c => c.arenaModel === matchedOpt.value);
-          if (matchIdx >= 0) {
-            document.getElementById("cmpRivalSelect").value = String(matchIdx);
-          }
+          if (matchIdx >= 0) document.getElementById("cmpRivalSelect").value = String(matchIdx);
           renderComparison();
         }
       }
@@ -2564,7 +2721,7 @@ function syncVehicleAcrossModules(modelName, variantIndex = 0, source = "") {
   }
 }
 
-// ==================== NAVIGATION (COMPACT HEADER IN SUB-PAGES) ====================
+// ==================== NAVIGATION ====================
 function navigate(viewName) {
   const views = ["home", "rough", "proforma", "bestcar", "comparison", "brochure", "stock", "about", "history"];
   views.forEach(v => {
@@ -2615,51 +2772,6 @@ function getMobileForCurrentModule(prefix) {
 function getNameForCurrentModule(prefix) {
   const map = { rq: "rqCustName", pi: "piCustName", bmc: "bmcCustName", cmp: "cmpCustName", eb: "ebCustName" };
   return (document.getElementById(map[prefix])?.value || activeCustomerState.name || "Customer").trim();
-}
-
-// ==================== EXECUTIVE QUICK PROFILE ====================
-function toggleExecProfile() {
-  const form = document.getElementById("execProfileForm");
-  const icon = document.getElementById("execToggleIcon");
-  const isHidden = form.classList.contains("hidden");
-  form.classList.toggle("hidden");
-  icon.textContent = isHidden ? "Done ▲" : "Edit ▼";
-}
-
-function loadExecProfileUI() {
-  document.getElementById("profExecName").value = execProfile.execName || "";
-  document.getElementById("profExecMobile").value = execProfile.execMobile || "";
-  document.getElementById("profTlName").value = execProfile.tlName || "";
-  document.getElementById("profTlMobile").value = execProfile.tlMobile || "";
-  document.getElementById("profCmName").value = execProfile.cmName || "";
-  document.getElementById("profCmMobile").value = execProfile.cmMobile || "";
-  updateExecSummaryLabel();
-}
-
-function saveExecProfile() {
-  execProfile = {
-    execName: document.getElementById("profExecName").value.trim(),
-    execMobile: document.getElementById("profExecMobile").value.trim(),
-    tlName: document.getElementById("profTlName").value.trim(),
-    tlMobile: document.getElementById("profTlMobile").value.trim(),
-    cmName: document.getElementById("profCmName").value.trim(),
-    cmMobile: document.getElementById("profCmMobile").value.trim()
-  };
-  localStorage.setItem("gc_exec_profile", JSON.stringify(execProfile));
-  updateExecSummaryLabel();
-  refreshAllQuoteLiveDisplays();
-  renderBestMyCar();
-  renderComparison();
-  renderBrochureDirectory();
-}
-
-function updateExecSummaryLabel() {
-  const el = document.getElementById("execSummaryLabel");
-  if (execProfile.execName) {
-    el.textContent = `${execProfile.execName}${execProfile.execMobile ? " • " + execProfile.execMobile : ""}`;
-  } else {
-    el.textContent = "Set Executive Profile (Tap Edit)";
-  }
 }
 
 // ==================== LIVE GOOGLE SHEET SYNC & CSV PARSER ====================
@@ -2861,9 +2973,7 @@ function onModelChange(prefix, shouldRefresh = true, shouldSync = true) {
   const varSel = document.getElementById(prefix + "Variant");
   varSel.innerHTML = variants.map((v, idx) => `<option value="${idx}">${v.variant} ${v.colorType}</option>`).join("");
   onVariantChange(prefix, shouldRefresh, false);
-  if (shouldSync) {
-    syncVehicleAcrossModules(model, 0, prefix);
-  }
+  if (shouldSync) syncVehicleAcrossModules(model, 0, prefix);
 }
 
 function onVariantChange(prefix, shouldRefresh = true, shouldSync = true) {
@@ -2891,9 +3001,7 @@ function onVariantChange(prefix, shouldRefresh = true, shouldSync = true) {
   document.getElementById(`${prefix}_loanAmount`).value = 0;
 
   if (shouldRefresh) updateLiveCardOnly(prefix);
-  if (shouldSync) {
-    syncVehicleAcrossModules(model, idx, prefix);
-  }
+  if (shouldSync) syncVehicleAcrossModules(model, idx, prefix);
 }
 
 function refreshAllQuoteLiveDisplays() {
@@ -2982,12 +3090,36 @@ function updateLiveCardOnly(prefix) {
     document.getElementById("piOutVariant").textContent = variantFull;
     document.getElementById("piOutTableBody").innerHTML = rowsHTML;
     document.getElementById("piTermDateLine").textContent = `1.The above price are effective from ${todayStr}`;
+
+    const piAddrEl = document.getElementById("piHeaderAddressDisp");
+    if (piAddrEl) piAddrEl.textContent = getProformaHeaderAddress();
+
     document.getElementById("piOutExecName").textContent = execProfile.execName || "";
     document.getElementById("piOutExecMob").textContent = execProfile.execMobile || "";
     document.getElementById("piOutTlName").textContent = execProfile.tlName || "";
     document.getElementById("piOutTlMob").textContent = execProfile.tlMobile || "";
     document.getElementById("piOutCmName").textContent = execProfile.cmName || "";
     document.getElementById("piOutCmMob").textContent = execProfile.cmMobile || "";
+
+    const activeRole = execProfile.selectedRole || "exec";
+    const rowMap = [
+      { key: "exec", rowId: "piRowExec" },
+      { key: "tl", rowId: "piRowTl" },
+      { key: "cm", rowId: "piRowCm" }
+    ];
+    rowMap.forEach(item => {
+      const rEl = document.getElementById(item.rowId);
+      if (!rEl) return;
+      if (item.key === activeRole) {
+        rEl.style.color = "#1d4ed8";
+        rEl.style.fontSize = "12.5px";
+        rEl.style.fontWeight = "800";
+      } else {
+        rEl.style.color = "#000000";
+        rEl.style.fontSize = "10.5px";
+        rEl.style.fontWeight = "700";
+      }
+    });
   }
   return { model, variantFull, netOnRoad, todayStr };
 }
@@ -3048,31 +3180,12 @@ function buildWhatsAppDirectHref(phoneDigits, messageText) {
   const encoded = encodeURIComponent(messageText);
   let cleanPhone = (phoneDigits || "").replace(/\D/g, "");
   if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
-  return cleanPhone
-    ? `https://wa.me/${cleanPhone}?text=${encoded}`
-    : `https://wa.me/?text=${encoded}`;
-}
-
-function openDirectWhatsApp(phoneDigits, messageText) {
-  const waWebUrl = buildWhatsAppDirectHref(phoneDigits, messageText);
-  const a = document.createElement("a");
-  a.href = waWebUrl;
-  a.target = "_blank";
-  a.rel = "noopener noreferrer";
-  a.style.display = "none";
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+  return cleanPhone ? `https://wa.me/${cleanPhone}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
 }
 
 async function captureElementCanvas(elementId) {
   const el = document.getElementById(elementId);
-  return await html2canvas(el, {
-    scale: 2,
-    backgroundColor: "#FFFFFF",
-    useCORS: true,
-    logging: false
-  });
+  return await html2canvas(el, { scale: 2, backgroundColor: "#FFFFFF", useCORS: true, logging: false });
 }
 
 async function downloadCardAsPNG(elementId, filePrefix) {
@@ -3080,8 +3193,7 @@ async function downloadCardAsPNG(elementId, filePrefix) {
   try {
     const canvas = await captureElementCanvas(elementId);
     const blob = await canvasToPngBlob(canvas);
-    const fileName = `${filePrefix}_${getTodayFormatted().replace(/\//g, "-")}.png`;
-    triggerBlobDownload(blob, fileName);
+    triggerBlobDownload(blob, `${filePrefix}_${getTodayFormatted().replace(/\//g, "-")}.png`);
     showToast("PNG Downloaded!");
   } catch (e) {
     showToast("Could not generate PNG");
@@ -3103,8 +3215,7 @@ function openCustomerChatOnly(prefix) {
     showToast("Enter 10-digit Customer Mobile first!");
     return;
   }
-  let cleanPhone = phoneDigits;
-  if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
+  let cleanPhone = phoneDigits.length === 10 ? "91" + phoneDigits : phoneDigits;
   const a = document.createElement("a");
   a.href = `https://wa.me/${cleanPhone}`;
   a.target = "_blank";
@@ -3164,9 +3275,7 @@ async function shareOnlyPNGToWhatsApp(elementId, filePrefix) {
     const file = new File([blob], fileName, { type: "image/png" });
 
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({
-        files: [file]
-      });
+      await navigator.share({ files: [file] });
       showToast("PNG Shared!");
     } else {
       triggerBlobDownload(blob, fileName);
@@ -3177,8 +3286,7 @@ async function shareOnlyPNGToWhatsApp(elementId, filePrefix) {
       try {
         const canvas = await captureElementCanvas(elementId);
         const blob = await canvasToPngBlob(canvas);
-        const fileName = `${filePrefix}_${getTodayFormatted().replace(/\//g, "-")}.png`;
-        triggerBlobDownload(blob, fileName);
+        triggerBlobDownload(blob, `${filePrefix}_${getTodayFormatted().replace(/\//g, "-")}.png`);
         showToast("PNG Saved to Photos/Downloads!");
       } catch (e) {
         showToast("Could not generate PNG");
@@ -3187,7 +3295,7 @@ async function shareOnlyPNGToWhatsApp(elementId, filePrefix) {
   }
 }
 
-// ==================== MODULE 3, 4, 5: BEST MY CAR, COMPARISON, E-BROCHURE DIRECTORY ====================
+// ==================== MODULE 3, 4, 5: BEST MY CAR, COMPARISON, E-BROCHURE ====================
 function populateKnowledgeModules() {
   const modelKeys = Object.keys(CAR_KNOWLEDGE);
 
@@ -3209,16 +3317,20 @@ function getBrochureWhatsAppHref(modelName) {
   const phoneDigits = getMobileForCurrentModule("eb");
   const custName = getNameForCurrentModule("eb");
   const pdfUrl = getBrochureUrlForModel(modelName);
-  const execLine = execProfile.execName
-    ? `\n\nFor Test Drive & Booking:\n*${execProfile.execName}*${execProfile.execMobile ? ` (${execProfile.execMobile})` : ""}`
+  const activeUser = getActiveProfileUser();
+  const branchLoc = getBranchLocationLabel();
+  const execLine = activeUser.name
+    ? `\n\nFor Test Drive & Booking:\n*${activeUser.name}*${activeUser.mobile ? ` (${activeUser.mobile})` : ""}`
     : "";
   const greeting = custName && custName !== "Customer" ? `Hello ${custName},\n` : "";
-  const msg = `${greeting}*Ganesh Cars Pvt Ltd (Maruti Suzuki Arena), Vellore*\n\nModel: *${modelName}*\n📄 *Official Maruti Suzuki E-Brochure & PDF Link:*\n${pdfUrl}${execLine}`;
+  const msg = `${greeting}*Ganesh Cars (${branchLoc})*\n\nModel: *${modelName}*\n📄 *Official Maruti Suzuki E-Brochure & PDF Link:*\n${pdfUrl}${execLine}`;
   return buildWhatsAppDirectHref(phoneDigits, msg);
 }
 
 function renderBrochureDirectory() {
   const listEl = document.getElementById("ebBrochureDirectoryList");
+  const ebBranchEl = document.getElementById("ebBranchFooter");
+  if (ebBranchEl) ebBranchEl.textContent = `Ganesh Cars • ${getBranchLocationLabel()}`;
   if (!listEl) return;
 
   listEl.innerHTML = DEFAULT_BROCHURE_DIRECTORY.map((item, idx) => {
@@ -3295,18 +3407,14 @@ function onBmcModelChange(shouldSync = false) {
   const varSel = document.getElementById("bmcVariantSelect");
   varSel.innerHTML = list.map((v, idx) => `<option value="${idx}">${v}</option>`).join("");
   renderBestMyCar();
-  if (shouldSync) {
-    syncVehicleAcrossModules(key, 0, "bmc");
-  }
+  if (shouldSync) syncVehicleAcrossModules(key, 0, "bmc");
 }
 
 function onBmcVariantChange(shouldSync = false) {
   const key = document.getElementById("bmcModelSelect").value;
   const idx = parseInt(document.getElementById("bmcVariantSelect").value || "0", 10);
   renderBestMyCar();
-  if (shouldSync) {
-    syncVehicleAcrossModules(key, idx, "bmc");
-  }
+  if (shouldSync) syncVehicleAcrossModules(key, idx, "bmc");
 }
 
 function detectTrimTierIndex(variantText, totalCols) {
@@ -3381,9 +3489,7 @@ function buildStrictVariant4Boxes(modelKey, variantText, tierIdx, isCNG, isAGS, 
 
   if (modelKey === "DAZZLING NEW DZIRE") {
     const mil = isCNG ? { label: "S-CNG MILEAGE", val: "33.73 km/kg (Factory S-CNG)" } : { label: "PETROL MILEAGE", val: `${isAGS ? "25.71" : "24.79"} km/l (Z-Series)` };
-    const safe = tierIdx === 3
-      ? "5-Star GNCAP | 6 Airbags, ESP & 360° Cam"
-      : "5-Star GNCAP | 6 Airbags, ESP & Hill Hold";
+    const safe = tierIdx === 3 ? "5-Star GNCAP | 6 Airbags, ESP & 360° Cam" : "5-Star GNCAP | 6 Airbags, ESP & Hill Hold";
     return [
       { label: "ENGINE", val: `1.2L Z12E ${isCNG ? "S-CNG" : "Dual VVT"} (${transLabel})` },
       mil,
@@ -3394,9 +3500,7 @@ function buildStrictVariant4Boxes(modelKey, variantText, tierIdx, isCNG, isAGS, 
 
   if (modelKey === "SWIFT") {
     const mil = isCNG ? { label: "S-CNG MILEAGE", val: "32.85 km/kg (Factory S-CNG)" } : { label: "PETROL MILEAGE", val: `${isAGS ? "25.75" : "24.80"} km/l (Z-Series)` };
-    const safe = tierIdx === 3
-      ? "6 Airbags, ESP, Hill Hold & Reverse Cam"
-      : "6 Airbags, ESP & Hill Hold Standard";
+    const safe = tierIdx === 3 ? "6 Airbags, ESP, Hill Hold & Reverse Cam" : "6 Airbags, ESP & Hill Hold Standard";
     return [
       { label: "ENGINE", val: `1.2L Z12E ${isCNG ? "S-CNG" : "Dual VVT"} (${transLabel})` },
       mil,
@@ -3407,11 +3511,7 @@ function buildStrictVariant4Boxes(modelKey, variantText, tierIdx, isCNG, isAGS, 
 
   if (modelKey === "BREZZA") {
     const mil = isCNG ? { label: "S-CNG MILEAGE", val: "25.51 km/kg (Factory S-CNG)" } : { label: "PETROL MILEAGE", val: "19.89 km/l (Smart Hybrid)" };
-    const safe = tierIdx === 3
-      ? "6 Airbags, ESP, Hill Hold & 360° Cam"
-      : tierIdx === 2
-        ? "6 Airbags, ESP, Hill Hold & Reverse Cam"
-        : "6 Airbags, ESP & Hill Hold Standard";
+    const safe = tierIdx === 3 ? "6 Airbags, ESP, Hill Hold & 360° Cam" : tierIdx === 2 ? "6 Airbags, ESP, Hill Hold & Reverse Cam" : "6 Airbags, ESP & Hill Hold Standard";
     return [
       { label: "ENGINE", val: `1.5L K15C ${isCNG ? "S-CNG" : "Smart Hybrid"} (${transLabel})` },
       mil,
@@ -3422,11 +3522,10 @@ function buildStrictVariant4Boxes(modelKey, variantText, tierIdx, isCNG, isAGS, 
 
   if (modelKey === "ERTIGA") {
     const mil = isCNG ? { label: "S-CNG MILEAGE", val: "26.11 km/kg (Factory S-CNG)" } : { label: "PETROL MILEAGE", val: "20.51 km/l (Smart Hybrid)" };
-    const safe = "4 Airbags, ABS+EBD, ESP & Hill Hold";
     return [
       { label: "ENGINE", val: `1.5L K15C ${isCNG ? "S-CNG" : "Smart Hybrid"} (${transLabel})` },
       mil,
-      { label: "SAFETY", val: safe },
+      { label: "SAFETY", val: "4 Airbags, ABS+EBD, ESP & Hill Hold" },
       { label: "CONFIRMED FEATURES", val: exactHighlightStr }
     ];
   }
@@ -3434,49 +3533,44 @@ function buildStrictVariant4Boxes(modelKey, variantText, tierIdx, isCNG, isAGS, 
   if (modelKey === "WAGON-R") {
     const is12L = u.includes("1.2");
     const mil = isCNG ? { label: "S-CNG MILEAGE", val: "34.05 km/kg (Factory S-CNG)" } : { label: "PETROL MILEAGE", val: "25.19 km/l (Idle Start-Stop)" };
-    const safe = isAGS ? "Dual Airbags, ABS+EBD, ESP & Hill Hold" : "Dual Airbags, ABS+EBD & Rear Sensors";
     return [
       { label: "ENGINE", val: `${is12L ? "1.2L 4-Cyl" : "1.0L K10C"} ${isCNG ? "S-CNG" : "DualJet"} (${transLabel})` },
       mil,
-      { label: "SAFETY", val: safe },
+      { label: "SAFETY", val: isAGS ? "Dual Airbags, ABS+EBD, ESP & Hill Hold" : "Dual Airbags, ABS+EBD & Rear Sensors" },
       { label: "CONFIRMED FEATURES", val: exactHighlightStr }
     ];
   }
 
   if (modelKey === "CELERIO") {
     const mil = isCNG ? { label: "S-CNG MILEAGE", val: "34.43 km/kg (Factory S-CNG)" } : { label: "PETROL MILEAGE", val: "26.68 km/l (Idle Start-Stop)" };
-    const safe = isAGS ? "Dual Airbags, ABS+EBD, ESP & Hill Hold" : "Dual Airbags, ABS+EBD & Rear Sensors";
     return [
       { label: "ENGINE", val: `1.0L K10C ${isCNG ? "S-CNG" : "DualJet ISS"} (${transLabel})` },
       mil,
-      { label: "SAFETY", val: safe },
+      { label: "SAFETY", val: isAGS ? "Dual Airbags, ABS+EBD, ESP & Hill Hold" : "Dual Airbags, ABS+EBD & Rear Sensors" },
       { label: "CONFIRMED FEATURES", val: exactHighlightStr }
     ];
   }
 
   if (modelKey === "S-PRESSO") {
     const mil = isCNG ? { label: "S-CNG MILEAGE", val: "32.73 km/kg (Factory S-CNG)" } : { label: "PETROL MILEAGE", val: "25.30 km/l (Idle Start-Stop)" };
-    const safe = isAGS ? "Dual Airbags, ABS+EBD, ESP & Hill Hold" : "Dual Airbags, ABS+EBD & 180mm Clearance";
     return [
       { label: "ENGINE", val: `1.0L K10C ${isCNG ? "S-CNG" : "DualJet ISS"} (${transLabel})` },
       mil,
-      { label: "SAFETY", val: safe },
+      { label: "SAFETY", val: isAGS ? "Dual Airbags, ABS+EBD, ESP & Hill Hold" : "Dual Airbags, ABS+EBD & 180mm Clearance" },
       { label: "CONFIRMED FEATURES", val: exactHighlightStr }
     ];
   }
 
   if (modelKey === "ALTO K10") {
     const mil = isCNG ? { label: "S-CNG MILEAGE", val: "33.85 km/kg (Factory S-CNG)" } : { label: "PETROL MILEAGE", val: "24.90 km/l (K10C DualJet)" };
-    const safe = isAGS ? "Dual Airbags, ABS+EBD, ESP & Hill Hold" : "Dual Airbags, ABS+EBD & Rear Sensors";
     return [
       { label: "ENGINE", val: `1.0L K10C ${isCNG ? "S-CNG" : "DualJet"} (${transLabel})` },
       mil,
-      { label: "SAFETY", val: safe },
+      { label: "SAFETY", val: isAGS ? "Dual Airbags, ABS+EBD, ESP & Hill Hold" : "Dual Airbags, ABS+EBD & Rear Sensors" },
       { label: "CONFIRMED FEATURES", val: exactHighlightStr }
     ];
   }
 
-  // EECO
   const eecoMil = isCNG ? { label: "S-CNG MILEAGE", val: "26.78 km/kg (Factory S-CNG)" } : { label: "PETROL MILEAGE", val: "19.71 km/l (1.2L K12N)" };
   return [
     { label: "ENGINE", val: `1.2L K12N ${isCNG ? "S-CNG" : "DualJet Petrol"} (5MT)` },
@@ -3520,23 +3614,10 @@ function getVariantSpecificPitchData(modelKey, variantText) {
     }
   }
 
-  const baseSpecs = buildStrictVariant4Boxes(
-    modelKey,
-    variantText,
-    tierIdx,
-    isCNG,
-    isAGS,
-    isHybrid,
-    isAWD,
-    exactHighlightStr
-  );
-
+  const baseSpecs = buildStrictVariant4Boxes(modelKey, variantText, tierIdx, isCNG, isAGS, isHybrid, isAWD, exactHighlightStr);
   const cleanVarTitle = variantText.split("(")[0].trim();
   const variantUsps = [
-    {
-      title: `${cleanVarTitle} — Confirmed Features`,
-      desc: exactHighlightStr
-    },
+    { title: `${cleanVarTitle} — Confirmed Features`, desc: exactHighlightStr },
     ...availableFeatures.slice(0, 3).map(feat => ({
       title: `Included Standard: ${feat}`,
       desc: `Available directly in this selected variant (${cleanVarTitle}).`
@@ -3554,10 +3635,8 @@ function getVariantSpecificPitchData(modelKey, variantText) {
     `மேல் வேரியண்ட்களில் மட்டுமே உள்ள கூடுதல் வசதிகள் தேவைப்பட்டால் அடுத்த வேரியண்ட்டிற்கு அப்கிரேட் செய்யலாம் என்பதை வாடிக்கையாளரிடம் தெளிவாகக் கூறவும்.`
   ];
 
-  const trimTagline = availableFeatures.slice(0, 2).join(" • ") || data.tagline;
-
   return {
-    tagline: trimTagline,
+    tagline: availableFeatures.slice(0, 2).join(" • ") || data.tagline,
     specs: baseSpecs,
     usps: variantUsps,
     tamilPoints
@@ -3575,7 +3654,12 @@ function renderBestMyCar() {
 
   document.getElementById("bmcCardTitle").textContent = key;
   document.getElementById("bmcCardVariant").textContent = selectedVariantText;
-  document.getElementById("bmcExecFooter").textContent = execProfile.execName ? `${execProfile.execName} • ${execProfile.execMobile}` : "Arena Sales Desk";
+
+  const activeUser = getActiveProfileUser();
+  const branchLoc = getBranchLocationLabel();
+  const bmcBranchEl = document.getElementById("bmcBranchFooter");
+  if (bmcBranchEl) bmcBranchEl.textContent = `Ganesh Cars • ${branchLoc}`;
+  document.getElementById("bmcExecFooter").textContent = activeUser.name ? `${activeUser.name}${activeUser.mobile ? " • " + activeUser.mobile : ""}` : "Arena Sales Desk";
 
   const specsToRender = pitch ? pitch.specs : data.specs;
   document.getElementById("bmcSpecsGrid").innerHTML = specsToRender.map(s => `
@@ -3597,9 +3681,7 @@ function renderBestMyCar() {
   `).join("");
 
   const tamilHeading = document.getElementById("bmcTamilHeading");
-  if (tamilHeading) {
-    tamilHeading.textContent = `${selectedVariantText.split("(")[0].trim()} — இந்த வேரியண்ட்டின் சரியான விவரங்கள்`;
-  }
+  if (tamilHeading) tamilHeading.textContent = `${selectedVariantText.split("(")[0].trim()} — இந்த வேரியண்ட்டின் சரியான விவரங்கள்`;
   const tamilList = pitch ? pitch.tamilPoints : data.tamilPitch;
   document.getElementById("bmcTamilPoints").innerHTML = tamilList.map(pt => `<li>${pt}</li>`).join("");
 }
@@ -3617,13 +3699,9 @@ function syncComparisonPrimaryModelFromLastQuote() {
 function onCmpPrimaryModelChange(shouldSync = false) {
   const priModel = document.getElementById("cmpPrimaryModelSelect").value;
   const matchIdx = COMPARISONS.findIndex(c => c.arenaModel === priModel);
-  if (matchIdx >= 0) {
-    document.getElementById("cmpRivalSelect").value = String(matchIdx);
-  }
+  if (matchIdx >= 0) document.getElementById("cmpRivalSelect").value = String(matchIdx);
   renderComparison();
-  if (shouldSync) {
-    syncVehicleAcrossModules(priModel, activeCustomerState.lastVariantIndex || 0, "cmp");
-  }
+  if (shouldSync) syncVehicleAcrossModules(priModel, activeCustomerState.lastVariantIndex || 0, "cmp");
 }
 
 function onCmpRivalSelectChange() {
@@ -3657,11 +3735,7 @@ function renderComparison() {
     const customInfo = lookupCustomRival(customRival);
     rivalLabel = customInfo.label;
     const arenaSpecs = arenaData ? arenaData.specs : baseCmp.rows.map(r => r[1]);
-    rowsToShow = COMPARISON_ROW_LABELS.map((featLabel, i) => [
-      featLabel,
-      arenaSpecs[i] || "-",
-      customInfo.specs[i] || "-"
-    ]);
+    rowsToShow = COMPARISON_ROW_LABELS.map((featLabel, i) => [featLabel, arenaSpecs[i] || "-", customInfo.specs[i] || "-"]);
     notes = customInfo.tamilNotes;
   } else if (priModel === baseCmp.arenaModel) {
     rivalLabel = baseCmp.rivalName;
@@ -3670,11 +3744,7 @@ function renderComparison() {
   } else {
     rivalLabel = baseCmp.rivalName;
     const arenaSpecs = arenaData ? arenaData.specs : baseCmp.rows.map(r => r[1]);
-    rowsToShow = COMPARISON_ROW_LABELS.map((featLabel, i) => [
-      featLabel,
-      arenaSpecs[i] || "-",
-      baseCmp.rows[i] ? baseCmp.rows[i][2] : "-"
-    ]);
+    rowsToShow = COMPARISON_ROW_LABELS.map((featLabel, i) => [featLabel, arenaSpecs[i] || "-", baseCmp.rows[i] ? baseCmp.rows[i][2] : "-"]);
     notes = [
       `${arenaLabel} மற்றும் ${rivalLabel} கார்களை ஒப்பிடும்போது, ${arenaLabel} அதிக மைலேஜ், குறைந்த சர்வீஸ் செலவு மற்றும் அதிக ரீசேல் மதிப்பைத் தருகிறது.`,
       `Maruti Suzuki-யின் நம்பகமான இன்ஜின் மற்றும் 4,500+ சர்வீஸ் நெட்வொர்க் ${arenaLabel}-ன் மிகப் பெரிய பலமாகும்.`
@@ -3696,6 +3766,13 @@ function renderComparison() {
   `).join("");
 
   document.getElementById("cmpTamilPoints").innerHTML = notes.map(n => `<li>${n}</li>`).join("");
+
+  const activeUser = getActiveProfileUser();
+  const branchLoc = getBranchLocationLabel();
+  const cmpBranchEl = document.getElementById("cmpBranchFooter");
+  const cmpExecEl = document.getElementById("cmpExecFooter");
+  if (cmpBranchEl) cmpBranchEl.textContent = `Ganesh Cars • ${branchLoc}`;
+  if (cmpExecEl) cmpExecEl.textContent = activeUser.name ? `${activeUser.name}${activeUser.mobile ? " • " + activeUser.mobile : ""}` : "Arena Sales Desk";
 }
 
 // ==================== MODULE 6: STOCK DETAILS ====================
@@ -3714,11 +3791,9 @@ function renderStockFilters() {
 function onStockModelFilter() {
   const selModel = document.getElementById("stkFilterModel").value;
   const filteredByModel = selModel ? stockData.filter(r => r.MODEL === selModel) : stockData;
-
   const variants = [...new Set(filteredByModel.map(r => r.VARIANT).filter(Boolean))];
   const varSel = document.getElementById("stkFilterVariant");
   varSel.innerHTML = `<option value="">All Variants (${variants.length})</option>` + variants.map(v => `<option value="${v}">${v}</option>`).join("");
-
   onStockVariantFilter();
 }
 
@@ -3733,7 +3808,6 @@ function onStockVariantFilter() {
   const colors = [...new Set(subset.map(r => r.COLOR).filter(Boolean))];
   const colSel = document.getElementById("stkFilterColor");
   colSel.innerHTML = `<option value="">All Colors (${colors.length})</option>` + colors.map(c => `<option value="${c}">${c}</option>`).join("");
-
   renderStockTable();
 }
 
@@ -3881,17 +3955,18 @@ function downloadHistoryPDF() {
   doc.setTextColor(251, 191, 36);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(13);
-  doc.text("GANESH CARS PVT LTD — VELLORE", 15, 18.5);
+  doc.text(`GANESH CARS PVT LTD — ${getBranchLocationLabel().toUpperCase()}`, 15, 18.5);
 
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9.5);
-  doc.text("No. 32, New Bye Pass Road, Vellore - 632004 | Customer Quotation & Enquiry History", 15, 25.5);
+  doc.text(`${getProformaHeaderAddress()} | Customer Quotation & Enquiry History`, 15, 25.5);
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(9.5);
-  const execLine = execProfile.execName ? `Executive: ${execProfile.execName}` : "Executive: Arena Sales Desk";
-  const mobLine = execProfile.execMobile ? `Mobile: ${execProfile.execMobile}` : `Date: ${getTodayFormatted()}`;
+  const activeUser = getActiveProfileUser();
+  const execLine = activeUser.name ? `Executive: ${activeUser.name}` : "Executive: Arena Sales Desk";
+  const mobLine = activeUser.mobile ? `Mobile: ${activeUser.mobile}` : `Date: ${getTodayFormatted()}`;
   doc.text(execLine, 282, 18.5, { align: "right" });
   doc.text(mobLine, 282, 25.5, { align: "right" });
 
@@ -3913,17 +3988,8 @@ function downloadHistoryPDF() {
     head: [["S.No", "Date", "Name", "Address", "Mobile Number", "Model", "Variant", "Color", "On Road Cost"]],
     body: tableRows,
     theme: "grid",
-    headStyles: {
-      fillColor: [10, 36, 99],
-      textColor: [255, 255, 255],
-      fontStyle: "bold",
-      fontSize: 8.5,
-      halign: "center"
-    },
-    bodyStyles: {
-      fontSize: 8,
-      textColor: [15, 23, 42]
-    },
+    headStyles: { fillColor: [10, 36, 99], textColor: [255, 255, 255], fontStyle: "bold", fontSize: 8.5, halign: "center" },
+    bodyStyles: { fontSize: 8, textColor: [15, 23, 42] },
     columnStyles: {
       0: { halign: "center", cellWidth: 12 },
       1: { halign: "center", cellWidth: 22 },
@@ -3935,15 +4001,13 @@ function downloadHistoryPDF() {
       7: { cellWidth: 30 },
       8: { fontStyle: "bold", halign: "right", cellWidth: 30 }
     },
-    alternateRowStyles: {
-      fillColor: [248, 250, 252]
-    }
+    alternateRowStyles: { fillColor: [248, 250, 252] }
   });
 
   const finalY = doc.lastAutoTable.finalY || 180;
   doc.setFontSize(8);
   doc.setTextColor(100, 116, 139);
-  doc.text(`Generated on ${getTodayFormatted()} | Ganesh Cars Pvt Ltd — Vellore Arena Sales App`, 10, Math.min(finalY + 8, 200));
+  doc.text(`Generated on ${getTodayFormatted()} | Ganesh Cars — ${getBranchLocationLabel()} Arena Sales App`, 10, Math.min(finalY + 8, 200));
 
   doc.save(`Ganesh_Cars_Customer_History_${getTodayFormatted()}.pdf`);
   showToast("A4 Landscape PDF Downloaded!");
