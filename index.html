@@ -1194,7 +1194,9 @@
         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
           <div>
             <h2 class="text-sm font-black text-blue-950">9. Vehicle Status</h2>
-            <p class="text-[10px] font-semibold text-slate-500">Live Google Sheet: Dispatch</p>
+            <p class="text-[10px] font-extrabold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded mt-0.5 inline-block" id="vsLastUpdateText">
+              Last Update: Loading...
+            </p>
           </div>
           <button onclick="syncDispatchSheet(true)" class="text-[10px] font-extrabold bg-blue-900 hover:bg-blue-800 text-white px-2.5 py-1.5 rounded-lg shadow-sm shrink-0">↻ Refresh</button>
         </div>
@@ -2899,6 +2901,7 @@ function navigate(viewName) {
   if (viewName === "vehiclestatus") {
     const vsBr = document.getElementById("vsBranchFooter");
     if (vsBr) vsBr.textContent = `Ganesh Cars • ${getBranchLocationLabel()}`;
+    updateVsLastUpdateBadge();
     if (dispatchData.length === 0) syncDispatchSheet(false);
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -4162,6 +4165,56 @@ try {
   dispatchData = [];
 }
 
+function parseDateOnlyToTimestamp(raw) {
+  if (!raw) return 0;
+  const datePart = String(raw).trim().split(/\s+/)[0];
+  if (!datePart) return 0;
+  // Support DD/MM/YYYY, DD-MM-YYYY, DD.MM.YYYY
+  const dmy = datePart.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})$/);
+  if (dmy) {
+    let day = parseInt(dmy[1], 10);
+    let month = parseInt(dmy[2], 10) - 1;
+    let year = parseInt(dmy[3], 10);
+    if (year < 100) year += 2000;
+    const dt = new Date(year, month, day);
+    return isNaN(dt.getTime()) ? 0 : dt.getTime();
+  }
+  // Support YYYY-MM-DD
+  const ymd = datePart.match(/^(\d{4})[\/\-\.](\d{1,2})[\/\-\.](\d{1,2})$/);
+  if (ymd) {
+    const dt = new Date(parseInt(ymd[1], 10), parseInt(ymd[2], 10) - 1, parseInt(ymd[3], 10));
+    return isNaN(dt.getTime()) ? 0 : dt.getTime();
+  }
+  const parsed = Date.parse(datePart);
+  return isNaN(parsed) ? 0 : parsed;
+}
+
+function formatDateFromTs(ts) {
+  const d = new Date(ts);
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const yyyy = d.getFullYear();
+  return `${dd}/${mm}/${yyyy}`;
+}
+
+function getLatestDispatchDate(rows) {
+  let maxTs = 0;
+  for (let i = 0; i < rows.length; i++) {
+    const invTs = parseDateOnlyToTimestamp(rows[i].invoicedOn);
+    if (invTs > maxTs) maxTs = invTs;
+    const dispTs = parseDateOnlyToTimestamp(rows[i].dispatchDT);
+    if (dispTs > maxTs) maxTs = dispTs;
+  }
+  return maxTs > 0 ? formatDateFromTs(maxTs) : "-";
+}
+
+function updateVsLastUpdateBadge() {
+  const el = document.getElementById("vsLastUpdateText");
+  if (!el) return;
+  const latest = dispatchData.length > 0 ? getLatestDispatchDate(dispatchData) : "-";
+  el.textContent = `Last Update: ${latest}`;
+}
+
 async function syncDispatchSheet(manual = false) {
   const infoEl = document.getElementById("vsSyncInfoText");
   if (infoEl) infoEl.textContent = "Syncing Dispatch sheet...";
@@ -4243,9 +4296,11 @@ async function syncDispatchSheet(manual = false) {
 
     dispatchData = parsed;
     localStorage.setItem("gc_cached_dispatch", JSON.stringify(parsed));
+    updateVsLastUpdateBadge();
     if (infoEl) infoEl.textContent = `● Dispatch Sheet Ready (${parsed.length} records)`;
     if (manual) showToast(`Dispatch sheet synced (${parsed.length} records)`);
   } catch (e) {
+    updateVsLastUpdateBadge();
     if (infoEl) {
       infoEl.textContent = dispatchData.length > 0
         ? `● Offline Ready (${dispatchData.length} cached records)`
