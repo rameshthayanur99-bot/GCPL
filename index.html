@@ -285,6 +285,30 @@
     ::-webkit-scrollbar { height: 6px; width: 6px; }
     ::-webkit-scrollbar-track { background: #E2E8F0; border-radius: 4px; }
     ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 4px; }
+
+    /* Knowledge Center: CapCut-style Star Sparkle Animation */
+    @keyframes kcStarFloat {
+      0% { transform: translate(0, 0) scale(0.45) rotate(0deg); opacity: 0; }
+      15% { opacity: 1; transform: translate(var(--tx-mid, 0px), -22px) scale(1.2) rotate(22deg); }
+      75% { opacity: 0.95; }
+      100% { transform: translate(var(--tx-end, 0px), -105px) scale(0.55) rotate(110deg); opacity: 0; }
+    }
+    .kc-star-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 18px;
+      line-height: 1;
+      animation: kcStarFloat 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      text-shadow: 0 0 8px rgba(251, 191, 36, 0.85);
+    }
+    @keyframes kcFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .kc-fade-in {
+      animation: kcFadeIn 0.25s ease-out forwards;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col max-w-lg mx-auto bg-slate-100 shadow-2xl">
@@ -467,13 +491,18 @@
           </button>
 
           <button onclick="navigate('history')" class="module-btn bg-white p-3 rounded-2xl card-shadow border border-slate-200 text-left flex items-center gap-2.5 hover:border-blue-600">
-            <div class="w-8 h-8 rounded-lg bg-teal-50 text-teal-800 flex items-center justify-center shrink-0 font-black text-[10px] border border-teal-200">LOG</div>
+            <div class="w-8 h-8 rounded-lg bg-teal-50 text-teal-800 flex items-center justify-center shrink-0 font-black text-[10px] border border-teal-200">CH</div>
             <h3 class="text-xs font-extrabold text-slate-900 leading-tight">8. Customer History</h3>
           </button>
 
-          <button onclick="navigate('vehiclestatus')" class="module-btn bg-white p-3 rounded-2xl card-shadow border border-slate-200 text-left flex items-center gap-2.5 hover:border-blue-600 col-span-2">
+          <button onclick="navigate('vehiclestatus')" class="module-btn bg-white p-3 rounded-2xl card-shadow border border-slate-200 text-left flex items-center gap-2.5 hover:border-blue-600">
             <div class="w-8 h-8 rounded-lg bg-cyan-50 text-cyan-800 flex items-center justify-center shrink-0 font-black text-[10px] border border-cyan-200">VIN</div>
             <h3 class="text-xs font-extrabold text-slate-900 leading-tight">9. Vehicle Status</h3>
+          </button>
+
+          <button onclick="navigate('knowledge')" class="module-btn bg-white p-3 rounded-2xl card-shadow border border-slate-200 text-left flex items-center gap-2.5 hover:border-amber-500">
+            <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-800 flex items-center justify-center shrink-0 font-black text-[10px] border border-amber-300">KC</div>
+            <h3 class="text-xs font-extrabold text-slate-900 leading-tight">10. Knowledge Center</h3>
           </button>
         </div>
       </div>
@@ -763,7 +792,7 @@
                   <div>Contact No:&nbsp;<span id="piOutTlMob"></span></div>
                 </div>
                 <div id="piRowCm" class="pi-bottom-row" style="border-bottom:none;">
-                  <div>CLUSTER MANAGER NAME :&nbsp;<span id="piOutCmName"></span></div>
+                  <div>Manager Name :&nbsp;<span id="piOutCmName"></span></div>
                   <div>Contact No:&nbsp;<span id="piOutCmMob"></span></div>
                 </div>
               </div>
@@ -1345,6 +1374,113 @@
             Share to WhatsApp
           </button>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 10: KNOWLEDGE CENTER ==================== -->
+    <section id="view-knowledge" class="hidden space-y-2.5">
+      <!-- Top Ribbon: Active User Name & Coins / Score Dashboard -->
+      <div class="bg-white rounded-2xl p-3 card-shadow border border-slate-200 space-y-2">
+        <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
+          <div class="min-w-0">
+            <h2 class="text-xs font-black text-blue-950 leading-tight">10. Knowledge Center</h2>
+            <p class="text-[10.5px] font-bold text-slate-600 truncate">
+              User: <span id="kcActiveUserName" class="font-black text-blue-900">Arena Executive</span>
+            </p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="toggleKcSavedView()" id="kcSavedFilterBtn" class="text-[10px] font-extrabold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-2 py-1 rounded-lg">
+              ★ Saved (<span id="kcSavedCount">0</span>)
+            </button>
+            <div id="kcTimerBadge" class="text-[10px] font-black bg-blue-50 text-blue-900 border border-blue-200 px-2 py-1 rounded-lg tabular-nums">
+              ⏱ 45s
+            </div>
+          </div>
+        </div>
+
+        <!-- Score, Accuracy & Streak Row -->
+        <div class="flex items-center justify-between gap-2 text-[11px]">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-black text-slate-900">🏆 Score: <span id="kcScoreVal" class="text-emerald-700">0</span></span>
+            <span class="text-slate-300">|</span>
+            <span class="font-extrabold text-slate-700">Accuracy: <span id="kcAccVal" class="text-blue-900">0%</span></span>
+            <button onclick="toggleKcBookmark()" id="kcBookmarkBtn" class="text-[10px] font-extrabold text-slate-500 hover:text-amber-600 border border-slate-200 px-2 py-0.5 rounded-lg transition">
+              ☆ Save
+            </button>
+          </div>
+          <span id="kcStreakBadge" class="hidden text-[10px] font-black bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded-full shrink-0">
+            🔥 <span id="kcStreakNum">0</span> Streak!
+          </span>
+        </div>
+
+        <!-- Coins (Platinum 10 / Gold 5 / Silver 3) -->
+        <div class="grid grid-cols-3 gap-1.5 pt-0.5">
+          <div class="bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 flex items-center justify-between">
+            <span class="text-[9.5px] font-extrabold text-slate-700">💎 Platinum</span>
+            <span id="kcCoinPlatinum" class="text-xs font-black text-slate-950">0</span>
+          </div>
+          <div class="bg-amber-50 border border-amber-300 rounded-lg px-2 py-1 flex items-center justify-between">
+            <span class="text-[9.5px] font-extrabold text-amber-900">🥇 Gold</span>
+            <span id="kcCoinGold" class="text-xs font-black text-amber-950">0</span>
+          </div>
+          <div class="bg-blue-50/70 border border-blue-200 rounded-lg px-2 py-1 flex items-center justify-between">
+            <span class="text-[9.5px] font-extrabold text-slate-600">🥈 Silver</span>
+            <span id="kcCoinSilver" class="text-xs font-black text-slate-900">0</span>
+          </div>
+        </div>
+
+        <!-- Counters: Attended | Right | Wrong | Skipped -->
+        <div class="flex items-center justify-between text-[10px] font-bold text-slate-600 pt-1 border-t border-slate-100">
+          <span>ATTENDED: <b id="kcAttendedVal" class="text-slate-900">0</b></span>
+          <span>RIGHT: <b id="kcRightVal" class="text-emerald-700">0</b></span>
+          <span>WRONG: <b id="kcWrongVal" class="text-rose-700">0</b></span>
+          <span>SKIPPED: <b id="kcSkippedVal" class="text-amber-700">0</b></span>
+        </div>
+      </div>
+
+      <!-- Single-Screen Question & Answer Area (No Outline Box / No Category Tag / No Question Number) -->
+      <div id="kcQuestionCard" class="px-1 py-1.5 space-y-3.5 kc-fade-in">
+        <!-- Bilingual Question -->
+        <div class="space-y-1.5">
+          <h3 id="kcQuestionEn" class="text-[15px] font-black text-slate-900 leading-snug"></h3>
+          <p id="kcQuestionTa" class="text-xs font-medium text-slate-500 tamil-text leading-relaxed"></p>
+        </div>
+
+        <!-- 2x2 Options Grid (Values only - Zero Hints) -->
+        <div id="kcOptionsGrid" class="grid grid-cols-2 gap-2.5"></div>
+
+        <!-- Explanation Box (Opens Immediately After Answering) -->
+        <div id="kcExplanationBox" class="hidden rounded-xl bg-amber-50/90 border border-amber-300 p-3 space-y-2 kc-fade-in">
+          <p class="text-[10.5px] font-black text-amber-950 uppercase tracking-wide flex items-center gap-1">
+            <span>💡 Explanation / விளக்கம்</span>
+          </p>
+          <ul id="kcExplanationList" class="space-y-1 text-[11px] font-semibold text-slate-800 list-disc pl-4 leading-snug"></ul>
+          <!-- Conditional Special Highlight (Shown ONLY for Best-in-Class / Unique Specs) -->
+          <div id="kcSpecialHighlightWrap" class="hidden mt-2 pt-2 border-t border-amber-300/80">
+            <p class="text-[10.5px] font-black text-blue-950 bg-blue-100/80 border border-blue-300 rounded-lg px-2.5 py-1.5 leading-snug">
+              ★ Special Highlight: <span id="kcSpecialHighlightText" class="font-bold text-slate-900"></span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved Questions Drawer View (When ★ Saved is toggled) -->
+      <div id="kcSavedListWrap" class="hidden bg-white rounded-2xl p-3.5 card-shadow border border-slate-200 space-y-2.5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <h3 class="text-xs font-black text-blue-950">★ Saved Questions (Quick Revision)</h3>
+          <button onclick="toggleKcSavedView()" class="text-[10px] font-extrabold text-blue-900 underline">← Back to Quiz</button>
+        </div>
+        <div id="kcSavedItemsContainer" class="space-y-2 max-h-[60vh] overflow-y-auto"></div>
+      </div>
+
+      <!-- Navigation Buttons: Previous & Next ONLY (No Skip Button) -->
+      <div id="kcNavButtons" class="grid grid-cols-2 gap-2.5 pt-1">
+        <button onclick="kcNavigate(-1)" id="kcPrevBtn" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xs py-3 rounded-xl shadow-sm transition">
+          ← Previous
+        </button>
+        <button onclick="kcNavigate(1)" id="kcNextBtn" class="navy-grad hover:opacity-95 text-white font-extrabold text-xs py-3 rounded-xl shadow-md transition">
+          Next →
+        </button>
       </div>
     </section>
 
@@ -2882,7 +3018,7 @@ function syncVehicleAcrossModules(modelName, variantIndex = 0, source = "") {
 
 // ==================== NAVIGATION ====================
 function navigate(viewName) {
-  const views = ["home", "rough", "proforma", "bestcar", "comparison", "brochure", "stock", "about", "history", "vehiclestatus"];
+  const views = ["home", "rough", "proforma", "bestcar", "comparison", "brochure", "stock", "about", "history", "vehiclestatus", "knowledge"];
   views.forEach(v => {
     const el = document.getElementById("view-" + v);
     if (el) el.classList.toggle("hidden", v !== viewName);
@@ -2925,197 +3061,10 @@ function navigate(viewName) {
     updateVsLastUpdateBadge();
     if (dispatchData.length === 0 || gcplYardData.length === 0) syncDispatchSheet(false);
   }
-}
-
-// ==================== MODULE 9: VEHICLE STATUS (DISPATCH & GCPL YARD SHEETS) ====================
-let dispatchData = [];
-let gcplYardData = [];
-let modelColorMap = { models: {}, colours: {} };
-try {
-  dispatchData = JSON.parse(localStorage.getItem("gc_cached_dispatch") || "[]");
-  gcplYardData = JSON.parse(localStorage.getItem("gc_cached_gcpl_yard") || "[]");
-  modelColorMap = JSON.parse(localStorage.getItem("gc_cached_model_colour") || '{"models":{},"colours":{}}');
-} catch (e) {
-  dispatchData = [];
-  gcplYardData = [];
-  modelColorMap = { models: {}, colours: {} };
-}
-
-function resolveModelName(code) {
-  const c = String(code || "").trim();
-  if (!c) return "-";
-  return (modelColorMap.models && modelColorMap.models[c.toUpperCase()]) || c;
-}
-
-function resolveColourName(code) {
-  const c = String(code || "").trim();
-  if (!c) return "-";
-  return (modelColorMap.colours && modelColorMap.colours[c.toUpperCase()]) || c;
-}
-
-function normalizeVinForMatch(val) {
-  return String(val || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
-}
-
-function getMobileForCurrentModule(prefix) {
-  const map = { rq: "rqCustMobile", pi: "piCustMobile", bmc: "bmcCustMobile", cmp: "cmpCustMobile", eb: "ebCustMobile" };
-  const raw = document.getElementById(map[prefix])?.value || activeCustomerState.mobile || "";
-  return raw.replace(/\D/g, "");
-}
-
-function getNameForCurrentModule(prefix) {
-  const map = { rq: "rqCustName", pi: "piCustName", bmc: "bmcCustName", cmp: "cmpCustName", eb: "ebCustName" };
-  return (document.getElementById(map[prefix])?.value || activeCustomerState.name || "Customer").trim();
-}
-
-// ==================== LIVE GOOGLE SHEET SYNC & CSV PARSER ====================
-function parseCSV(text) {
-  const rows = [];
-  let row = [], cell = "", inQuotes = false;
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i], next = text[i + 1];
-    if (ch === '"') {
-      if (inQuotes && next === '"') { cell += '"'; i++; }
-      else { inQuotes = !inQuotes; }
-    } else if (ch === ',' && !inQuotes) {
-      row.push(cell.trim()); cell = "";
-    } else if ((ch === '\n' || (ch === '\r' && next === '\n')) && !inQuotes) {
-      if (ch === '\r') i++;
-      row.push(cell.trim());
-      if (row.some(c => c !== "")) rows.push(row);
-      row = []; cell = "";
-    } else {
-      cell += ch;
-    }
-  }
-  if (cell.length > 0 || row.length > 0) {
-    row.push(cell.trim());
-    if (row.some(c => c !== "")) rows.push(row);
-  }
-  return rows;
-}
-
-function cleanNum(val) {
-  if (!val) return 0;
-  const num = parseFloat(String(val).replace(/[^0-9.-]/g, ""));
-  return isNaN(num) ? 0 : Math.round(num);
-}
-
-async function syncGoogleSheet(manual = false) {
-  const statusEl = document.getElementById("syncStatusText");
-  const timeEl = document.getElementById("syncTimeText");
-  const spinEl = document.getElementById("syncSpinner");
-  spinEl.classList.add("animate-spin");
-  statusEl.textContent = "● Syncing PRIC LIST & STOCK...";
-
-  try {
-    const [priceRes, stockRes] = await Promise.all([
-      fetch(PRICE_LIST_CSV_URL, { cache: "no-store" }),
-      fetch(STOCK_CSV_URL, { cache: "no-store" })
-    ]);
-
-    if (!priceRes.ok || !stockRes.ok) throw new Error("Fetch failed");
-
-    const priceCSV = await priceRes.text();
-    const stockCSV = await stockRes.text();
-
-    const pRows = parseCSV(priceCSV);
-    const parsedPrices = [];
-    for (let i = 1; i < pRows.length; i++) {
-      const r = pRows[i];
-      if (r.length < 6) continue;
-      const model = (r[0] || "").trim();
-      const variant = (r[1] || "").trim();
-      const exShowroom = cleanNum(r[3]);
-      if (!model || !variant || model.toUpperCase() === variant.toUpperCase() || exShowroom <= 0) continue;
-
-      parsedPrices.push({
-        model: model.toUpperCase(),
-        variant: variant,
-        colorType: (r[2] || "(M)").trim(),
-        exShowroom: exShowroom,
-        insurance: cleanNum(r[4]),
-        roadTax: cleanNum(r[5]),
-        safetyRegn: cleanNum(r[6]),
-        tcs: cleanNum(r[7]),
-        fastag: cleanNum(r[8]),
-        accessories: cleanNum(r[9]),
-        msp: cleanNum(r[10]),
-        sosKit: cleanNum(r[11]),
-        autoCard: cleanNum(r[12])
-      });
-    }
-
-    const sRows = parseCSV(stockCSV);
-    const parsedStock = [];
-    if (sRows.length > 1) {
-      let headerRowIndex = 0;
-      let idxMap = { MODEL: -1, VARIANT: -1, COLOR: -1, "Chassis No": -1, Display: -1, "Veh. Status": -1, Ageing: -1 };
-
-      for (let hIdx = 0; hIdx < Math.min(sRows.length, 10); hIdx++) {
-        const lower = sRows[hIdx].map(h => h.trim().toLowerCase());
-        if (lower.includes("model") && (lower.includes("variant") || lower.includes("varient"))) {
-          headerRowIndex = hIdx;
-          idxMap = {
-            MODEL: lower.findIndex(h => h === "model"),
-            VARIANT: lower.findIndex(h => h === "variant" || h === "varient"),
-            COLOR: lower.findIndex(h => h === "color" || h === "colour"),
-            "Chassis No": lower.findIndex(h => h === "chassis no" || h === "chassis_no"),
-            Display: lower.findIndex(h => h === "display"),
-            "Veh. Status": lower.findIndex(h => h === "veh. status" || h === "veh status"),
-            Ageing: lower.findIndex(h => h === "ageing")
-          };
-          break;
-        }
-      }
-
-      for (let i = headerRowIndex + 1; i < sRows.length; i++) {
-        const r = sRows[i];
-        const mVal = idxMap.MODEL >= 0 ? (r[idxMap.MODEL] || "").trim() : "";
-        const vVal = idxMap.VARIANT >= 0 ? (r[idxMap.VARIANT] || "").trim() : "";
-        if (!mVal && !vVal) continue;
-        parsedStock.push({
-          MODEL: mVal,
-          VARIANT: vVal,
-          COLOR: idxMap.COLOR >= 0 ? (r[idxMap.COLOR] || "").trim() : "",
-          "Chassis No": idxMap["Chassis No"] >= 0 ? (r[idxMap["Chassis No"]] || "").trim() : "",
-          Display: idxMap.Display >= 0 ? (r[idxMap.Display] || "").trim() : "",
-          "Veh. Status": idxMap["Veh. Status"] >= 0 ? (r[idxMap["Veh. Status"]] || "").trim() : "",
-          Ageing: idxMap.Ageing >= 0 ? (r[idxMap.Ageing] || "").trim() : ""
-        });
-      }
-    }
-
-    if (parsedPrices.length > 0) {
-      priceListData = parsedPrices;
-      localStorage.setItem("gc_cached_prices", JSON.stringify(parsedPrices));
-      populateModelDropdowns();
-      onBmcModelChange(false);
-      refreshAllQuoteLiveDisplays();
-    }
-    if (parsedStock.length > 0) {
-      stockData = parsedStock;
-      localStorage.setItem("gc_cached_stock", JSON.stringify(parsedStock));
-      const nowObj = new Date();
-      const stamp = `${getTodayFormatted()} | ${nowObj.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
-      lastStockUpdatedTimestamp = stamp;
-      localStorage.setItem("gc_stock_last_updated", stamp);
-      renderStockFilters();
-      renderStockTable();
-    }
-
-    const tStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    statusEl.textContent = `● Live Synced (${priceListData.length} Variants, ${stockData.length} Stock)`;
-    timeEl.textContent = tStr;
-    updateStockLastUpdatedBadge();
-    if (manual) showToast("Google Sheet Synced Successfully!");
-  } catch (err) {
-    statusEl.textContent = `● Offline Ready (${priceListData.length} Variants, ${stockData.length} Stock)`;
-    timeEl.textContent = "Cached";
-    updateStockLastUpdatedBadge();
-    if (manual) showToast("Offline Mode: Using Cached Arena Data");
-  } finally {
-    spinEl.classList.remove("animate-spin");
+  if (viewName === "knowledge") {
+    initKnowledgeCenterView();
+  } else {
+    stopKcTimer();
   }
 }
 
@@ -3141,6 +3090,7 @@ function populateModelDropdowns() {
   const models = [...new Set(priceListData.map(item => item.model))];
   ["rq", "pi"].forEach(prefix => {
     const modSel = document.getElementById(prefix + "Model");
+    if (!modSel) return;
     const prev = modSel.value;
     modSel.innerHTML = models.map(m => `<option value="${m}">${m}</option>`).join("");
     if (prev && models.includes(prev)) modSel.value = prev;
@@ -3151,246 +3101,535 @@ function populateModelDropdowns() {
 
 function buildCostInputs(prefix) {
   const container = document.getElementById(prefix + "CostInputs");
-  if (!container || container.children.length > 0) return;
-  container.innerHTML = QUOTE_ROWS_CONFIG.map(row => `
-    <div class="${row.type === 'sub' ? 'bg-rose-50/70 border-rose-200' : 'bg-slate-50 border-slate-200'} border rounded-lg p-1.5">
-      <label class="block text-[9.5px] font-bold ${row.type === 'sub' ? 'text-rose-800' : 'text-slate-600'} truncate">${row.label} ${row.type === 'sub' ? '(-)' : ''}</label>
-      <input type="number" id="${prefix}_${row.key}" value="0" oninput="updateLiveCardOnly('${prefix}')" class="w-full bg-white border border-slate-300 rounded px-2 py-1 text-xs font-extrabold text-slate-900 mt-0.5" />
-    </div>
-  `).join("");
+  if (!container) return;
+  container.innerHTML = QUOTE_ROWS_CONFIG.map(row => {
+    const isSub = row.type === "sub";
+    const bgCls = isSub ? "bg-rose-50/70 border-rose-200" : "bg-slate-50 border-slate-200";
+    const lblCls = isSub ? "text-rose-800" : "text-slate-700";
+    return `
+      <div class="rounded-xl p-1.5 border ${bgCls}">
+        <label class="block text-[9.5px] font-bold ${lblCls} truncate mb-0.5" title="${row.label}">${row.label}</label>
+        <input
+          type="number"
+          id="${prefix}_in_${row.key}"
+          value="0"
+          oninput="refreshQuotePreview('${prefix}')"
+          class="w-full border border-slate-300 rounded-lg px-2 py-1 text-xs font-extrabold bg-white text-slate-900 focus:outline-none focus:border-blue-700"
+        />
+      </div>
+    `;
+  }).join("");
 }
 
-function onModelChange(prefix, shouldRefresh = true, shouldSync = true) {
-  const model = document.getElementById(prefix + "Model").value;
-  activeCustomerState.lastModel = model;
-  const variants = priceListData.filter(item => item.model === model);
+function onModelChange(prefix, shouldSync = true, updatePreview = true) {
+  const modSel = document.getElementById(prefix + "Model");
   const varSel = document.getElementById(prefix + "Variant");
+  if (!modSel || !varSel) return;
+  const selectedModel = modSel.value;
+  const variants = priceListData.filter(item => item.model === selectedModel);
   varSel.innerHTML = variants.map((v, idx) => `<option value="${idx}">${v.variant} ${v.colorType}</option>`).join("");
-  onVariantChange(prefix, shouldRefresh, false);
-  if (shouldSync) syncVehicleAcrossModules(model, 0, prefix);
+  if (variants.length > 0) {
+    varSel.value = "0";
+    onVariantChange(prefix, false, updatePreview);
+    if (shouldSync) syncVehicleAcrossModules(selectedModel, 0, prefix);
+  }
 }
 
-function onVariantChange(prefix, shouldRefresh = true, shouldSync = true) {
-  const model = document.getElementById(prefix + "Model").value;
-  activeCustomerState.lastModel = model;
-  const variants = priceListData.filter(item => item.model === model);
-  const idx = parseInt(document.getElementById(prefix + "Variant").value || "0", 10);
-  const item = variants[idx];
-  if (!item) return;
+function onVariantChange(prefix, skipSync = false, updatePreview = true) {
+  const modSel = document.getElementById(prefix + "Model");
+  const varSel = document.getElementById(prefix + "Variant");
+  if (!modSel || !varSel) return;
+  const selectedModel = modSel.value;
+  const vIdx = parseInt(varSel.value || "0", 10);
+  const variants = priceListData.filter(item => item.model === selectedModel);
+  const vObj = variants[vIdx];
+  if (!vObj) return;
 
-  document.getElementById(`${prefix}_exShowroom`).value = item.exShowroom || 0;
-  document.getElementById(`${prefix}_insurance`).value = item.insurance || 0;
-  document.getElementById(`${prefix}_roadTax`).value = item.roadTax || 0;
-  document.getElementById(`${prefix}_safetyRegn`).value = item.safetyRegn || 0;
-  document.getElementById(`${prefix}_tcs`).value = item.tcs || 0;
-  document.getElementById(`${prefix}_msp`).value = item.msp || 0;
-  document.getElementById(`${prefix}_accessories`).value = item.accessories || 0;
-  document.getElementById(`${prefix}_sosKit`).value = item.sosKit || 0;
-  document.getElementById(`${prefix}_permit`).value = 0;
-  document.getElementById(`${prefix}_autoCard`).value = item.autoCard || 0;
-  document.getElementById(`${prefix}_fastag`).value = item.fastag || 0;
-  document.getElementById(`${prefix}_consumerOffer`).value = 0;
-  document.getElementById(`${prefix}_corpOffer`).value = 0;
-  document.getElementById(`${prefix}_exchangeBonus`).value = 0;
-  document.getElementById(`${prefix}_loanAmount`).value = 0;
+  QUOTE_ROWS_CONFIG.forEach(row => {
+    const inp = document.getElementById(`${prefix}_in_${row.key}`);
+    if (!inp) return;
+    if (row.type === "add") {
+      inp.value = Math.round(vObj[row.key] || 0);
+    } else if (!inp.value) {
+      inp.value = 0;
+    }
+  });
 
-  if (shouldRefresh) updateLiveCardOnly(prefix);
-  if (shouldSync) syncVehicleAcrossModules(model, idx, prefix);
+  if (updatePreview) refreshQuotePreview(prefix);
+  if (!skipSync) syncVehicleAcrossModules(selectedModel, vIdx, prefix);
+}
+
+function getQuoteCalcData(prefix) {
+  const modSel = document.getElementById(prefix + "Model");
+  const varSel = document.getElementById(prefix + "Variant");
+  const selectedModel = modSel ? modSel.value : "";
+  const vIdx = varSel ? parseInt(varSel.value || "0", 10) : 0;
+  const variants = priceListData.filter(item => item.model === selectedModel);
+  const vObj = variants[vIdx] || null;
+
+  let grossTotal = 0;
+  let totalDeduction = 0;
+  const rows = QUOTE_ROWS_CONFIG.map(cfg => {
+    const inp = document.getElementById(`${prefix}_in_${cfg.key}`);
+    const val = Math.round(cleanNum(inp ? inp.value : 0));
+    if (cfg.type === "add") grossTotal += val;
+    else totalDeduction += val;
+    return { ...cfg, val };
+  });
+  const netPayable = Math.max(0, grossTotal - totalDeduction);
+  return { selectedModel, vObj, rows, grossTotal, totalDeduction, netPayable };
+}
+
+function refreshQuotePreview(prefix) {
+  const data = getQuoteCalcData(prefix);
+  const todayStr = getTodayFormatted();
+  const cName = (activeCustomerState.name || "").trim() || "-";
+  const cMob = (activeCustomerState.mobile || "").trim() || "-";
+  const cAddr = (activeCustomerState.address || "").trim() || "-";
+  const modelText = data.selectedModel || "-";
+  const variantText = data.vObj ? `${data.vObj.variant} ${data.vObj.colorType}` : "-";
+
+  if (prefix === "rq") {
+    const dEl = document.getElementById("rqOutDate");
+    const cnEl = document.getElementById("rqOutCustLine");
+    const caEl = document.getElementById("rqOutAddrLine");
+    const cmEl = document.getElementById("rqOutMobLine");
+    const mEl = document.getElementById("rqOutModel");
+    const vEl = document.getElementById("rqOutVariant");
+    const tbody = document.getElementById("rqOutTableBody");
+    if (dEl) dEl.textContent = `Date: ${todayStr}`;
+    if (cnEl) cnEl.textContent = `Customer Name: ${cName}`;
+    if (caEl) caEl.textContent = `Address: ${cAddr}`;
+    if (cmEl) cmEl.textContent = `Mobile: ${cMob}`;
+    if (mEl) mEl.textContent = modelText;
+    if (vEl) vEl.textContent = variantText;
+    if (tbody) {
+      const addRows = data.rows.filter(r => r.type === "add" && r.val > 0);
+      const subRows = data.rows.filter(r => r.type === "sub" && r.val > 0);
+      let html = addRows.map(r => `
+        <tr>
+          <td class="border border-slate-300 px-2.5 py-1.5 font-semibold text-slate-800">${r.label}</td>
+          <td class="border border-slate-300 px-2.5 py-1.5 font-bold text-right text-slate-900">${formatINR(r.val)}</td>
+        </tr>
+      `).join("");
+      html += `
+        <tr class="bg-blue-50">
+          <td class="border border-slate-400 px-2.5 py-2 font-black text-blue-950">On Road Cost</td>
+          <td class="border border-slate-400 px-2.5 py-2 font-black text-right text-blue-950">${formatINR(data.grossTotal)}</td>
+        </tr>
+      `;
+      if (subRows.length > 0) {
+        html += subRows.map(r => `
+          <tr class="bg-rose-50/60">
+            <td class="border border-slate-300 px-2.5 py-1.5 font-semibold text-rose-800">Less: ${r.label}</td>
+            <td class="border border-slate-300 px-2.5 py-1.5 font-bold text-right text-rose-800">- ${formatINR(r.val)}</td>
+          </tr>
+        `).join("");
+        html += `
+          <tr class="bg-emerald-100">
+            <td class="border border-slate-800 px-2.5 py-2 font-black text-emerald-950">Net Payable Amount</td>
+            <td class="border border-slate-800 px-2.5 py-2 font-black text-right text-emerald-950">${formatINR(data.netPayable)}</td>
+          </tr>
+        `;
+      }
+      tbody.innerHTML = html;
+    }
+  } else if (prefix === "pi") {
+    const hdrAddr = document.getElementById("piHeaderAddressDisp");
+    const dEl = document.getElementById("piOutDate");
+    const cnEl = document.getElementById("piOutCustNameDisp");
+    const caEl = document.getElementById("piOutCustAddrDisp");
+    const cmEl = document.getElementById("piOutCustMobDisp");
+    const mEl = document.getElementById("piOutModel");
+    const vEl = document.getElementById("piOutVariant");
+    const termLine = document.getElementById("piTermDateLine");
+    const tbody = document.getElementById("piOutTableBody");
+
+    if (hdrAddr) hdrAddr.textContent = getProformaHeaderAddress();
+    if (dEl) dEl.textContent = `DATE : ${todayStr}`;
+    if (cnEl) cnEl.textContent = cName;
+    if (caEl) caEl.textContent = cAddr !== "-" ? cAddr : "";
+    if (cmEl) cmEl.textContent = cMob !== "-" ? `MOBILE: ${cMob}` : "";
+    if (mEl) mEl.textContent = modelText;
+    if (vEl) vEl.textContent = variantText;
+    if (termLine) termLine.textContent = `1.This Quotation is valid on ${todayStr} only.`;
+
+    if (tbody) {
+      const addRows = data.rows.filter(r => r.type === "add" && r.val > 0);
+      const subRows = data.rows.filter(r => r.type === "sub" && r.val > 0);
+      let html = addRows.map(r => `
+        <div class="pi-flex-row">
+          <div class="pi-col-l">${r.label}</div>
+          <div class="pi-col-r">${formatINR(r.val)}</div>
+        </div>
+      `).join("");
+      html += `
+        <div class="pi-flex-row pi-row-peach">
+          <div class="pi-col-l">ON ROAD COST</div>
+          <div class="pi-col-r">${formatINR(data.grossTotal)}</div>
+        </div>
+      `;
+      if (subRows.length > 0) {
+        html += subRows.map(r => `
+          <div class="pi-flex-row">
+            <div class="pi-col-l">LESS: ${r.label}</div>
+            <div class="pi-col-r">- ${formatINR(r.val)}</div>
+          </div>
+        `).join("");
+        html += `
+          <div class="pi-flex-row pi-row-green">
+            <div class="pi-col-l">NET PAYABLE AMOUNT</div>
+            <div class="pi-col-r">${formatINR(data.netPayable)}</div>
+          </div>
+        `;
+      }
+      tbody.innerHTML = html;
+    }
+
+    const eN = document.getElementById("piOutExecName");
+    const eM = document.getElementById("piOutExecMob");
+    const tN = document.getElementById("piOutTlName");
+    const tM = document.getElementById("piOutTlMob");
+    const cN = document.getElementById("piOutCmName");
+    const cM = document.getElementById("piOutCmMob");
+    if (eN) eN.textContent = execProfile.execName || "-";
+    if (eM) eM.textContent = execProfile.execMobile || "-";
+    if (tN) tN.textContent = execProfile.tlName || "-";
+    if (tM) tM.textContent = execProfile.tlMobile || "-";
+    if (cN) cN.textContent = execProfile.cmName || "-";
+    if (cM) cM.textContent = execProfile.cmMobile || "-";
+
+    // Highlight active selected user (Long-press selection in Team Profile) in Blue & Larger Font on Proforma Invoice only
+    const activeRole = execProfile.selectedRole || "exec";
+    [
+      { key: "exec", rowId: "piRowExec", nameId: "piOutExecName", mobId: "piOutExecMob" },
+      { key: "tl", rowId: "piRowTl", nameId: "piOutTlName", mobId: "piOutTlMob" },
+      { key: "cm", rowId: "piRowCm", nameId: "piOutCmName", mobId: "piOutCmMob" }
+    ].forEach(r => {
+      const rowEl = document.getElementById(r.rowId);
+      const nameEl = document.getElementById(r.nameId);
+      const mobEl = document.getElementById(r.mobId);
+      const isSelected = r.key === activeRole;
+      if (rowEl) {
+        rowEl.style.color = isSelected ? "#1D4ED8" : "#000000";
+        rowEl.style.fontSize = isSelected ? "12.5px" : "10.5px";
+        rowEl.style.fontWeight = isSelected ? "800" : "700";
+      }
+      if (nameEl) nameEl.style.color = isSelected ? "#1D4ED8" : "#000000";
+      if (mobEl) mobEl.style.color = isSelected ? "#1D4ED8" : "#000000";
+    });
+  }
 }
 
 function refreshAllQuoteLiveDisplays() {
-  updateLiveCardOnly("rq");
-  updateLiveCardOnly("pi");
-}
-
-function updateLiveCardOnly(prefix) {
-  const model = document.getElementById(prefix + "Model")?.value || "";
-  const variants = priceListData.filter(item => item.model === model);
-  const idx = parseInt(document.getElementById(prefix + "Variant")?.value || "0", 10);
-  const vObj = variants[idx];
-  const variantFull = vObj ? `${vObj.variant} ${vObj.colorType}` : "";
-
-  const vals = {};
-  let totalOnRoad = 0;
-  let totalDeductions = 0;
-  QUOTE_ROWS_CONFIG.forEach(r => {
-    const v = parseFloat(document.getElementById(`${prefix}_${r.key}`)?.value || "0") || 0;
-    vals[r.key] = v;
-    if (r.type === "add") totalOnRoad += v;
-    else totalDeductions += v;
-  });
-  const netOnRoad = Math.max(0, totalOnRoad - totalDeductions);
-  const todayStr = getTodayFormatted();
-
-  const fmtPlain = (n) => Math.round(n || 0).toLocaleString("en-IN");
-  const fmtRawOrBlank = (n) => (n && n > 0 ? Math.round(n).toLocaleString("en-IN") : "");
-
-  const rowsHTML = `
-    <div class="pi-flex-row"><div class="pi-col-l">Ex-Showroom Cost</div><div class="pi-col-r">${Math.round(vals.exShowroom || 0)}</div></div>
-    <div class="pi-flex-row"><div class="pi-col-l">Insurance Zero Dep (3 Years TP, 1 Year OD)</div><div class="pi-col-r">${Math.round(vals.insurance || 0)}</div></div>
-    <div class="pi-flex-row"><div class="pi-col-l">Lifetime Tax</div><div class="pi-col-r">${Math.round(vals.roadTax || 0)}</div></div>
-    <div class="pi-flex-row"><div class="pi-col-l">Road Safty Tax &amp; Regn Fees</div><div class="pi-col-r">${Math.round(vals.safetyRegn || 0)}</div></div>
-    <div class="pi-flex-row"><div class="pi-col-l">TCS 1%</div><div class="pi-col-r">${Math.round(vals.tcs || 0)}</div></div>
-    <div class="pi-flex-row"><div class="pi-col-l">MSP+</div><div class="pi-col-r">${Math.round(vals.msp || 0)}</div></div>
-    <div class="pi-flex-row"><div class="pi-col-l">Basic Accessories</div><div class="pi-col-r">${fmtPlain(vals.accessories)}</div></div>
-    <div class="pi-flex-row"><div class="pi-col-l">SOS KIT</div><div class="pi-col-r">${Math.round(vals.sosKit || 0)}</div></div>
-    <div class="pi-flex-row"><div class="pi-col-l">PROCEEDING &amp; PERMIT</div><div class="pi-col-r">${fmtRawOrBlank(vals.permit)}</div></div>
-    <div class="pi-flex-row"><div class="pi-col-l">Auto Card</div><div class="pi-col-r">${Math.round(vals.autoCard || 0)}</div></div>
-    <div class="pi-flex-row"><div class="pi-col-l">Fastag</div><div class="pi-col-r">${Math.round(vals.fastag || 0)}</div></div>
-    <div class="pi-flex-row pi-row-peach"><div class="pi-col-l">Toal Onroad price</div><div class="pi-col-r">${fmtPlain(totalOnRoad)}</div></div>
-    <div class="pi-flex-row"><div class="pi-col-l">Consumer Offer</div><div class="pi-col-r">${fmtRawOrBlank(vals.consumerOffer)}</div></div>
-    <div class="pi-flex-row"><div class="pi-col-l">Corporate/Institution Offer</div><div class="pi-col-r">${fmtRawOrBlank(vals.corpOffer)}</div></div>
-    <div class="pi-flex-row"><div class="pi-col-l">Exchange Bonus</div><div class="pi-col-r">${fmtRawOrBlank(vals.exchangeBonus)}</div></div>
-    <div class="pi-flex-row"><div class="pi-col-l">LOAN AMOUNT</div><div class="pi-col-r">${fmtRawOrBlank(vals.loanAmount)}</div></div>
-    <div class="pi-flex-row pi-row-green"><div class="pi-col-l">Net Onroad price</div><div class="pi-col-r">${fmtPlain(netOnRoad)}</div></div>
-  `;
-
-  const cleanRoughRowsHTML = `
-    <tr><td class="py-1.5 px-2.5 border border-slate-300 font-semibold text-slate-800" style="vertical-align:middle;">Ex-Showroom Cost</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-900" style="vertical-align:middle;">${formatINR(vals.exShowroom)}</td></tr>
-    <tr><td class="py-1.5 px-2.5 border border-slate-300 font-semibold text-slate-800" style="vertical-align:middle;">Insurance Zero Dep (3 Years TP, 1 Year OD)</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-900" style="vertical-align:middle;">${formatINR(vals.insurance)}</td></tr>
-    <tr><td class="py-1.5 px-2.5 border border-slate-300 font-semibold text-slate-800" style="vertical-align:middle;">Lifetime Tax</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-900" style="vertical-align:middle;">${formatINR(vals.roadTax)}</td></tr>
-    <tr><td class="py-1.5 px-2.5 border border-slate-300 font-semibold text-slate-800" style="vertical-align:middle;">Road Safety Tax &amp; Regn Fees</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-900" style="vertical-align:middle;">${formatINR(vals.safetyRegn)}</td></tr>
-    ${vals.tcs > 0 ? `<tr><td class="py-1.5 px-2.5 border border-slate-300 font-semibold text-slate-800" style="vertical-align:middle;">TCS 1%</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-900" style="vertical-align:middle;">${formatINR(vals.tcs)}</td></tr>` : ""}
-    <tr><td class="py-1.5 px-2.5 border border-slate-300 font-semibold text-slate-800" style="vertical-align:middle;">MSP+</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-900" style="vertical-align:middle;">${formatINR(vals.msp)}</td></tr>
-    <tr><td class="py-1.5 px-2.5 border border-slate-300 font-semibold text-slate-800" style="vertical-align:middle;">Basic Accessories</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-900" style="vertical-align:middle;">${formatINR(vals.accessories)}</td></tr>
-    ${vals.sosKit > 0 ? `<tr><td class="py-1.5 px-2.5 border border-slate-300 font-semibold text-slate-800" style="vertical-align:middle;">SOS KIT</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-900" style="vertical-align:middle;">${formatINR(vals.sosKit)}</td></tr>` : ""}
-    ${vals.permit > 0 ? `<tr><td class="py-1.5 px-2.5 border border-slate-300 font-semibold text-slate-800" style="vertical-align:middle;">PROCEEDING &amp; PERMIT</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-900" style="vertical-align:middle;">${formatINR(vals.permit)}</td></tr>` : ""}
-    <tr><td class="py-1.5 px-2.5 border border-slate-300 font-semibold text-slate-800" style="vertical-align:middle;">Auto Card</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-900" style="vertical-align:middle;">${formatINR(vals.autoCard)}</td></tr>
-    <tr><td class="py-1.5 px-2.5 border border-slate-300 font-semibold text-slate-800" style="vertical-align:middle;">Fastag</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-900" style="vertical-align:middle;">${formatINR(vals.fastag)}</td></tr>
-    <tr class="bg-slate-200"><td class="py-2 px-2.5 border border-slate-400 font-black text-slate-950" style="vertical-align:middle;">Total Onroad Price</td><td class="py-2 px-2.5 border border-slate-400 text-center font-black text-slate-950" style="vertical-align:middle;">${formatINR(totalOnRoad)}</td></tr>
-    ${vals.consumerOffer > 0 ? `<tr><td class="py-1.5 px-2.5 border border-slate-300 font-bold text-emerald-800" style="vertical-align:middle;">Consumer Offer</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-emerald-800" style="vertical-align:middle;">- ${formatINR(vals.consumerOffer)}</td></tr>` : ""}
-    ${vals.corpOffer > 0 ? `<tr><td class="py-1.5 px-2.5 border border-slate-300 font-bold text-emerald-800" style="vertical-align:middle;">Corporate / Institution Offer</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-emerald-800" style="vertical-align:middle;">- ${formatINR(vals.corpOffer)}</td></tr>` : ""}
-    ${vals.exchangeBonus > 0 ? `<tr><td class="py-1.5 px-2.5 border border-slate-300 font-bold text-emerald-800" style="vertical-align:middle;">Exchange Bonus</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-emerald-800" style="vertical-align:middle;">- ${formatINR(vals.exchangeBonus)}</td></tr>` : ""}
-    ${vals.loanAmount > 0 ? `<tr><td class="py-1.5 px-2.5 border border-slate-300 font-bold text-slate-800" style="vertical-align:middle;">Loan Amount</td><td class="py-1.5 px-2.5 border border-slate-300 text-center font-bold text-slate-800" style="vertical-align:middle;">- ${formatINR(vals.loanAmount)}</td></tr>` : ""}
-    <tr class="bg-amber-200"><td class="py-2.5 px-2.5 border border-slate-800 font-black text-slate-950 text-xs" style="vertical-align:middle;">Net Onroad Price</td><td class="py-2.5 px-2.5 border border-slate-800 text-center font-black text-slate-950 text-xs" style="vertical-align:middle;">${formatINR(netOnRoad)}</td></tr>
-  `;
-
-  if (prefix === "rq") {
-    document.getElementById("rqOutDate").textContent = "Date: " + todayStr;
-    document.getElementById("rqOutCustLine").textContent = `Customer Name: ${activeCustomerState.name || "-"}`;
-    const rqAddrEl = document.getElementById("rqOutAddrLine");
-    rqAddrEl.style.whiteSpace = "pre-line";
-    rqAddrEl.textContent = `Address: ${activeCustomerState.address || "-"}`;
-    document.getElementById("rqOutMobLine").textContent = `Mobile: ${activeCustomerState.mobile || "-"}`;
-    document.getElementById("rqOutModel").textContent = model;
-    document.getElementById("rqOutVariant").textContent = variantFull;
-    document.getElementById("rqOutTableBody").innerHTML = cleanRoughRowsHTML;
-  } else {
-    document.getElementById("piOutDate").textContent = todayStr;
-    document.getElementById("piOutCustNameDisp").textContent = activeCustomerState.name || "-";
-    document.getElementById("piOutCustAddrDisp").textContent = activeCustomerState.address || "";
-    document.getElementById("piOutCustMobDisp").textContent = activeCustomerState.mobile ? `Contact No: ${activeCustomerState.mobile}` : "";
-    document.getElementById("piOutModel").textContent = model;
-    document.getElementById("piOutVariant").textContent = variantFull;
-    document.getElementById("piOutTableBody").innerHTML = rowsHTML;
-    document.getElementById("piTermDateLine").textContent = `1.The above price are effective from ${todayStr}`;
-
-    const piAddrEl = document.getElementById("piHeaderAddressDisp");
-    if (piAddrEl) piAddrEl.textContent = getProformaHeaderAddress();
-
-    document.getElementById("piOutExecName").textContent = execProfile.execName || "";
-    document.getElementById("piOutExecMob").textContent = execProfile.execMobile || "";
-    document.getElementById("piOutTlName").textContent = execProfile.tlName || "";
-    document.getElementById("piOutTlMob").textContent = execProfile.tlMobile || "";
-    document.getElementById("piOutCmName").textContent = execProfile.cmName || "";
-    document.getElementById("piOutCmMob").textContent = execProfile.cmMobile || "";
-
-    const activeRole = execProfile.selectedRole || "exec";
-    const rowMap = [
-      { key: "exec", rowId: "piRowExec" },
-      { key: "tl", rowId: "piRowTl" },
-      { key: "cm", rowId: "piRowCm" }
-    ];
-    rowMap.forEach(item => {
-      const rEl = document.getElementById(item.rowId);
-      if (!rEl) return;
-      if (item.key === activeRole) {
-        rEl.style.color = "#1d4ed8";
-        rEl.style.fontSize = "12.5px";
-        rEl.style.fontWeight = "800";
-      } else {
-        rEl.style.color = "#000000";
-        rEl.style.fontSize = "10.5px";
-        rEl.style.fontWeight = "700";
-      }
-    });
-  }
-  return { model, variantFull, netOnRoad, todayStr };
+  refreshQuotePreview("rq");
+  refreshQuotePreview("pi");
 }
 
 function generateQuotePreview(prefix) {
-  const custName = (document.getElementById(prefix + "CustName").value || "").trim();
-  const custMobile = (document.getElementById(prefix + "CustMobile").value || "").trim();
-  const custAddr = (document.getElementById(prefix + "CustAddr").value || "").trim();
-
-  activeCustomerState.name = custName;
-  activeCustomerState.mobile = custMobile;
-  activeCustomerState.address = custAddr;
-  applyCustomerStateToInputs();
-
-  const info = updateLiveCardOnly(prefix);
-  activeCustomerState.lastModel = info.model;
-
-  if (custName || custMobile || custAddr) {
+  refreshQuotePreview(prefix);
+  const data = getQuoteCalcData(prefix);
+  const custName = (activeCustomerState.name || "").trim() || "Walk-in Customer";
+  const custMob = (activeCustomerState.mobile || "").trim() || "-";
+  const custAddr = (activeCustomerState.address || "").trim() || "-";
+  if (custName !== "Walk-in Customer" || custMob !== "-") {
     saveCustomerRecord({
-      date: info.todayStr,
-      name: custName || "Walk-in Customer",
-      address: custAddr || "-",
-      mobile: custMobile || "-",
-      model: info.model,
-      variant: info.variantFull,
-      color: "Arena Std",
-      onRoadCost: formatINR(info.netOnRoad),
-      quoteType: prefix === "rq" ? "Rough Quote" : "Proforma Invoice"
+      date: getTodayFormatted(),
+      name: custName,
+      address: custAddr,
+      mobile: custMob,
+      model: data.selectedModel || "-",
+      variant: data.vObj ? data.vObj.variant : "-",
+      color: data.vObj ? data.vObj.colorType : "-",
+      onRoadCost: formatINR(data.netPayable)
     });
+    showToast("Saved to Customer History!");
+  } else {
+    showToast("Quote Refreshed!");
   }
-
-  showToast(`${prefix === "rq" ? "Rough Quotation" : "Proforma Invoice"} Ready!`);
-  return true;
 }
 
-// ==================== PNG CAPTURE & DIRECT WHATSAPP ROUTING ====================
-function triggerBlobDownload(blob, fileName) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.download = fileName;
-  link.href = url;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-function canvasToPngBlob(canvas) {
-  return new Promise((resolve, reject) => {
-    canvas.toBlob((blob) => {
-      if (blob) resolve(blob);
-      else reject(new Error("Failed to create PNG blob"));
-    }, "image/png");
-  });
-}
-
-function buildWhatsAppDirectHref(phoneDigits, messageText) {
-  const encoded = encodeURIComponent(messageText);
-  let cleanPhone = (phoneDigits || "").replace(/\D/g, "");
-  if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
-  return cleanPhone ? `https://wa.me/${cleanPhone}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+function buildWhatsAppDirectHref(phoneDigits, msgText) {
+  const encoded = encodeURIComponent(msgText || "");
+  if (phoneDigits && phoneDigits.length >= 10) {
+    const cleanPhone = phoneDigits.length === 10 ? "91" + phoneDigits : phoneDigits;
+    return `https://wa.me/${cleanPhone}?text=${encoded}`;
+  }
+  return `https://wa.me/?text=${encoded}`;
 }
 
 async function captureElementCanvas(elementId) {
   const el = document.getElementById(elementId);
-  return await html2canvas(el, { scale: 2, backgroundColor: "#FFFFFF", useCORS: true, logging: false });
+  if (!el) throw new Error("Capture element not found");
+  return await html2canvas(el, { scale: 2.5, backgroundColor: "#FFFFFF", useCORS: true, logging: false });
+}
+
+function canvasToPngBlob(canvas) {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(blob => {
+      if (blob) resolve(blob);
+      else reject(new Error("Canvas toBlob failed"));
+    }, "image/png");
+  });
+}
+
+function triggerBlobDownload(blob, fileName) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 
 async function downloadCardAsPNG(elementId, filePrefix) {
-  showToast("Generating PNG Image...");
+  showToast("Preparing PNG Image...");
   try {
     const canvas = await captureElementCanvas(elementId);
     const blob = await canvasToPngBlob(canvas);
     triggerBlobDownload(blob, `${filePrefix}_${getTodayFormatted().replace(/\//g, "-")}.png`);
     showToast("PNG Downloaded!");
   } catch (e) {
-    showToast("Could not generate PNG");
+    showToast("Could not download PNG");
+  }
+}
+
+// ==================== CSV PARSER & LIVE GOOGLE SHEET SYNC ====================
+let dispatchData = JSON.parse(localStorage.getItem("gc_cached_dispatch") || "[]");
+let gcplYardData = JSON.parse(localStorage.getItem("gc_cached_gcpl_yard") || "[]");
+let modelColorMap = JSON.parse(localStorage.getItem("gc_cached_model_colour") || '{"models":{},"colours":{}}');
+
+function parseCSV(csvText) {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let inQuotes = false;
+  for (let i = 0; i < csvText.length; i++) {
+    const ch = csvText[i];
+    const next = csvText[i + 1];
+    if (inQuotes) {
+      if (ch === '"' && next === '"') {
+        field += '"';
+        i++;
+      } else if (ch === '"') {
+        inQuotes = false;
+      } else {
+        field += ch;
+      }
+    } else {
+      if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === ",") {
+        row.push(field);
+        field = "";
+      } else if (ch === "\n") {
+        row.push(field);
+        rows.push(row);
+        row = [];
+        field = "";
+      } else if (ch !== "\r") {
+        field += ch;
+      }
+    }
+  }
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows;
+}
+
+function cleanNum(val) {
+  if (val === null || val === undefined) return 0;
+  const n = parseFloat(String(val).replace(/[^0-9.\-]/g, ""));
+  return isNaN(n) ? 0 : n;
+}
+
+function normalizeVinForMatch(raw) {
+  return String(raw || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+
+function resolveModelName(codeOrName) {
+  const raw = String(codeOrName || "").trim();
+  if (!raw) return "-";
+  const up = raw.toUpperCase();
+  return (modelColorMap.models && modelColorMap.models[up]) ? modelColorMap.models[up] : raw;
+}
+
+function resolveColourName(codeOrName) {
+  const raw = String(codeOrName || "").trim();
+  if (!raw) return "-";
+  const up = raw.toUpperCase();
+  return (modelColorMap.colours && modelColorMap.colours[up]) ? modelColorMap.colours[up] : raw;
+}
+
+function getMobileForCurrentModule(prefix) {
+  const mobMap = { rq: "rqCustMobile", pi: "piCustMobile", bmc: "bmcCustMobile", cmp: "cmpCustMobile", eb: "ebCustMobile" };
+  const el = document.getElementById(mobMap[prefix] || "");
+  const val = (el ? el.value : activeCustomerState.mobile) || "";
+  return val.replace(/\D/g, "");
+}
+
+function getNameForCurrentModule(prefix) {
+  const nameMap = { rq: "rqCustName", pi: "piCustName", bmc: "bmcCustName", cmp: "cmpCustName", eb: "ebCustName" };
+  const el = document.getElementById(nameMap[prefix] || "");
+  const val = (el ? el.value : activeCustomerState.name) || "";
+  return val.trim() || "Customer";
+}
+
+async function syncGoogleSheet(manual = false) {
+  const spinner = document.getElementById("syncSpinner");
+  const statusEl = document.getElementById("syncStatusText");
+  const timeEl = document.getElementById("syncTimeText");
+  if (spinner) spinner.classList.add("animate-spin");
+  if (statusEl) statusEl.textContent = "● Syncing Live Google Sheet...";
+
+  try {
+    const [priceRes, stockRes] = await Promise.all([
+      fetch(PRICE_LIST_CSV_URL, { cache: "no-store" }),
+      fetch(STOCK_CSV_URL, { cache: "no-store" })
+    ]);
+
+    if (priceRes.ok) {
+      const pText = await priceRes.text();
+      const pRows = parseCSV(pText);
+      if (pRows.length >= 2) {
+        let hIdx = 0;
+        for (let i = 0; i < Math.min(pRows.length, 10); i++) {
+          const lower = pRows[i].map(h => h.trim().toLowerCase());
+          if (lower.some(h => h.includes("model") || h.includes("variant") || h.includes("ex-showroom") || h.includes("ex showroom"))) {
+            hIdx = i;
+            break;
+          }
+        }
+        const headers = pRows[hIdx].map(h => h.trim().toLowerCase());
+        const findPCol = (patterns) => headers.findIndex(h => patterns.some(p => h === p || h.includes(p)));
+
+        const iModel = findPCol(["model"]);
+        const iVariant = findPCol(["variant"]);
+        const iColorType = findPCol(["color type", "colour type", "type"]);
+        const iEx = findPCol(["ex-showroom", "ex showroom", "exshowroom"]);
+        const iIns = findPCol(["insurance", "ins"]);
+        const iTax = findPCol(["lifetime tax", "road tax", "life time tax", "tax"]);
+        const iRegn = findPCol(["road safety", "regn", "registration"]);
+        const iTcs = findPCol(["tcs"]);
+        const iFastag = findPCol(["fastag", "fast tag"]);
+        const iAcc = findPCol(["accessories", "basic acc"]);
+        const iMsp = findPCol(["msp"]);
+        const iSos = findPCol(["sos"]);
+        const iAuto = findPCol(["auto card", "autocard"]);
+
+        const parsedPrices = [];
+        let lastModel = "";
+        for (let i = hIdx + 1; i < pRows.length; i++) {
+          const r = pRows[i];
+          const rawMod = iModel >= 0 ? (r[iModel] || "").trim().toUpperCase() : "";
+          const rawVar = iVariant >= 0 ? (r[iVariant] || "").trim() : "";
+          if (rawMod) lastModel = rawMod;
+          if (!rawVar || !lastModel) continue;
+          const exVal = iEx >= 0 ? cleanNum(r[iEx]) : 0;
+          if (exVal <= 0) continue;
+          parsedPrices.push({
+            model: lastModel,
+            variant: rawVar,
+            colorType: iColorType >= 0 ? (r[iColorType] || "(M)").trim() : "(M)",
+            exShowroom: exVal,
+            insurance: iIns >= 0 ? cleanNum(r[iIns]) : 0,
+            roadTax: iTax >= 0 ? cleanNum(r[iTax]) : 0,
+            safetyRegn: iRegn >= 0 ? cleanNum(r[iRegn]) : 0,
+            tcs: iTcs >= 0 ? cleanNum(r[iTcs]) : 0,
+            fastag: iFastag >= 0 ? cleanNum(r[iFastag]) : 0,
+            accessories: iAcc >= 0 ? cleanNum(r[iAcc]) : 0,
+            msp: iMsp >= 0 ? cleanNum(r[iMsp]) : 0,
+            sosKit: iSos >= 0 ? cleanNum(r[iSos]) : 0,
+            autoCard: iAuto >= 0 ? cleanNum(r[iAuto]) : 0
+          });
+        }
+        if (parsedPrices.length > 0) {
+          priceListData = parsedPrices;
+          localStorage.setItem("gc_cached_price_list", JSON.stringify(parsedPrices));
+          populateModelDropdowns();
+          onBmcModelChange(false);
+          refreshAllQuoteLiveDisplays();
+        }
+      }
+    }
+
+    if (stockRes.ok) {
+      const sText = await stockRes.text();
+      const sRows = parseCSV(sText);
+      if (sRows.length >= 2) {
+        let shIdx = 0;
+        for (let i = 0; i < Math.min(sRows.length, 10); i++) {
+          const lower = sRows[i].map(h => h.trim().toLowerCase());
+          if (lower.some(h => h.includes("model") && (h.includes("variant") || h.includes("chassis")))) {
+            shIdx = i;
+            break;
+          }
+        }
+        const sHeaders = sRows[shIdx].map(h => h.trim().toLowerCase());
+        const findSCol = (patterns) => sHeaders.findIndex(h => patterns.some(p => h === p || h.includes(p)));
+        const siModel = findSCol(["model"]);
+        const siVar = findSCol(["variant"]);
+        const siCol = findSCol(["color", "colour"]);
+        const siCh = findSCol(["chassis", "vin"]);
+        const siDisp = findSCol(["display"]);
+        const siStat = findSCol(["veh. status", "veh status", "status"]);
+        const siAge = findSCol(["ageing", "aging", "age"]);
+
+        const parsedStock = [];
+        for (let i = shIdx + 1; i < sRows.length; i++) {
+          const r = sRows[i];
+          const mod = siModel >= 0 ? (r[siModel] || "").trim() : "";
+          const vari = siVar >= 0 ? (r[siVar] || "").trim() : "";
+          if (!mod && !vari) continue;
+          parsedStock.push({
+            MODEL: mod,
+            VARIANT: vari,
+            COLOR: siCol >= 0 ? (r[siCol] || "").trim() : "",
+            "Chassis No": siCh >= 0 ? (r[siCh] || "").trim() : "",
+            Display: siDisp >= 0 ? (r[siDisp] || "").trim() : "",
+            "Veh. Status": siStat >= 0 ? (r[siStat] || "").trim() : "",
+            Ageing: siAge >= 0 ? (r[siAge] || "").trim() : ""
+          });
+        }
+        if (parsedStock.length > 0) {
+          stockData = parsedStock;
+          localStorage.setItem("gc_cached_stock", JSON.stringify(parsedStock));
+          const nowStr = `${getTodayFormatted()} | ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+          lastStockUpdatedTimestamp = nowStr;
+          localStorage.setItem("gc_stock_last_updated", nowStr);
+          renderStockFilters();
+          renderStockTable();
+        }
+      }
+    }
+
+    if (statusEl) statusEl.textContent = "● Live Sheet Synced";
+    if (timeEl) timeEl.textContent = `Updated ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+    if (manual) showToast(`Synced! (${priceListData.length} Variants, ${stockData.length} Stock)`);
+  } catch (e) {
+    try {
+      const cachedP = JSON.parse(localStorage.getItem("gc_cached_price_list") || "null");
+      if (Array.isArray(cachedP) && cachedP.length > 0) {
+        priceListData = cachedP;
+        populateModelDropdowns();
+        onBmcModelChange(false);
+        refreshAllQuoteLiveDisplays();
+      }
+      const cachedS = JSON.parse(localStorage.getItem("gc_cached_stock") || "null");
+      if (Array.isArray(cachedS) && cachedS.length > 0) {
+        stockData = cachedS;
+        renderStockFilters();
+        renderStockTable();
+      }
+    } catch (err) {}
+    if (statusEl) statusEl.textContent = "● Offline Cache Mode";
+    if (manual) showToast("Live sync failed — showing cached data");
+  } finally {
+    if (spinner) spinner.classList.remove("animate-spin");
   }
 }
 
@@ -4599,6 +4838,692 @@ function checkVehicleStatus() {
 
   const vsBr = document.getElementById("vsBranchFooter");
   if (vsBr) vsBr.textContent = `Ganesh Cars • ${getBranchLocationLabel()}`;
+}
+
+// ==================== MODULE 10: KNOWLEDGE CENTER ENGINE ====================
+const KC_QUESTION_BANK = [
+  // --- Maruti Suzuki Arena Products (58%) ---
+  {
+    id: "m1",
+    cat: "Maruti Arena",
+    en: "What is the certified ARAI mileage of the Maruti Suzuki Alto K10 Petrol Manual variant?",
+    ta: "மாருதி சுஸுகி ஆல்டோ K10 பெட்ரோல் மேனுவல் காரின் சான்றளிக்கப்பட்ட ARAI மைலேஜ் எவ்வளவு?",
+    opts: ["24.39 km/l", "22.05 km/l", "25.19 km/l", "21.40 km/l"],
+    ans: 0,
+    exp: [
+      "24.39 km/l — Alto K10 Petrol Manual (Correct Answer)",
+      "25.19 km/l — Celerio VXi Manual / Wagon-R 1.0L",
+      "22.05 km/l — Swift Old Gen Manual",
+      "21.40 km/l — Entry Hatchback Competitor Average"
+    ],
+    special: ""
+  },
+  {
+    id: "m2",
+    cat: "Maruti Arena",
+    en: "What is the Global NCAP adult and child safety star rating of the Dazzling New Dzire?",
+    ta: "புதிய Dazzling New Dzire காரின் Global NCAP பாதுகாப்பு ஸ்டார் ரேட்டிங் எவ்வளவு?",
+    opts: ["5-Star", "4-Star", "3-Star", "2-Star"],
+    ans: 0,
+    exp: [
+      "5-Star — Dazzling New Dzire (Correct Answer)",
+      "4-Star — Maruti Brezza / Tata Tigor",
+      "3-Star — Standard Segment Average",
+      "2-Star — Hyundai Aura"
+    ],
+    special: "Dazzling New Dzire is the first Maruti Suzuki Arena sedan to achieve a 5-Star GNCAP rating with 6 Airbags, ESP & Hill Hold standard!"
+  },
+  {
+    id: "m3",
+    cat: "Maruti Arena",
+    en: "What is the certified ARAI petrol mileage of the Maruti Suzuki Celerio DualJet ISS Manual?",
+    ta: "மாருதி சுஸுகி செலிரியோ DualJet ISS மேனுவல் காரின் சான்றளிக்கப்பட்ட மைலேஜ் எவ்வளவு?",
+    opts: ["26.68 km/l", "24.80 km/l", "25.30 km/l", "19.71 km/l"],
+    ans: 0,
+    exp: [
+      "26.68 km/l — Celerio DualJet ISS (Correct Answer)",
+      "24.80 km/l — All-New Swift Z-Series Manual",
+      "25.30 km/l — S-Presso DualJet AGS",
+      "19.71 km/l — Maruti Eeco Petrol"
+    ],
+    special: "Celerio is India's #1 most fuel-efficient petrol hatchback in its segment with 26.68 km/l!"
+  },
+  {
+    id: "m4",
+    cat: "Maruti Arena",
+    en: "What is the boot space capacity of the Maruti Suzuki Wagon-R?",
+    ta: "மாருதி சுஸுகி வேகன்-ஆர் காரின் பூட் ஸ்பேஸ் (Boot Space) கொள்ளளவு எவ்வளவு?",
+    opts: ["341 Litres", "313 Litres", "242 Litres", "382 Litres"],
+    ans: 0,
+    exp: [
+      "341 Litres — Maruti Wagon-R (Correct Answer)",
+      "313 Litres — Maruti Celerio",
+      "242 Litres — Tata Tiago",
+      "382 Litres — Dazzling New Dzire"
+    ],
+    special: "Wagon-R offers a segment-leading 341 Litres boot space — nearly 100L more than Tata Tiago!"
+  },
+  {
+    id: "m5",
+    cat: "Maruti Arena",
+    en: "What is the ground clearance of the Maruti Suzuki Brezza?",
+    ta: "மாருதி சுஸுகி பிரெஸ்ஸா காரின் கிரவுண்ட் கிளியரன்ஸ் (Ground Clearance) எவ்வளவு?",
+    opts: ["198 mm", "180 mm", "208 mm", "165 mm"],
+    ans: 0,
+    exp: [
+      "198 mm — Maruti Brezza (Correct Answer)",
+      "180 mm — Maruti S-Presso",
+      "208 mm — Tata Nexon",
+      "165 mm — Standard Hatchback / Sedan"
+    ],
+    special: ""
+  },
+  {
+    id: "m6",
+    cat: "Maruti Arena",
+    en: "What is the certified S-CNG mileage of the Maruti Suzuki Ertiga?",
+    ta: "மாருதி சுஸுகி எர்டிகா S-CNG காரின் சான்றளிக்கப்பட்ட மைலேஜ் எவ்வளவு?",
+    opts: ["26.11 km/kg", "33.73 km/kg", "25.51 km/kg", "34.05 km/kg"],
+    ans: 0,
+    exp: [
+      "26.11 km/kg — Maruti Ertiga S-CNG (Correct Answer)",
+      "33.73 km/kg — Dazzling New Dzire S-CNG",
+      "25.51 km/kg — Maruti Brezza S-CNG",
+      "34.05 km/kg — Maruti Wagon-R S-CNG"
+    ],
+    special: ""
+  },
+  {
+    id: "m7",
+    cat: "Maruti Arena",
+    en: "What is the ARAI certified Strong Hybrid mileage of the Maruti Suzuki Victoris?",
+    ta: "மாருதி சுஸுகி விக்டோரிஸ் Strong Hybrid மாடலின் ARAI மைலேஜ் எவ்வளவு?",
+    opts: ["27.97 km/l", "21.18 km/l", "19.89 km/l", "17.40 km/l"],
+    ans: 0,
+    exp: [
+      "27.97 km/l — Victoris Strong Hybrid (Correct Answer)",
+      "21.18 km/l — Victoris 1.5L Smart Hybrid Petrol",
+      "19.89 km/l — Maruti Brezza Smart Hybrid",
+      "17.40 km/l — Hyundai Creta Petrol"
+    ],
+    special: "Victoris Strong Hybrid delivers a segment-leading 27.97 km/l — nearly 10 km/l more than Creta & Seltos!"
+  },
+  {
+    id: "m8",
+    cat: "Maruti Arena",
+    en: "What is the safety rating achieved by the Maruti Suzuki Victoris for both Adult and Child occupants?",
+    ta: "மாருதி சுஸுகி விக்டோரிஸ் கார் Adult மற்றும் Child ஆகிய இரண்டிலும் பெற்ற பாதுகாப்பு ரேட்டிங் எவ்வளவு?",
+    opts: ["5-Star", "4-Star", "3-Star", "2-Star"],
+    ans: 0,
+    exp: [
+      "5-Star — Victoris Adult & Child Occupant Safety (Correct Answer)",
+      "4-Star — Mid-size SUV Average",
+      "3-Star — Entry SUV Competitor",
+      "2-Star — Compact Sedan Competitor"
+    ],
+    special: "Victoris stands out with full 5-Star safety for BOTH Adult & Child protection along with Level-2 ADAS and 6 Airbags standard!"
+  },
+  {
+    id: "m9",
+    cat: "Maruti Arena",
+    en: "What is the turning radius of the Maruti Suzuki S-Presso?",
+    ta: "மாருதி சுஸுகி எஸ்-பிரஸ்ஸோ காரின் Turning Radius எவ்வளவு?",
+    opts: ["4.5 m", "4.8 m", "5.2 m", "5.4 m"],
+    ans: 0,
+    exp: [
+      "4.5 m — Maruti S-Presso (Correct Answer)",
+      "4.8 m — All-New Swift",
+      "5.2 m — Maruti Brezza",
+      "5.4 m — Maruti Ertiga"
+    ],
+    special: "4.5m is best-in-class turning radius, making S-Presso effortless to park and turn in narrow city streets!"
+  },
+  {
+    id: "m10",
+    cat: "Maruti Arena",
+    en: "What is the cargo boot capacity of the Maruti Suzuki Eeco 5-Seater?",
+    ta: "மாருதி சுஸுகி ஈக்கோ 5-சீட்டர் காரின் பூட் ஸ்பேஸ் கொள்ளளவு எவ்வளவு?",
+    opts: ["540 Litres", "341 Litres", "382 Litres", "328 Litres"],
+    ans: 0,
+    exp: [
+      "540 Litres — Maruti Eeco 5-Seater (Correct Answer)",
+      "341 Litres — Maruti Wagon-R",
+      "382 Litres — Dazzling New Dzire",
+      "328 Litres — Maruti Brezza"
+    ],
+    special: ""
+  },
+  {
+    id: "m11",
+    cat: "Maruti Arena",
+    en: "What is the ARAI petrol mileage of the All-New Swift Z-Series AGS variant?",
+    ta: "புதிய Swift Z-Series AGS ஆட்டோமேட்டிக் காரின் ARAI பெட்ரோல் மைலேஜ் எவ்வளவு?",
+    opts: ["25.75 km/l", "24.80 km/l", "20.70 km/l", "19.33 km/l"],
+    ans: 0,
+    exp: [
+      "25.75 km/l — All-New Swift Z12E AGS (Correct Answer)",
+      "24.80 km/l — All-New Swift Z12E Manual",
+      "20.70 km/l — Hyundai Grand i10 Nios",
+      "19.33 km/l — Tata Altroz Petrol"
+    ],
+    special: ""
+  },
+  // --- Competitor Comparison (20%) ---
+  {
+    id: "c1",
+    cat: "Comparison",
+    en: "What is the certified ARAI CNG mileage of the Hyundai Aura compared to Dzire S-CNG?",
+    ta: "Dzire S-CNG உடன் ஒப்பிடும்போது Hyundai Aura காரின் CNG மைலேஜ் எவ்வளவு?",
+    opts: ["28.40 km/kg", "33.73 km/kg", "26.49 km/kg", "34.05 km/kg"],
+    ans: 0,
+    exp: [
+      "28.40 km/kg — Hyundai Aura CNG (Correct Answer)",
+      "33.73 km/kg — Dazzling New Dzire S-CNG",
+      "26.49 km/kg — Tata Tigor iCNG",
+      "34.05 km/kg — Maruti Wagon-R S-CNG"
+    ],
+    special: "Dazzling New Dzire S-CNG gives 5.33 km/kg MORE mileage than Hyundai Aura CNG!"
+  },
+  {
+    id: "c2",
+    cat: "Comparison",
+    en: "What is the petrol ARAI mileage of the Tata Nexon compared to Brezza?",
+    ta: "Brezza உடன் ஒப்பிடும்போது Tata Nexon பெட்ரோல் காரின் ARAI மைலேஜ் எவ்வளவு?",
+    opts: ["17.44 km/l", "19.89 km/l", "21.18 km/l", "15.70 km/l"],
+    ans: 0,
+    exp: [
+      "17.44 km/l — Tata Nexon Petrol (Correct Answer)",
+      "19.89 km/l — Maruti Brezza Smart Hybrid",
+      "21.18 km/l — Maruti Victoris 1.5L Petrol",
+      "15.70 km/l — Kia Carens Petrol"
+    ],
+    special: ""
+  },
+  {
+    id: "c3",
+    cat: "Comparison",
+    en: "What is the boot space of the Tata Tiago compared to Wagon-R?",
+    ta: "Wagon-R உடன் ஒப்பிடும்போது Tata Tiago காரின் பூட் ஸ்பேஸ் எவ்வளவு?",
+    opts: ["242 Litres", "341 Litres", "313 Litres", "279 Litres"],
+    ans: 0,
+    exp: [
+      "242 Litres — Tata Tiago (Correct Answer)",
+      "341 Litres — Maruti Wagon-R",
+      "313 Litres — Maruti Celerio",
+      "279 Litres — Renault Kwid"
+    ],
+    special: ""
+  },
+  {
+    id: "c4",
+    cat: "Comparison",
+    en: "What is the petrol ARAI mileage of the Hyundai Creta compared to Victoris?",
+    ta: "Victoris உடன் ஒப்பிடும்போது Hyundai Creta பெட்ரோல் காரின் மைலேஜ் எவ்வளவு?",
+    opts: ["17.40 km/l", "27.97 km/l", "20.51 km/l", "19.89 km/l"],
+    ans: 0,
+    exp: [
+      "17.40 km/l — Hyundai Creta Petrol (Correct Answer)",
+      "27.97 km/l — Victoris Strong Hybrid",
+      "20.51 km/l — Maruti Ertiga Smart Hybrid",
+      "19.89 km/l — Maruti Brezza Smart Hybrid"
+    ],
+    special: ""
+  },
+  // --- Current Updates & Upcoming Launches (20%) ---
+  {
+    id: "u1",
+    cat: "Latest Update",
+    en: "Which powertrain option in the Maruti Suzuki Victoris offers zero boot space compromise with CNG?",
+    ta: "மாருதி சுஸுகி விக்டோரிஸ் காரில் பூட் ஸ்பேஸ் குறையாமல் வரும் S-CNG தொழில்நுட்பம் எது?",
+    opts: ["Underbody CNG", "Roof CNG", "Dual Petrol", "Manual CNG"],
+    ans: 0,
+    exp: [
+      "Underbody CNG — Victoris Factory S-CNG (Correct Answer)",
+      "Roof CNG — Not used in passenger SUVs",
+      "Dual Petrol — Not a CNG layout",
+      "Manual CNG — Not a tank placement type"
+    ],
+    special: "Underbody CNG tank placement gives Victoris S-CNG full usable luggage boot space!"
+  },
+  {
+    id: "u2",
+    cat: "Latest Update",
+    en: "Which Advanced Driver Assistance System level is offered in the flagship Maruti Suzuki Victoris?",
+    ta: "மாருதி சுஸுகி விக்டோரிஸ் ஃபிளாக்ஷிப் SUV காரில் உள்ள ADAS தரம் (Level) எது?",
+    opts: ["Level-2", "Level-1", "Level-3", "No ADAS"],
+    ans: 0,
+    exp: [
+      "Level-2 — Victoris ADAS Suite (Correct Answer)",
+      "Level-1 — Basic warning alerts only",
+      "Level-3 — Autonomous hands-off systems",
+      "No ADAS — Older SUV platforms"
+    ],
+    special: "Victoris features Level-2 ADAS with Adaptive Cruise Control, Lane Keep Assist & Blind Spot Monitor!"
+  },
+  {
+    id: "u3",
+    cat: "Latest Update",
+    en: "Which engine family powers the new-generation Swift and Dazzling New Dzire?",
+    ta: "புதிய Swift மற்றும் Dazzling New Dzire கார்களில் பயன்படுத்தப்படும் இன்ஜின் வகை எது?",
+    opts: ["Z12E", "K15C", "K10C", "K12N"],
+    ans: 0,
+    exp: [
+      "Z12E — New-Gen 1.2L Z-Series (Swift & Dzire) (Correct Answer)",
+      "K15C — 1.5L Smart Hybrid (Brezza / Ertiga)",
+      "K10C — 1.0L DualJet (Alto K10 / Celerio / Wagon-R)",
+      "K12N — 1.2L 4-Cylinder (Eeco)"
+    ],
+    special: ""
+  },
+  // --- Ganesh Cars Company Info (2%) ---
+  {
+    id: "g1",
+    cat: "Ganesh Cars",
+    en: "In which year was Ganesh Cars Private Limited established?",
+    ta: "கணேஷ் கார்ஸ் பிரைவேட் லிமிடெட் நிறுவனம் எந்த ஆண்டில் தொடங்கப்பட்டது?",
+    opts: ["1998", "2001", "1995", "2004"],
+    ans: 0,
+    exp: [
+      "1998 — Ganesh Cars Pvt Ltd (Since 1998) (Correct Answer)",
+      "2001 — Incorrect year",
+      "1995 — Incorrect year",
+      "2004 — Incorrect year"
+    ],
+    special: "Ganesh Cars celebrates 29 Years of Setting the Benchmark in Maruti Suzuki dealership excellence!"
+  }
+];
+
+const KC_STORAGE_KEY = "gc_knowledge_center_state_v1";
+let kcState = {
+  order: [],
+  cursor: 0,
+  answers: {},      // { qId: { status: 'right'|'wrong'|'skipped', picked: idx, overTime: bool } }
+  streak: 0,
+  coins: { platinum: 0, gold: 0, silver: 0 },
+  bookmarks: [],
+  score: 0
+};
+let kcTimerInterval = null;
+let kcTimeLeft = 45;
+let kcShowingSaved = false;
+
+function buildKcMixedOrder() {
+  const m = KC_QUESTION_BANK.filter(q => q.cat === "Maruti Arena").map(q => q.id);
+  const c = KC_QUESTION_BANK.filter(q => q.cat === "Comparison").map(q => q.id);
+  const u = KC_QUESTION_BANK.filter(q => q.cat === "Latest Update").map(q => q.id);
+  const g = KC_QUESTION_BANK.filter(q => q.cat === "Ganesh Cars").map(q => q.id);
+  const out = [];
+  let i = 0;
+  // Mixed rotation pattern so same category doesn't repeat consecutively
+  while (m.length || c.length || u.length || g.length) {
+    if (m.length) out.push(m.shift());
+    if (c.length) out.push(c.shift());
+    if (m.length) out.push(m.shift());
+    if (u.length) out.push(u.shift());
+    if (m.length && i % 2 === 0) out.push(m.shift());
+    if (g.length && i >= 2) out.push(g.shift());
+    i++;
+  }
+  return out;
+}
+
+function loadKcState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KC_STORAGE_KEY) || "null");
+    if (saved && Array.isArray(saved.order) && saved.order.length > 0) {
+      kcState = {
+        ...kcState,
+        ...saved,
+        coins: saved.coins || { platinum: 0, gold: 0, silver: 0 },
+        answers: saved.answers || {},
+        bookmarks: Array.isArray(saved.bookmarks) ? saved.bookmarks : []
+      };
+    } else {
+      kcState.order = buildKcMixedOrder();
+      saveKcState();
+    }
+  } catch (e) {
+    kcState.order = buildKcMixedOrder();
+  }
+}
+
+function saveKcState() {
+  try {
+    localStorage.setItem(KC_STORAGE_KEY, JSON.stringify(kcState));
+  } catch (e) {}
+}
+
+function initKnowledgeCenterView() {
+  loadKcState();
+  kcShowingSaved = false;
+  document.getElementById("kcSavedListWrap").classList.add("hidden");
+  document.getElementById("kcQuestionCard").classList.remove("hidden");
+  document.getElementById("kcNavButtons").classList.remove("hidden");
+
+  const activeUser = getActiveProfileUser();
+  const userNameEl = document.getElementById("kcActiveUserName");
+  if (userNameEl) userNameEl.textContent = activeUser.name || "Arena Executive";
+
+  updateKcDashboardUI();
+  renderKcCurrentQuestion();
+}
+
+function stopKcTimer() {
+  if (kcTimerInterval) {
+    clearInterval(kcTimerInterval);
+    kcTimerInterval = null;
+  }
+}
+
+function startKcTimer() {
+  stopKcTimer();
+  kcTimeLeft = 45;
+  updateKcTimerUI();
+  kcTimerInterval = setInterval(() => {
+    if (kcTimeLeft > 0) {
+      kcTimeLeft--;
+      updateKcTimerUI();
+      if (kcTimeLeft === 0) {
+        stopKcTimer();
+        handleKcTimeoutAutoSkip();
+      }
+    } else {
+      stopKcTimer();
+    }
+  }, 1000);
+}
+
+function handleKcTimeoutAutoSkip() {
+  const qId = kcState.order[kcState.cursor];
+  if (!qId) return;
+  const curRec = kcState.answers[qId];
+  if (curRec) return;
+
+  kcState.answers[qId] = {
+    status: "skipped",
+    picked: -1,
+    overTime: true
+  };
+  flushKcStreakCoins();
+  saveKcState();
+  updateKcDashboardUI();
+  renderKcCurrentQuestion();
+  showToast("⏱ Time Up! Marked as Skipped");
+}
+
+function updateKcTimerUI() {
+  const el = document.getElementById("kcTimerBadge");
+  if (!el) return;
+  el.textContent = `⏱ ${kcTimeLeft}s`;
+  if (kcTimeLeft === 0) {
+    el.className = "text-[10px] font-black bg-amber-100 text-amber-900 border border-amber-300 px-2 py-1 rounded-lg tabular-nums";
+  } else if (kcTimeLeft <= 10) {
+    el.className = "text-[10px] font-black bg-rose-100 text-rose-800 border border-rose-300 px-2 py-1 rounded-lg tabular-nums";
+  } else {
+    el.className = "text-[10px] font-black bg-blue-50 text-blue-900 border border-blue-200 px-2 py-1 rounded-lg tabular-nums";
+  }
+}
+
+// Greedy Breakdown when a streak ENDS (on Wrong or Skip): 10 -> Platinum, 5 -> Gold, 3 -> Silver
+function flushKcStreakCoins() {
+  let s = kcState.streak || 0;
+  if (s >= 3) {
+    const plat = Math.floor(s / 10);
+    s = s % 10;
+    const gold = Math.floor(s / 5);
+    s = s % 5;
+    const silver = Math.floor(s / 3);
+    kcState.coins.platinum += plat;
+    kcState.coins.gold += gold;
+    kcState.coins.silver += silver;
+    if (plat || gold || silver) {
+      const parts = [];
+      if (plat) parts.push(`+${plat} Platinum 💎`);
+      if (gold) parts.push(`+${gold} Gold 🥇`);
+      if (silver) parts.push(`+${silver} Silver 🥈`);
+      showToast(`Coins Earned: ${parts.join(", ")}`);
+    }
+  }
+  kcState.streak = 0;
+}
+
+function recalcKcScore() {
+  let score = 0;
+  Object.values(kcState.answers).forEach(a => {
+    if (a.status === "right") score += a.overTime ? 3 : 4;
+    else if (a.status === "wrong") score -= 1;
+    else if (a.status === "skipped") score -= 0.5;
+  });
+  kcState.score = Math.max(0, Math.round(score * 10) / 10);
+}
+
+function updateKcDashboardUI() {
+  recalcKcScore();
+  const vals = Object.values(kcState.answers);
+  const right = vals.filter(a => a.status === "right").length;
+  const wrong = vals.filter(a => a.status === "wrong").length;
+  const skipped = vals.filter(a => a.status === "skipped").length;
+  const attended = right + wrong;
+  const acc = attended > 0 ? Math.round((right / attended) * 100) : 0;
+
+  document.getElementById("kcScoreVal").textContent = kcState.score;
+  document.getElementById("kcAccVal").textContent = acc + "%";
+  document.getElementById("kcAttendedVal").textContent = attended;
+  document.getElementById("kcRightVal").textContent = right;
+  document.getElementById("kcWrongVal").textContent = wrong;
+  document.getElementById("kcSkippedVal").textContent = skipped;
+  document.getElementById("kcSavedCount").textContent = kcState.bookmarks.length;
+
+  document.getElementById("kcCoinPlatinum").textContent = kcState.coins.platinum;
+  document.getElementById("kcCoinGold").textContent = kcState.coins.gold;
+  document.getElementById("kcCoinSilver").textContent = kcState.coins.silver;
+
+  const stBadge = document.getElementById("kcStreakBadge");
+  const stNum = document.getElementById("kcStreakNum");
+  if (kcState.streak >= 3) {
+    stNum.textContent = kcState.streak;
+    stBadge.classList.remove("hidden");
+  } else {
+    stBadge.classList.add("hidden");
+  }
+}
+
+function getKcQuestionById(id) {
+  return KC_QUESTION_BANK.find(q => q.id === id) || KC_QUESTION_BANK[0];
+}
+
+function renderKcCurrentQuestion() {
+  const qId = kcState.order[kcState.cursor];
+  const q = getKcQuestionById(qId);
+  const ansRec = kcState.answers[q.id];
+
+  const catEl = document.getElementById("kcCatBadge");
+  if (catEl) catEl.textContent = q.cat;
+  document.getElementById("kcQuestionEn").textContent = q.en;
+  document.getElementById("kcQuestionTa").textContent = q.ta;
+
+  const isSaved = kcState.bookmarks.includes(q.id);
+  const bmBtn = document.getElementById("kcBookmarkBtn");
+  if (bmBtn) {
+    bmBtn.textContent = isSaved ? "★ Saved" : "☆ Save";
+    bmBtn.className = isSaved
+      ? "text-[10px] font-extrabold text-amber-800 bg-amber-100 border border-amber-400 px-2 py-0.5 rounded-lg transition"
+      : "text-[10px] font-extrabold text-slate-500 hover:text-amber-600 border border-slate-200 px-2 py-0.5 rounded-lg transition";
+  }
+
+  const labels = ["A", "B", "C", "D"];
+  const grid = document.getElementById("kcOptionsGrid");
+  const isLocked = Boolean(ansRec && (ansRec.status === "right" || ansRec.status === "wrong" || ansRec.status === "skipped"));
+
+  grid.innerHTML = q.opts.map((optText, idx) => {
+    let cls = "bg-slate-50 hover:bg-blue-50 border-slate-300 text-slate-900";
+    if (isLocked) {
+      if (idx === q.ans) {
+        cls = "bg-emerald-100 border-emerald-500 text-emerald-950";
+      } else if (idx === ansRec.picked && ansRec.status === "wrong") {
+        cls = "bg-rose-100 border-rose-400 text-rose-950";
+      } else {
+        cls = "bg-slate-50 border-slate-200 text-slate-400 opacity-75";
+      }
+    }
+    return `
+      <button
+        type="button"
+        id="kcOptBtn_${idx}"
+        ${isLocked ? "disabled" : ""}
+        onclick="selectKcOption(${idx}, event)"
+        class="border-2 rounded-xl p-3 text-center font-extrabold text-xs transition ${isLocked ? "cursor-not-allowed" : "active:scale-95"} ${cls}"
+      >
+        <span>${labels[idx]}. ${optText}</span>
+      </button>
+    `;
+  }).join("");
+
+  const expBox = document.getElementById("kcExplanationBox");
+  const expList = document.getElementById("kcExplanationList");
+  const spWrap = document.getElementById("kcSpecialHighlightWrap");
+  const spText = document.getElementById("kcSpecialHighlightText");
+
+  if (isLocked) {
+    stopKcTimer();
+    expList.innerHTML = q.exp.map(line => `<li>${line}</li>`).join("");
+    if (q.special && q.special.trim()) {
+      spText.textContent = q.special;
+      spWrap.classList.remove("hidden");
+    } else {
+      spWrap.classList.add("hidden");
+    }
+    expBox.classList.remove("hidden");
+  } else {
+    expBox.classList.add("hidden");
+    startKcTimer();
+  }
+
+  document.getElementById("kcPrevBtn").disabled = kcState.cursor <= 0;
+  document.getElementById("kcPrevBtn").classList.toggle("opacity-40", kcState.cursor <= 0);
+}
+
+function triggerKcStarBurst(btnEl, streakCount) {
+  if (!btnEl) return;
+  const rect = btnEl.getBoundingClientRect();
+  const baseX = rect.left + rect.width / 2;
+  const baseY = rect.top + rect.height / 2;
+  const count = Math.min(18, 7 + Math.floor(streakCount / 2) * 3);
+  const icons = ["✨", "⭐", "🌟", "✨"];
+
+  for (let i = 0; i < count; i++) {
+    const sp = document.createElement("span");
+    sp.className = "kc-star-particle";
+    sp.textContent = icons[i % icons.length];
+    const spreadX = (Math.random() - 0.5) * 140;
+    const midX = spreadX * 0.45;
+    sp.style.left = `${baseX + (Math.random() - 0.5) * 40}px`;
+    sp.style.top = `${baseY + (Math.random() - 0.5) * 16}px`;
+    sp.style.setProperty("--tx-mid", `${midX}px`);
+    sp.style.setProperty("--tx-end", `${spreadX}px`);
+    sp.style.animationDelay = `${Math.random() * 0.35}s`;
+    document.body.appendChild(sp);
+    setTimeout(() => sp.remove(), 3700);
+  }
+}
+
+function selectKcOption(optIdx) {
+  const qId = kcState.order[kcState.cursor];
+  const q = getKcQuestionById(qId);
+  const prevRec = kcState.answers[q.id];
+  if (prevRec && (prevRec.status === "right" || prevRec.status === "wrong" || prevRec.status === "skipped")) return;
+
+  stopKcTimer();
+  const isRight = optIdx === q.ans;
+  const overTime = kcTimeLeft === 0;
+
+  kcState.answers[q.id] = {
+    status: isRight ? "right" : "wrong",
+    picked: optIdx,
+    overTime: overTime
+  };
+
+  if (isRight) {
+    kcState.streak = (kcState.streak || 0) + 1;
+    saveKcState();
+    updateKcDashboardUI();
+    renderKcCurrentQuestion();
+    const btnEl = document.getElementById(`kcOptBtn_${optIdx}`);
+    triggerKcStarBurst(btnEl, kcState.streak);
+  } else {
+    flushKcStreakCoins();
+    saveKcState();
+    updateKcDashboardUI();
+    renderKcCurrentQuestion();
+  }
+}
+
+function kcNavigate(dir) {
+  const curId = kcState.order[kcState.cursor];
+  const curRec = kcState.answers[curId];
+
+  // Auto-Skip rule: viewing a question and leaving without answering counts as Skipped
+  if (!curRec) {
+    kcState.answers[curId] = { status: "skipped", picked: -1, overTime: false };
+    flushKcStreakCoins();
+  }
+
+  const nextCursor = kcState.cursor + dir;
+  if (nextCursor < 0) return;
+  if (nextCursor >= kcState.order.length) {
+    showToast("You have completed all available questions!");
+    saveKcState();
+    updateKcDashboardUI();
+    return;
+  }
+
+  kcState.cursor = nextCursor;
+  saveKcState();
+  updateKcDashboardUI();
+  renderKcCurrentQuestion();
+}
+
+function toggleKcBookmark() {
+  const qId = kcState.order[kcState.cursor];
+  const idx = kcState.bookmarks.indexOf(qId);
+  if (idx >= 0) {
+    kcState.bookmarks.splice(idx, 1);
+    showToast("Removed from Saved");
+  } else {
+    kcState.bookmarks.push(qId);
+    showToast("★ Saved for Quick Revision!");
+  }
+  saveKcState();
+  updateKcDashboardUI();
+  renderKcCurrentQuestion();
+}
+
+function toggleKcSavedView() {
+  kcShowingSaved = !kcShowingSaved;
+  document.getElementById("kcSavedListWrap").classList.toggle("hidden", !kcShowingSaved);
+  document.getElementById("kcQuestionCard").classList.toggle("hidden", kcShowingSaved);
+  document.getElementById("kcNavButtons").classList.toggle("hidden", kcShowingSaved);
+  if (kcShowingSaved) {
+    stopKcTimer();
+    const cont = document.getElementById("kcSavedItemsContainer");
+    if (kcState.bookmarks.length === 0) {
+      cont.innerHTML = `<p class="text-xs text-slate-500 text-center py-6 font-semibold">No saved questions yet. Tap ☆ Save on any question!</p>`;
+    } else {
+      cont.innerHTML = kcState.bookmarks.map(id => {
+        const q = getKcQuestionById(id);
+        return `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1">
+            <p class="text-xs font-black text-slate-900">${q.en}</p>
+            <p class="text-[11px] text-slate-500 tamil-text">${q.ta}</p>
+            <p class="text-xs font-extrabold text-emerald-700 pt-1">✓ ${q.opts[q.ans]}</p>
+            ${q.special ? `<p class="text-[10.5px] font-bold text-blue-900 bg-blue-50 border border-blue-200 rounded px-2 py-1 mt-1">★ ${q.special}</p>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+  } else {
+    renderKcCurrentQuestion();
+  }
 }
 </script>
 </body>
