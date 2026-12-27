@@ -526,9 +526,12 @@
     <!-- ==================== MODULE 1: ROUGH QUOTATION ==================== -->
     <section id="view-rough" class="hidden space-y-3">
       <div class="bg-white rounded-2xl p-3.5 card-shadow border border-slate-200 space-y-3">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-          <h2 class="text-sm font-black text-blue-950">1. Rough Quotation</h2>
-          <span class="text-[10px] font-bold bg-blue-50 text-blue-800 px-2 py-0.5 rounded">Clean Quote</span>
+        <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
+          <h2 class="text-sm font-black text-blue-950 truncate">1. Rough Quotation</h2>
+          <div class="text-right leading-tight shrink-0 bg-blue-50 text-blue-900 border border-blue-200 px-2 py-0.5 rounded">
+            <div class="text-[8.5px] font-bold uppercase tracking-wide text-blue-700">Price Last Update</div>
+            <div class="text-[9.5px] font-black text-blue-950" id="rqPriceLastUpdateVal">-</div>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 gap-2.5 text-xs">
@@ -619,9 +622,12 @@
     <!-- ==================== MODULE 2: PROFORMA INVOICE ==================== -->
     <section id="view-proforma" class="hidden space-y-3">
       <div class="bg-white rounded-2xl p-3.5 card-shadow border border-slate-200 space-y-3">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-          <h2 class="text-sm font-black text-blue-950">2. Official Proforma Invoice</h2>
-          <span class="text-[10px] font-bold bg-indigo-50 text-indigo-800 px-2 py-0.5 rounded">Stamp &amp; PNB Bank</span>
+        <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
+          <h2 class="text-sm font-black text-blue-950 truncate">2. Official Proforma Invoice</h2>
+          <div class="text-right leading-tight shrink-0 bg-indigo-50 text-indigo-900 border border-indigo-200 px-2 py-0.5 rounded">
+            <div class="text-[8.5px] font-bold uppercase tracking-wide text-indigo-700">Price Last Update</div>
+            <div class="text-[9.5px] font-black text-indigo-950" id="piPriceLastUpdateVal">-</div>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 gap-2.5 text-xs">
@@ -1573,6 +1579,7 @@
     let customerHistory = JSON.parse(localStorage.getItem("gc_customer_history") || "[]");
     let customBrochureLinks = JSON.parse(localStorage.getItem("gc_custom_brochure_links") || "{}");
     let lastStockUpdatedTimestamp = localStorage.getItem("gc_stock_last_updated") || "";
+    let lastPriceUpdatedDate = localStorage.getItem("gc_price_last_updated") || "";
     let pendingDeleteIndex = null;
     let profileLongPressTimer = null;
 
@@ -1592,8 +1599,9 @@
 
     // ==================== GOOGLE SHEET LIVE CSV URLs ====================
     const SHEET_ID = "19ibiJP7vS4WEs4flZ5hAuhNn8RrtOKNU2tkd5tPchjQ";
+    const STOCK_GID = "1371000695";
     const PRICE_LIST_CSV_URL = localStorage.getItem("gc_price_csv_url") || `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=PRICE%20LIST`;
-    const STOCK_CSV_URL = localStorage.getItem("gc_stock_csv_url") || `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=STOCK`;
+    const STOCK_CSV_URL = localStorage.getItem("gc_stock_csv_url") || `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${STOCK_GID}`;
     const DISPATCH_CSV_URL = localStorage.getItem("gc_dispatch_csv_url") || `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=DISPATCH`;
     const GCPL_YARD_CSV_URL = localStorage.getItem("gc_yard_csv_url") || `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=GCPL%20YARD`;
     const MODEL_COLOUR_CSV_URL = localStorage.getItem("gc_mc_csv_url") || `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=MODEL%20COLOUR`;
@@ -2226,6 +2234,14 @@
       `).join("");
     }
 
+    function updatePriceLastUpdatedBadges() {
+      const textVal = lastPriceUpdatedDate || "-";
+      const rqEl = document.getElementById("rqPriceLastUpdateVal");
+      const piEl = document.getElementById("piPriceLastUpdateVal");
+      if (rqEl) rqEl.textContent = textVal;
+      if (piEl) piEl.textContent = textVal;
+    }
+
     function updateStockLastUpdatedBadge() {
       const el = document.getElementById("stkLastUpdateText");
       if (!el) return;
@@ -2244,6 +2260,7 @@
         loadExecProfileUI();
         updateHistoryBadge();
         updateStockLastUpdatedBadge();
+        updatePriceLastUpdatedBadges();
         updateVsLastUpdateBadge();
         if (priceListData.length > 0) populateModelDropdowns();
         populateKnowledgeModules();
@@ -2631,6 +2648,13 @@ async function syncGoogleSheet(manual = false) {
       const pText = await priceRes.text();
       const pRows = parseCSV(pText);
       if (pRows.length >= 2) {
+        // Read Price Last Update Date from cell O2 (Row 1, Column 14) - O1 is Heading
+        const o2Val = (pRows[1] && pRows[1][14] !== undefined) ? String(pRows[1][14]).trim() : "";
+        if (o2Val) {
+          lastPriceUpdatedDate = o2Val;
+          localStorage.setItem("gc_price_last_updated", o2Val);
+          updatePriceLastUpdatedBadges();
+        }
         let hIdx = 0;
         for (let i = 0; i < Math.min(pRows.length, 10); i++) {
           const lower = pRows[i].map(h => h.trim().toLowerCase());
@@ -2700,22 +2724,16 @@ async function syncGoogleSheet(manual = false) {
 
     if (stockRes.ok) {
       let sRows = [];
-      try {
-        // Priority 1: Use export?format=csv endpoint so Google Sheets returns ALL cell types (Numeric, Alphanumeric, Alphabetic) as exact text
-        const exportUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&sheet=STOCK`;
-        const eRes = await fetch(exportUrl, { cache: "no-store" });
-        if (eRes.ok) {
-          const eText = await eRes.text();
-          if (eText && !eText.trim().startsWith("<!DOCTYPE") && !eText.trim().startsWith("<html")) {
-            sRows = parseCSV(eText);
-          }
-        }
-      } catch (e) {}
+      // Priority 1: Direct CSV export using exact STOCK tab gid (preserves Numeric, Alphanumeric, and Alphabetic values exactly as shown in Google Sheet)
+      const sText = await stockRes.text();
+      if (sText && !sText.trim().startsWith("<!DOCTYPE") && !sText.trim().startsWith("<html")) {
+        sRows = parseCSV(sText);
+      }
 
-      // Priority 2: Use tqx=out:json and read formatted value (.f) to preserve mixed Numeric/Alphanumeric/Alphabetic columns
+      // Priority 2: Fallback to tqx=out:json with exact sheet name
       if (sRows.length < 2) {
         try {
-          const jUrl = STOCK_CSV_URL.replace("tqx=out:csv", "tqx=out:json");
+          const jUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=STOCK`;
           const jRes = await fetch(jUrl, { cache: "no-store" });
           if (jRes.ok) {
             const jText = await jRes.text();
@@ -2742,7 +2760,7 @@ async function syncGoogleSheet(manual = false) {
       // Priority 3: Fallback to tqx=out:html parser
       if (sRows.length < 2) {
         try {
-          const hUrl = STOCK_CSV_URL.replace("tqx=out:csv", "tqx=out:html");
+          const hUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:html&sheet=STOCK`;
           const hRes = await fetch(hUrl, { cache: "no-store" });
           if (hRes.ok) {
             const hText = await hRes.text();
@@ -2755,12 +2773,6 @@ async function syncGoogleSheet(manual = false) {
             });
           }
         } catch (e) {}
-      }
-
-      // Priority 4: Final fallback to default gviz CSV response
-      if (sRows.length < 2) {
-        const sText = await stockRes.text();
-        sRows = parseCSV(sText);
       }
       if (sRows.length >= 2) {
         let shIdx = 0;
