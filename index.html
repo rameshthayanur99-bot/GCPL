@@ -433,14 +433,14 @@
             </div>
           </div>
 
-          <!-- 4th Input: Branch Location & Conditional Branch Address -->
+          <!-- Branch Location & Conditional Branch Address -->
           <div class="rounded-xl p-2 border border-blue-200 bg-blue-50/60 space-y-2">
             <div>
-              <label class="block text-[10px] font-bold text-blue-950 mb-0.5">Branch Location</label>
+              <label class="block text-[9.5px] font-bold text-blue-950 mb-0.5">Branch Location</label>
               <input type="text" id="profBranchLocation" oninput="saveExecProfile()" placeholder="Vellore" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-white focus:outline-none focus:border-blue-700" />
             </div>
             <div id="profBranchAddressWrap" class="hidden">
-              <label class="block text-[10px] font-bold text-blue-950 mb-0.5">Branch Address</label>
+              <label class="block text-[9.5px] font-bold text-blue-950 mb-0.5">Branch Address</label>
               <textarea id="profBranchAddress" rows="2" oninput="autoExpandTextarea(this); saveExecProfile()" placeholder="Enter full branch address for Proforma Invoice" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700 resize-none leading-snug"></textarea>
             </div>
           </div>
@@ -584,23 +584,19 @@
             </div>
             <div class="pt-0.5 space-y-0.5">
               <p class="font-bold text-slate-700">Model: <span class="font-black text-slate-950" id="rqOutModel"></span></p>
-              <p class="font-bold text-slate-700 break-words leading-snug">Variant: <span class="font-black text-slate-950" id="rqOutVariant"></span></p>
+              <p class="font-bold text-slate-700">Variant: <span class="font-black text-slate-950" id="rqOutVariant"></span></p>
             </div>
           </div>
 
-          <table class="w-full border-collapse text-[11.5px]">
+          <table class="w-full border-collapse text-[11px] mb-2">
             <thead>
               <tr class="bg-slate-800 text-white">
-                <th class="text-left py-2 px-2.5 border border-slate-800 font-bold" style="vertical-align:middle;">Particulars</th>
-                <th class="text-center py-2 px-2.5 border border-slate-800 font-bold w-32" style="vertical-align:middle;">Amount (₹)</th>
+                <th class="border border-slate-800 px-2.5 py-1.5 text-left font-bold">Particulars</th>
+                <th class="border border-slate-800 px-2.5 py-1.5 text-right font-bold">Amount</th>
               </tr>
             </thead>
             <tbody id="rqOutTableBody"></tbody>
           </table>
-
-          <div class="mt-2.5 text-[9.5px] text-slate-500">
-            <span>* Prices &amp; statutory taxes prevailing at the time of delivery will apply.</span>
-          </div>
         </div>
 
         <div class="grid grid-cols-3 gap-1.5">
@@ -1062,18 +1058,22 @@
           <button onclick="syncGoogleSheet(true)" class="text-[10px] font-extrabold bg-blue-900 hover:bg-blue-800 text-white px-2.5 py-1.5 rounded-lg shadow-sm shrink-0">↻ Refresh</button>
         </div>
 
-        <div class="grid grid-cols-3 gap-1.5 text-center">
-          <div class="bg-blue-50 border border-blue-200 rounded-lg py-1 px-2 flex items-center justify-between">
-            <span class="text-[9.5px] font-bold text-blue-800">Total</span>
-            <span class="text-xs font-black text-blue-950" id="stkTotalCount">0</span>
+        <div class="grid grid-cols-4 gap-1 text-center">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg py-1 px-1.5 flex items-center justify-between">
+            <span class="text-[9px] font-bold text-blue-800">Total</span>
+            <span class="text-[11px] font-black text-blue-950" id="stkTotalCount">0</span>
           </div>
-          <div class="bg-emerald-50 border border-emerald-200 rounded-lg py-1 px-2 flex items-center justify-between">
-            <span class="text-[9.5px] font-bold text-emerald-800">OK</span>
-            <span class="text-xs font-black text-emerald-950" id="stkOkCount">0</span>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-lg py-1 px-1.5 flex items-center justify-between">
+            <span class="text-[9px] font-bold text-emerald-800">OK</span>
+            <span class="text-[11px] font-black text-emerald-950" id="stkOkCount">0</span>
           </div>
-          <div class="bg-amber-50 border border-amber-200 rounded-lg py-1 px-2 flex items-center justify-between">
-            <span class="text-[9.5px] font-bold text-amber-800">Transit</span>
-            <span class="text-xs font-black text-amber-950" id="stkTransitCount">0</span>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg py-1 px-1.5 flex items-center justify-between">
+            <span class="text-[9px] font-bold text-amber-800">Transit</span>
+            <span class="text-[11px] font-black text-amber-950" id="stkTransitCount">0</span>
+          </div>
+          <div class="bg-purple-50 border border-purple-200 rounded-lg py-1 px-1.5 flex items-center justify-between">
+            <span class="text-[9px] font-bold text-purple-800">IBND</span>
+            <span class="text-[11px] font-black text-purple-950" id="stkIbndCount">0</span>
           </div>
         </div>
 
@@ -1407,6 +1407,9 @@
             <button onclick="toggleKcBookmark()" id="kcBookmarkBtn" class="text-[10px] font-extrabold text-slate-500 hover:text-amber-600 border border-slate-200 px-2 py-0.5 rounded-lg transition">
               ☆ Save
             </button>
+            <button onclick="openKcRulesModal()" id="kcRulesBtn" class="text-[10px] font-extrabold text-blue-900 bg-blue-50 hover:bg-blue-100 border border-blue-300 px-2 py-0.5 rounded-lg transition">
+              ℹ️ Rules
+            </button>
           </div>
           <span id="kcStreakBadge" class="hidden text-[10px] font-black bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded-full shrink-0">
             🔥 <span id="kcStreakNum">0</span> Streak!
@@ -1509,1617 +1512,747 @@
     </div>
   </div>
 
-<script>
-// ==================== GOOGLE SHEET LIVE ENDPOINTS ====================
-const SHEET_ID = "19ibiJP7vS4WEs4flZ5hAuhNn8RrtOKNU2tkd5tPchjQ";
-const PRICE_LIST_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=PRIC%20LIST`;
-const STOCK_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=STOCK`;
-const DISPATCH_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Dispatch`;
-const GCPL_YARD_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=GCPL%20Yard`;
-const MODEL_COLOUR_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=MODEL%20COLOUR`;
-// ==================== FALLBACK PRICE LIST ====================
-const FALLBACK_PRICE_LIST = [
-  { model: "ALTO K10", variant: "ALTO K10 STD 1L 5MT", colorType: "(M)", exShowroom: 369853, insurance: 17371, roadTax: 44402, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15396, msp: 7669, sosKit: 0, autoCard: 885 },
-  { model: "ALTO K10", variant: "ALTO K10 LXI 1L 5MT", colorType: "(M)", exShowroom: 399852, insurance: 18731, roadTax: 48002, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15396, msp: 8259, sosKit: 0, autoCard: 885 },
-  { model: "ALTO K10", variant: "ALTO K10 VXI 1L 5MT", colorType: "(M)", exShowroom: 452353, insurance: 22000, roadTax: 54302, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15396, msp: 9439, sosKit: 0, autoCard: 885 },
-  { model: "ALTO K10", variant: "ALTO K10 VXI+ 1L 5MT", colorType: "(M)", exShowroom: 499852, insurance: 23000, roadTax: 60002, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15396, msp: 10393, sosKit: 0, autoCard: 885 },
-  { model: "ALTO K10", variant: "ALTO K10 VXI 1L AGS", colorType: "(M)", exShowroom: 497353, insurance: 20916, roadTax: 59702, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15396, msp: 10393, sosKit: 0, autoCard: 885 },
-  { model: "ALTO K10", variant: "ALTO K10 VXI+ 1L AGS", colorType: "(M)", exShowroom: 544853, insurance: 21934, roadTax: 70851, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15396, msp: 11327, sosKit: 0, autoCard: 885 },
-  { model: "ALTO K10", variant: "ALTO K10 LXI CNG 1L 5MT", colorType: "(M)", exShowroom: 484353, insurance: 23651, roadTax: 58142, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15396, msp: 10029, sosKit: 0, autoCard: 885 },
-  { model: "ALTO K10", variant: "ALTO K10 VXI CNG 1L 5MT", colorType: "(M)", exShowroom: 534352, insurance: 22669, roadTax: 69486, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15396, msp: 11091, sosKit: 0, autoCard: 885 },
-  { model: "S-PRESSO", variant: "S-PRESSO STD 1L ISS 5MT", colorType: "(M)", exShowroom: 349853, insurance: 17963, roadTax: 42002, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16200, msp: 7315, sosKit: 0, autoCard: 885 },
-  { model: "S-PRESSO", variant: "S-PRESSO LXI 1L ISS 5MT", colorType: "(M)", exShowroom: 387352, insurance: 19673, roadTax: 46502, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16200, msp: 8023, sosKit: 0, autoCard: 885 },
-  { model: "S-PRESSO", variant: "S-PRESSO VXI 1L ISS 5MT", colorType: "(M)", exShowroom: 437353, insurance: 21592, roadTax: 52502, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16200, msp: 9085, sosKit: 0, autoCard: 885 },
-  { model: "S-PRESSO", variant: "S-PRESSO VXI+ 1L ISS 5MT", colorType: "(M)", exShowroom: 487353, insurance: 22611, roadTax: 58502, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16200, msp: 10147, sosKit: 0, autoCard: 885 },
-  { model: "S-PRESSO", variant: "S-PRESSO VXI 1L ISS AGS", colorType: "(M)", exShowroom: 482352, insurance: 23508, roadTax: 57902, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16200, msp: 10029, sosKit: 0, autoCard: 885 },
-  { model: "S-PRESSO", variant: "S-PRESSO VXI+ 1L ISS AGS", colorType: "(M)", exShowroom: 532352, insurance: 25527, roadTax: 69226, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16200, msp: 11091, sosKit: 0, autoCard: 885 },
-  { model: "S-PRESSO", variant: "S-PRESSO LXI CNG 1L 5MT", colorType: "(M)", exShowroom: 469352, insurance: 21244, roadTax: 56342, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16200, msp: 9793, sosKit: 0, autoCard: 885 },
-  { model: "S-PRESSO", variant: "S-PRESSO VXI CNG 1L 5MT", colorType: "(M)", exShowroom: 519352, insurance: 22252, roadTax: 67536, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16200, msp: 10737, sosKit: 0, autoCard: 885 },
-  { model: "CELERIO", variant: "CELERIO LXI 1L ISS 5MT", colorType: "(M)", exShowroom: 469852, insurance: 21406, roadTax: 56402, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15375, msp: 9793, sosKit: 0, autoCard: 885 },
-  { model: "CELERIO", variant: "CELERIO VXI 1L ISS 5MT", colorType: "(M)", exShowroom: 518353, insurance: 22343, roadTax: 67406, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15375, msp: 10737, sosKit: 0, autoCard: 885 },
-  { model: "CELERIO", variant: "CELERIO ZXI 1L ISS 5MT", colorType: "(M)", exShowroom: 573353, insurance: 23464, roadTax: 74556, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15375, msp: 11917, sosKit: 0, autoCard: 885 },
-  { model: "CELERIO", variant: "CELERIO ZXI+ 1L ISS 5MT", colorType: "(M)", exShowroom: 630352, insurance: 24625, roadTax: 81966, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15375, msp: 13097, sosKit: 0, autoCard: 885 },
-  { model: "CELERIO", variant: "CELERIO VXI 1L ISS AGS", colorType: "(M)", exShowroom: 563352, insurance: 23260, roadTax: 73256, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15375, msp: 11681, sosKit: 0, autoCard: 885 },
-  { model: "CELERIO", variant: "CELERIO ZXI 1L ISS AGS", colorType: "(M)", exShowroom: 618353, insurance: 24380, roadTax: 80406, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15375, msp: 12861, sosKit: 0, autoCard: 885 },
-  { model: "CELERIO", variant: "CELERIO ZXI+ 1L ISS AGS", colorType: "(M)", exShowroom: 675353, insurance: 25541, roadTax: 87816, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15375, msp: 14041, sosKit: 0, autoCard: 885 },
-  { model: "CELERIO", variant: "CELERIO VXI CNG 1L 5MT", colorType: "(M)", exShowroom: 597853, insurance: 24014, roadTax: 77741, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 15375, msp: 12389, sosKit: 0, autoCard: 885 },
-  { model: "WAGON-R", variant: "WAGON R LXI 1L ISS 5MT", colorType: "(M)", exShowroom: 498853, insurance: 29858, roadTax: 64871, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16600, msp: 10383, sosKit: 0, autoCard: 885 },
-  { model: "WAGON-R", variant: "WAGON R VXI 1L ISS 5MT", colorType: "(M)", exShowroom: 556852, insurance: 31937, roadTax: 72411, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16600, msp: 11563, sosKit: 0, autoCard: 885 },
-  { model: "WAGON-R", variant: "WAGON R ZXI 1.2L ISS 5MT", colorType: "(M)", exShowroom: 599852, insurance: 32833, roadTax: 78001, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16600, msp: 12389, sosKit: 0, autoCard: 885 },
-  { model: "WAGON-R", variant: "WAGON R ZXI+ 1.2L ISS 5MT", colorType: "(M)", exShowroom: 643853, insurance: 33709, roadTax: 83721, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16600, msp: 13569, sosKit: 0, autoCard: 885 },
-  { model: "WAGON-R", variant: "WAGON R VXI 1L ISS AGS", colorType: "(M)", exShowroom: 601852, insurance: 32875, roadTax: 78261, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16600, msp: 12389, sosKit: 0, autoCard: 885 },
-  { model: "WAGON-R", variant: "WAGON R ZXI+ 1.2L ISS AGS", colorType: "(M)", exShowroom: 688853, insurance: 34630, roadTax: 89571, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16600, msp: 14513, sosKit: 0, autoCard: 885 },
-  { model: "WAGON-R", variant: "WAGON R VXI CNG 1L 5MT", colorType: "(M)", exShowroom: 641853, insurance: 33668, roadTax: 83461, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 16600, msp: 13333, sosKit: 0, autoCard: 885 },
-  { model: "SWIFT", variant: "ALL NEW SWIFT LXI 1.2L 5MT", colorType: "(M)", exShowroom: 649000, insurance: 34200, roadTax: 84390, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 18500, msp: 13569, sosKit: 0, autoCard: 885 },
-  { model: "SWIFT", variant: "ALL NEW SWIFT VXI 1.2L 5MT", colorType: "(M)", exShowroom: 729500, insurance: 36100, roadTax: 94855, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 18500, msp: 15221, sosKit: 0, autoCard: 885 },
-  { model: "SWIFT", variant: "ALL NEW SWIFT ZXI 1.2L 5MT", colorType: "(M)", exShowroom: 829500, insurance: 38900, roadTax: 107855, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 18500, msp: 17345, sosKit: 0, autoCard: 885 },
-  { model: "SWIFT", variant: "ALL NEW SWIFT ZXI+ 1.2L 5MT", colorType: "(M)", exShowroom: 899500, insurance: 41200, roadTax: 116955, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 18500, msp: 18761, sosKit: 0, autoCard: 885 },
-  { model: "DAZZLING NEW DZIRE", variant: "MARUTI DZIRE LXI ISS 1.2L 5MT", colorType: "(M)", exShowroom: 679000, insurance: 35400, roadTax: 88290, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 19200, msp: 14159, sosKit: 0, autoCard: 885 },
-  { model: "DAZZLING NEW DZIRE", variant: "MARUTI DZIRE VXI ISS 1.2L 5MT", colorType: "(M)", exShowroom: 779000, insurance: 37900, roadTax: 101290, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 19200, msp: 16283, sosKit: 0, autoCard: 885 },
-  { model: "DAZZLING NEW DZIRE", variant: "MARUTI DZIRE ZXI ISS 1.2L 5MT", colorType: "(M)", exShowroom: 889000, insurance: 40800, roadTax: 115590, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 19200, msp: 18525, sosKit: 0, autoCard: 885 },
-  { model: "DAZZLING NEW DZIRE", variant: "MARUTI DZIRE ZXI+ ISS 1.2L AGS", colorType: "(M)", exShowroom: 1014000, insurance: 44500, roadTax: 182540, safetyRegn: 3050, tcs: 10140, fastag: 700, accessories: 19200, msp: 21121, sosKit: 0, autoCard: 885 },
-  { model: "BREZZA", variant: "BREZZA LXI 1.5L 5MT", colorType: "(M)", exShowroom: 834000, insurance: 39500, roadTax: 108440, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 21500, msp: 17463, sosKit: 0, autoCard: 885 },
-  { model: "BREZZA", variant: "BREZZA VXI 1.5L 5MT", colorType: "(M)", exShowroom: 969500, insurance: 43200, roadTax: 126055, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 21500, msp: 20295, sosKit: 0, autoCard: 885 },
-  { model: "BREZZA", variant: "BREZZA ZXI 1.5L 5MT", colorType: "(M)", exShowroom: 1114500, insurance: 47800, roadTax: 200630, safetyRegn: 3050, tcs: 11145, fastag: 700, accessories: 21500, msp: 23363, sosKit: 0, autoCard: 885 },
-  { model: "ERTIGA", variant: "ERTIGA LXI (O) 1.5L 5MT", colorType: "(M)", exShowroom: 869000, insurance: 40900, roadTax: 112990, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 22800, msp: 18171, sosKit: 0, autoCard: 885 },
-  { model: "ERTIGA", variant: "ERTIGA VXI (O) 1.5L 5MT", colorType: "(M)", exShowroom: 983000, insurance: 44100, roadTax: 127810, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 22800, msp: 20531, sosKit: 0, autoCard: 885 },
-  { model: "ERTIGA", variant: "ERTIGA ZXI (O) 1.5L 5MT", colorType: "(M)", exShowroom: 1093000, insurance: 47500, roadTax: 196760, safetyRegn: 3050, tcs: 10930, fastag: 700, accessories: 22800, msp: 22891, sosKit: 0, autoCard: 885 },
-  { model: "EECO", variant: "EECO 5 STR STD 1.2L", colorType: "(M)", exShowroom: 532000, insurance: 28900, roadTax: 69180, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 14500, msp: 11091, sosKit: 0, autoCard: 885 },
-  { model: "EECO", variant: "EECO 5 STR AC CNG 1.2L", colorType: "(M)", exShowroom: 658000, insurance: 32400, roadTax: 85560, safetyRegn: 3050, tcs: 0, fastag: 700, accessories: 14500, msp: 13805, sosKit: 0, autoCard: 885 }
-];
+  <!-- Knowledge Center Rules Modal (Large View, No Auto-Close) -->
+  <div id="kcRulesModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
+    <div class="bg-white rounded-2xl w-[95%] max-w-md max-h-[88vh] flex flex-col shadow-2xl border-2 border-blue-900 overflow-hidden">
+      <!-- Header -->
+      <div class="navy-grad text-white px-4 py-3 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-sm font-black tracking-wide">ℹ️ விதிமுறைகள் (Rules)</h3>
+          <p class="text-[10px] text-amber-300 font-semibold">Knowledge Center — பயனர் வழிகாட்டி</p>
+        </div>
+        <button type="button" onclick="closeKcRulesModal()" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-white font-black text-sm flex items-center justify-center">✕</button>
+      </div>
+      <!-- Body (Tamil Rules Only - No Backend Settings) -->
+      <div class="p-4 overflow-y-auto space-y-3 text-xs tamil-text text-slate-800">
+        <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3 space-y-1">
+          <p class="font-black text-blue-950">1. மதிப்பெண் கணக்கீடு (Scoring)</p>
+          <p class="font-semibold">• சரியான பதில்: <b class="text-emerald-700">+4 மதிப்பெண்கள்</b></p>
+          <p class="font-semibold">• தவறான பதில்: <b class="text-rose-700">-1 மதிப்பெண்</b></p>
+          <p class="font-semibold">• தவிர்த்தால் / நேரம் முடிந்தால் (Skip): <b class="text-amber-700">-0.5 மதிப்பெண்</b></p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1">
+          <p class="font-black text-slate-900">2. நேரக் கட்டுப்பாடு (Timer)</p>
+          <p class="font-semibold">• ஒவ்வொரு கேள்விக்கும் <b>45 வினாடிகள்</b> வழங்கப்படும்.</p>
+          <p class="font-semibold">• நேரத்திற்குள் பதில் அளிக்காவிட்டால் அந்தக் கேள்வி தானாகவே <b>Skipped (-0.5)</b> எனக் கணக்கிடப்பட்டு, சரியான பதிலும் விளக்கமும் காட்டப்படும்.</p>
+        </div>
+        <div class="bg-amber-50/80 border border-amber-300 rounded-xl p-3 space-y-1">
+          <p class="font-black text-amber-950">3. காயின்கள் &amp; ஸ்ட்ரீக் (Coins &amp; Streak)</p>
+          <p class="font-semibold">தொடர்ந்து (Streak) சரியான பதில்கள் அளிக்கும்போது காயின்கள் சேரும்:</p>
+          <p class="font-semibold">• தொடர்ந்து <b>3</b> சரி = 🥈 <b>1 Silver Coin</b></p>
+          <p class="font-semibold">• தொடர்ந்து <b>5</b> சரி = 🥇 <b>1 Gold Coin</b></p>
+          <p class="font-semibold">• தொடர்ந்து <b>10</b> சரி = 💎 <b>1 Platinum Coin</b></p>
+          <p class="text-[10.5px] text-amber-900 pt-0.5">(தவறான பதில் அளித்தாலோ அல்லது Skip செய்தாலோ, அதுவரை சேர்த்த தொடர் எண்ணிக்கைக்குரிய காயின்கள் உங்கள் கணக்கில் சேர்க்கப்படும்.)</p>
+        </div>
+        <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 space-y-1">
+          <p class="font-black text-emerald-950">4. விளக்கம் &amp; ஸ்பெஷல் ஹைலைட்</p>
+          <p class="font-semibold">• ஒவ்வொரு பதிலுக்குப் பிறகும் கீழே தெளிவான <b>விளக்கம் (Explanation)</b> வரும்.</p>
+          <p class="font-semibold">• காரின் மிக முக்கியமான தனித்துவமான அம்சங்களுக்கு மட்டும் கீழே <b>★ Special Highlight</b> குறிப்பு காட்டப்படும்.</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1">
+          <p class="font-black text-slate-900">5. Save (Bookmark) வசதி</p>
+          <p class="font-semibold">• முக்கியமான கேள்விகளை மீண்டும் படித்துப் பார்க்க <b>☆ Save</b> பட்டனை அழுத்திச் சேமித்து வைத்துக்கொள்ளலாம்.</p>
+        </div>
+        <p class="text-[10.5px] font-bold text-center text-slate-500 pt-1">
+          குறிப்பு: ஒரு அமர்வுக்கு (Session) 2 முறை மட்டுமே இந்த Rules பக்கத்தைப் பார்க்க முடியும்.
+        </p>
+      </div>
+      <!-- Footer -->
+      <div class="p-3 border-t border-slate-200 bg-slate-50 shrink-0">
+        <button type="button" onclick="closeKcRulesModal()" class="w-full navy-grad text-white font-extrabold text-xs py-2.5 rounded-xl shadow">
+          OK, புரிந்தது
+        </button>
+      </div>
+    </div>
+  </div>
 
-// ==================== FALLBACK STOCK DATA ====================
-const FALLBACK_STOCK = [
-  { MODEL: "Dazzling New Dzire", VARIANT: "MARUTI DZIRE ZXI+ ISS 1.2L AGS", COLOR: "MET.MAGMA GRAY", "Chassis No": "661953", Display: "No", "Veh. Status": "Transit", Ageing: "1" },
-  { MODEL: "Dazzling New Dzire", VARIANT: "MARUTI DZIRE ZXI+ ISS 1.2L AGS", COLOR: "PEARL ARCTIC WHITE", "Chassis No": "656928", Display: "No", "Veh. Status": "Transit", Ageing: "1" },
-  { MODEL: "Dazzling New Dzire", VARIANT: "MARUTI DZIRE LXI ISS 1.2L 5MT", COLOR: "MET.MAGMA GRAY", "Chassis No": "655233", Display: "No", "Veh. Status": "OK", Ageing: "5" },
-  { MODEL: "Dazzling New Dzire", VARIANT: "MARUTI DZIRE LXI ISS 1.2L 5MT", COLOR: "ALLURING BLUE", "Chassis No": "661361", Display: "No", "Veh. Status": "Transit", Ageing: "1" },
-  { MODEL: "Dazzling New Dzire", VARIANT: "MARUTI DZIRE VXI ISS 1.2L 5MT", COLOR: "PEARL ARCTIC WHITE", "Chassis No": "599263", Display: "Yes", "Veh. Status": "OK", Ageing: "71" },
-  { MODEL: "Dazzling New Dzire", VARIANT: "MARUTI DZIRE VXI ISS 1.2L 5MT", COLOR: "MET.MAGMA GRAY", "Chassis No": "648100", Display: "No", "Veh. Status": "OK", Ageing: "17" },
-  { MODEL: "Dazzling New Dzire", VARIANT: "MARUTI DZIRE ZXI ISS 1.2L 5MT", COLOR: "PEARL ARCTIC WHITE", "Chassis No": "658174", Display: "Yes", "Veh. Status": "OK", Ageing: "5" },
-  { MODEL: "TOUR S", VARIANT: "MARUTI TOUR S ISS CNG 1.2L 5MT", COLOR: "PEARL ARCTIC WHITE", "Chassis No": "657206", Display: "No", "Veh. Status": "Transit", Ageing: "7" }
-];
+  <script>
+    // ==================== GLOBAL STATE & CONSTANTS ====================
+    let priceListData = JSON.parse(localStorage.getItem("gc_cached_price_list") || "[]");
+    let stockData = JSON.parse(localStorage.getItem("gc_cached_stock") || "[]");
+    let customerHistory = JSON.parse(localStorage.getItem("gc_customer_history") || "[]");
+    let customBrochureLinks = JSON.parse(localStorage.getItem("gc_custom_brochure_links") || "{}");
+    let lastStockUpdatedTimestamp = localStorage.getItem("gc_stock_last_updated") || "";
+    let pendingDeleteIndex = null;
+    let profileLongPressTimer = null;
 
-// ==================== MODEL SPECS, USPs & E-BROCHURE DATA ====================
-const CAR_KNOWLEDGE = {
-  "DAZZLING NEW DZIRE": {
-    tagline: "5-Star Safety • Best-in-Class 25.71 km/l Mileage",
-    sub: "1.2L Z-Series 3-Cyl Engine | 5-Star GNCAP Safety | Electric Sunroof",
-    specs: [
-      { label: "Engine", val: "1.2L Z12E Petrol / S-CNG" },
-      { label: "Mileage", val: "24.79 – 25.71 km/l | 33.73 km/kg CNG" },
-      { label: "Safety", val: "6 Airbags Std, ESP, Hill Hold, 5-Star" },
-      { label: "Boot & Comfort", val: "382L Boot, 9\" SmartPlay Pro+, 360 Cam" }
-    ],
-    usps: [
-      { title: "Segment-First Electric Sunroof & 360° Camera", desc: "Premium sedan styling with LED Crystal Vision headlamps and 360-degree HD view." },
-      { title: "5-Star Safety Standard Across Variants", desc: "6 Airbags, Electronic Stability Program (ESP), Hill Hold Assist, and ABS with EBD." },
-      { title: "Unmatched Fuel Efficiency (Petrol & S-CNG)", desc: "Up to 25.71 km/l in AGS and 33.73 km/kg in S-CNG saves ₹25,000+ annually on fuel." },
-      { title: "Highest Resale & Lowest Service Cost", desc: "Backed by Maruti Suzuki's massive service network and Ganesh Cars 29-year trust." }
-    ],
-    tamilPitch: [
-      "இந்தப் புதிய Dzire காரில் 6 ஏர்பேக்குகள் (6 Airbags), ESP மற்றும் 5-ஸ்டார் பாதுகாப்பு அனைத்து வேரியண்ட்களிலும் ஸ்டாண்டர்டாக உள்ளது.",
-      "மைலேஜில் பெட்ரோல் மாடலில் 25.71 km/l வரையும், S-CNG மாடலில் 33.73 km/kg வரையும் கிடைப்பதால் மாத எரிபொருள் செலவு மிகக் குறைவு.",
-      "இந்த செக்மெண்டிலேயே முதன்முறையாக Electric Sunroof, 360 டிகிரி கேமரா மற்றும் வயர்லெஸ் சார்ஜர் போன்ற பிரீமியம் வசதிகள் உள்ளன.",
-      "மறுவிற்பனை மதிப்பு (Resale Value) மிக அதிகம் மற்றும் பராமரிப்புச் செலவு மிகவும் குறைவு என்பதை வாடிக்கையாளரிடம் அழுத்தமாகக் கூறவும்."
-    ],
-    trimColumns: ["LXi / CNG", "VXi / AGS / CNG", "ZXi / AGS / CNG", "ZXi+ / AGS"],
-    featureMatrix: [
-      { name: "6 Airbags, ESP & Hill Hold", vals: [true, true, true, true] },
-      { name: "Halogen Projector Headlamps", vals: [true, true, false, false] },
-      { name: "LED Crystal Vision Headlamps", vals: [false, false, true, true] },
-      { name: "7\" SmartPlay Pro Touchscreen", vals: [false, true, true, false] },
-      { name: "9\" SmartPlay Pro+ HD Screen", vals: [false, false, false, true] },
-      { name: "Rear AC Vents & Steering Controls", vals: [false, true, true, true] },
-      { name: "Push Start/Stop & Auto AC", vals: [false, false, true, true] },
-      { name: "Wireless Smartphone Charger", vals: [false, false, true, true] },
-      { name: "Precision Cut Alloy Wheels", vals: [false, false, true, true] },
-      { name: "Electric Sunroof", vals: [false, false, false, true] },
-      { name: "360° HD View Camera & Cruise", vals: [false, false, false, true] }
-    ],
-    variants: [
-      { name: "LXi (5MT)", highlights: "6 Airbags, ESP, Hill Hold, Projector Headlamps, Rear Defogger, Keyless Entry" },
-      { name: "VXi (5MT / AGS / CNG)", highlights: "7\" SmartPlay Pro Touchscreen, Wireless Android Auto/Apple CarPlay, Rear AC Vents, Steering Controls" },
-      { name: "ZXi (5MT / AGS / CNG)", highlights: "LED Crystal Vision Headlamps, Push Button Start, Wireless Charger, Alloy Wheels, Auto AC" },
-      { name: "ZXi+ (5MT / AGS)", highlights: "Electric Sunroof, 360° HD Camera, 9\" SmartPlay Pro+, Cruise Control, Precision Cut Alloys" }
-    ]
-  },
-  "SWIFT": {
-    tagline: "Epic New Swift • 25.75 km/l Z-Series Performance",
-    sub: "1.2L Z-Series Petrol & S-CNG | 6 Airbags Standard | 9\" SmartPlay Pro+",
-    specs: [
-      { label: "Engine", val: "1.2L Z12E Petrol / S-CNG" },
-      { label: "Mileage", val: "24.80 – 25.75 km/l | 32.85 km/kg CNG" },
-      { label: "Safety", val: "6 Airbags Std, ESP, Hill Hold Assist" },
-      { label: "Infotainment", val: "9\" HD Touchscreen, Arkamys Surround" }
-    ],
-    usps: [
-      { title: "Sporty Next-Gen Z-Series Engine", desc: "14% higher fuel efficiency with peppy low-end city torque and ultra-low NVH." },
-      { title: "6 Airbags & ESP Standard in All Trims", desc: "Complete peace of mind with 3-point seatbelts for all 5 occupants and Hill Hold." },
-      { title: "Connected Tech & Wireless Convenience", desc: "Suzuki Connect telematics, wireless phone charger, and rear fast-charging USB ports." },
-      { title: "Iconic Fun-to-Drive Handling", desc: "4.8m tight turning radius ideal for Vellore city traffic and highway stability." }
-    ],
-    tamilPitch: [
-      "புதிய Z-Series இன்ஜின் மூலம் 25.75 km/l வரை அபார மைலேஜ் மற்றும் சிட்டி டிராபிக்கில் ஸ்மூத்தான டிரைவிங் அனுபவம் கிடைக்கும்.",
-      "அனைத்து வேரியண்ட்களிலும் 6 ஏர்பேக்குகள், ESP மற்றும் Hill Hold வசதி ஸ்டாண்டர்டாக கொடுக்கப்பட்டுள்ளது.",
-      "இளைஞர்கள் மற்றும் குடும்பத்தினர் விரும்பும் ஸ்போர்ட்டி லுக், 9-இன்ச் டச்ஸ்கிரீன் மற்றும் ரியர் ஏசி வென்ட்கள் உள்ளன.",
-      "மற்ற ஹேட்ச்பேக் கார்களை விட Swift காருக்கு எப்போதும் உடனடி ரீசேல் மதிப்பு (High Resale Value) உண்டு."
-    ],
-    trimColumns: ["LXi / CNG", "VXi / AGS / CNG", "ZXi / AGS / CNG", "ZXi+ / AGS"],
-    featureMatrix: [
-      { name: "6 Airbags, ESP & Hill Hold", vals: [true, true, true, true] },
-      { name: "All 4 Power Windows & Keyless", vals: [true, true, true, true] },
-      { name: "7\" SmartPlay Pro & Steering Ctrl", vals: [false, true, true, false] },
-      { name: "9\" SmartPlay Pro+ HD Screen", vals: [false, false, false, true] },
-      { name: "LED Projector Headlamps & DRLs", vals: [false, false, true, true] },
-      { name: "Push Start/Stop & Auto Climate", vals: [false, false, true, true] },
-      { name: "Wireless Phone Charger & Rear AC", vals: [false, false, true, true] },
-      { name: "Alloy Wheels", vals: [false, false, true, true] },
-      { name: "Cruise Control & Reverse Camera", vals: [false, false, false, true] }
-    ],
-    variants: [
-      { name: "LXi (5MT)", highlights: "6 Airbags, ESP, Hill Hold, Halogen Projector Headlamps, All 4 Power Windows" },
-      { name: "VXi / VXi(O) (5MT / AGS / CNG)", highlights: "7\" SmartPlay Pro, Steering Audio Controls, Electrically Adjustable ORVMs, Rear Parcel Shelf" },
-      { name: "ZXi (5MT / AGS / CNG)", highlights: "LED Projector Headlamps with DRLs, Wireless Charger, Push Start/Stop, Auto Climate Control, Alloys" },
-      { name: "ZXi+ (5MT / AGS)", highlights: "9\" SmartPlay Pro+ HD, Arkamys Sound, Cruise Control, Reverse Camera, Dual-Tone Alloys" }
-    ]
-  },
-  "BREZZA": {
-    tagline: "City-Bred Compact SUV • 1.5L K15C Smart Hybrid",
-    sub: "1.5L K15C Petrol & S-CNG | Electric Sunroof | 360° View Camera | HUD",
-    specs: [
-      { label: "Engine", val: "1.5L K15C DualJet Smart Hybrid" },
-      { label: "Mileage", val: "19.89 km/l Petrol | 25.51 km/kg CNG" },
-      { label: "Safety", val: "6 Airbags, ESP, Hill Hold, 4-Star GNCAP" },
-      { label: "SUV Stance", val: "198mm Ground Clearance, 328L Boot" }
-    ],
-    usps: [
-      { title: "Refined 1.5L 4-Cylinder Engine", desc: "Effortless highway cruising and hill climbs without 3-cylinder vibration." },
-      { title: "Head-Up Display (HUD) & 360° Camera", desc: "Segment-leading cockpit tech with 9\" SmartPlay Pro+ and Arkamys sound." },
-      { title: "198mm High Ground Clearance", desc: "Commanding driving view and worry-free clearance over rough roads and speed breakers." },
-      { title: "Factory-Fitted S-CNG SUV Option", desc: "Enjoy true SUV road presence with ultra-low CNG running cost." }
-    ],
-    tamilPitch: [
-      "Brezza-வில் 1.5 லிட்டர் 4-சிலிண்டர் இன்ஜின் இருப்பதால் வைப்ரேஷன் இல்லாமல் மிக ஸ்மூத்தாகவும் பவர்புல்லாகவும் இருக்கும்.",
-      "198mm கிரவுண்ட் கிளியரன்ஸ் இருப்பதால் மேடு பள்ளங்கள் மற்றும் மழைக்கால சாலைகளில் தடையின்றி செல்லலாம்.",
-      "Electric Sunroof, Head-Up Display (HUD) மற்றும் 360 டிகிரி கேமரா ஆகியவை பிரீமியம் SUV அனுபவத்தைத் தருகின்றன.",
-      "மற்ற டர்போ SUV கார்களை விட Brezza பராமரிப்புச் செலவு மிகக் குறைவு மற்றும் நீண்ட ஆயுள் கொண்ட இன்ஜின்."
-    ],
-    trimColumns: ["LXi / CNG", "VXi / AT / CNG", "ZXi / AT / CNG", "ZXi+ / AT"],
-    featureMatrix: [
-      { name: "6 Airbags, ESP & Hill Hold", vals: [true, true, true, true] },
-      { name: "Projector Headlamps & Rear AC", vals: [true, true, true, true] },
-      { name: "7\" SmartPlay Pro Touchscreen", vals: [false, true, true, false] },
-      { name: "Auto Climate Control", vals: [false, true, true, true] },
-      { name: "Electric Sunroof & Roof Rails", vals: [false, false, true, true] },
-      { name: "Dual LED Projector Headlamps", vals: [false, false, true, true] },
-      { name: "Cruise Control & Reverse Camera", vals: [false, false, true, true] },
-      { name: "Head-Up Display (HUD) & 360 Cam", vals: [false, false, false, true] },
-      { name: "9\" SmartPlay Pro+ & Wireless Chg", vals: [false, false, false, true] }
-    ],
-    variants: [
-      { name: "LXi (5MT / CNG)", highlights: "6 Airbags, ESP, Hill Hold, Projector Headlamps, Rear AC Vents, Shark Fin Antenna" },
-      { name: "VXi (5MT / 6AT / CNG)", highlights: "7\" SmartPlay Pro, Auto Climate Control, Keyless Entry, Steering Mounted Controls" },
-      { name: "ZXi (5MT / 6AT / CNG)", highlights: "Electric Sunroof, Dual LED Projector Headlamps, Cruise Control, Rear Camera, Roof Rails" },
-      { name: "ZXi+ (5MT / 6AT)", highlights: "Head-Up Display (HUD), 360° Camera, 9\" SmartPlay Pro+, Wireless Charger, Cooled Glovebox" }
-    ]
-  },
-  "ERTIGA": {
-    tagline: "India's #1 Family & Commercial 7-Seater MPV",
-    sub: "1.5L K15C Smart Hybrid | 6-Speed AT with Paddle Shifters | Roof-Mounted AC",
-    specs: [
-      { label: "Engine", val: "1.5L K15C Smart Hybrid / S-CNG" },
-      { label: "Mileage", val: "20.51 km/l Petrol | 26.11 km/kg CNG" },
-      { label: "Seating", val: "Flexible 7-Seater, 2nd & 3rd Row Recline" },
-      { label: "Comfort", val: "Roof-Mounted 2nd/3rd Row AC, Air-Cooled Cup Holders" }
-    ],
-    usps: [
-      { title: "True 7-Seater Comfort for All 3 Rows", desc: "One-touch recline & slide 2nd row with dedicated roof-mounted AC vents for rear rows." },
-      { title: "26.11 km/kg S-CNG Efficiency", desc: "Unbeatable running economy for large families and fleet operators." },
-      { title: "6-Speed Automatic with Paddle Shifters", desc: "Smooth torque-converter automatic transmission for effortless highway & city drives." },
-      { title: "Unrivaled MPV Resale Value", desc: "Highest demand in pre-owned market with rock-solid Maruti reliability." }
-    ],
-    tamilPitch: [
-      "Ertiga காரில் 3-வது வரிசையிலும் பெரியவர்கள் வசதியாக அமர்ந்து பயணம் செய்யும் வகையில் இடவசதியும் ரூஃப் ஏசி வென்ட்களும் உள்ளன.",
-      "S-CNG மாடலில் 26.11 km/kg மைலேஜ் கிடைப்பதால் 7 பேர் பயணம் செய்தாலும் ஒரு கிலோமீட்டருக்கு மிகக் குறைந்த செலவே ஆகும்.",
-      "6-Speed Automatic கியர்பாக்ஸ் மற்றும் Paddle Shifters இருப்பதால் நீண்ட தூரப் பயணங்கள் களைப்பின்றி இருக்கும்.",
-      "குடும்பப் பயன்பாடு மற்றும் டிராவல்ஸ் இரண்டிற்கும் இந்தியாவின் நம்பர் 1 MPV கார் இதுவே."
-    ],
-    trimColumns: ["LXi (O)", "VXi / AT / CNG", "ZXi / AT / CNG", "ZXi+ / AT"],
-    featureMatrix: [
-      { name: "4 Airbags, ESP & Hill Hold", vals: [true, true, true, true] },
-      { name: "Projector Headlamps & 7-Seats", vals: [true, true, true, true] },
-      { name: "Roof-Mounted 2nd/3rd Row AC", vals: [false, true, true, true] },
-      { name: "Steering Audio & Call Controls", vals: [false, true, true, true] },
-      { name: "7\" SmartPlay Pro Touchscreen", vals: [false, false, true, true] },
-      { name: "Push Start/Stop & Auto AC", vals: [false, false, true, true] },
-      { name: "Machined Alloy Wheels & Fog Lamp", vals: [false, false, true, true] },
-      { name: "Cruise Control & Auto Headlamps", vals: [false, false, false, true] }
-    ],
-    variants: [
-      { name: "LXi (O) (5MT)", highlights: "4 Airbags, ABS+EBD, ESP, Hill Hold, Projector Headlamps, 3rd Row 50:50 Split" },
-      { name: "VXi (O) (5MT / 6AT / CNG)", highlights: "Roof-Mounted Rear AC, SmartPlay Pro Audio, Steering Controls, Rear Parking Sensors" },
-      { name: "ZXi (O) (5MT / 6AT / CNG)", highlights: "7\" SmartPlay Pro Touchscreen, Push Start/Stop, Auto AC, Alloy Wheels, Rear Wiper" },
-      { name: "ZXi+ (5MT / 6AT)", highlights: "Cruise Control, Auto Headlamps, Leather-Wrapped Steering, Machined Alloy Wheels" }
-    ]
-  },
-  "WAGON-R": {
-    tagline: "Dil Se Strong • Tall-Boy Space & 34.05 km/kg CNG",
-    sub: "1.0L & 1.2L K-Series DualJet | 341L Boot Space | AGS Automatic",
-    specs: [
-      { label: "Engine", val: "1.0L / 1.2L K-Series DualJet ISS" },
-      { label: "Mileage", val: "25.19 km/l Petrol | 34.05 km/kg CNG" },
-      { label: "Space", val: "Tall-Boy Cabin, 341L Segment-Best Boot" },
-      { label: "Safety", val: "Dual Airbags, ABS+EBD, ESP, Hill Hold (AGS)" }
-    ],
-    usps: [
-      { title: "Easy Ingress & Egress Tall-Boy Design", desc: "Effortless entry and exit for senior citizens and tall passengers." },
-      { title: "34.05 km/kg S-CNG Mileage Leader", desc: "Lowest per-km running cost among all family hatchbacks in India." },
-      { title: "Choice of 1.0L & Peppy 1.2L Engines", desc: "Available in both 5-Speed Manual and Auto Gear Shift (AGS)." },
-      { title: "341-Litre Large Luggage Boot", desc: "Easily accommodates weekend family luggage and shopping bags." }
-    ],
-    tamilPitch: [
-      "Wagon-R காரின் Tall-Boy உயரமான வடிவமைப்பால் வயதானவர்கள் மற்றும் உயரமானவர்கள் காரில் ஏறி இறங்குவது மிகவும் எளிது.",
-      "S-CNG மாடலில் 34.05 km/kg மைலேஜ் கிடைப்பதால் தினசரி அலுவலகம் மற்றும் குடும்பப் பயணங்களுக்கு மிகப் பெரிய சேமிப்பு.",
-      "341 லிட்டர் பெரிய பூட் ஸ்பேஸ் (Boot Space) இருப்பதால் குடும்பப் பயணத்திற்குத் தேவையான பொருட்களை எளிதாக வைக்கலாம்.",
-      "குறைந்த பராமரிப்பு மற்றும் அதிக ரீசேல் மதிப்பு கொண்ட நம்பகமான குடும்பக் கார்."
-    ],
-    trimColumns: ["LXi / CNG", "VXi / AGS / CNG", "ZXi / AGS", "ZXi+ / AGS"],
-    featureMatrix: [
-      { name: "Dual Airbags, ABS+EBD & Sensors", vals: [true, true, true, true] },
-      { name: "341L Boot & Central Locking", vals: [true, true, true, true] },
-      { name: "All 4 Power Windows & Elec ORVM", vals: [false, true, true, true] },
-      { name: "SmartPlay Dock Audio System", vals: [false, true, true, false] },
-      { name: "1.2L 4-Cyl Engine & Tachometer", vals: [false, false, true, true] },
-      { name: "Steering Audio Controls & Defogger", vals: [false, false, true, true] },
-      { name: "7\" SmartPlay Studio Touchscreen", vals: [false, false, false, true] },
-      { name: "Alloy Wheels & Front Fog Lamps", vals: [false, false, false, true] }
-    ],
-    variants: [
-      { name: "LXi (1.0L 5MT / CNG)", highlights: "Dual Airbags, ABS+EBD, Front Power Windows, Central Locking, 341L Boot" },
-      { name: "VXi (1.0L 5MT / AGS / CNG)", highlights: "All 4 Power Windows, Electrically Adjustable ORVMs, SmartPlay Dock Audio, Hill Hold (AGS)" },
-      { name: "ZXi (1.2L 5MT / AGS)", highlights: "Powerful 1.2L 4-Cyl Engine, Steering Mounted Controls, Tachometer, Rear Defogger" },
-      { name: "ZXi+ (1.2L 5MT / AGS)", highlights: "7\" SmartPlay Studio Touchscreen, Alloy Wheels, Front Fog Lamps, Rear Wiper & Washer" }
-    ]
-  },
-  "CELERIO": {
-    tagline: "India's Most Fuel-Efficient Petrol Car • 26.68 km/l",
-    sub: "1.0L K10C DualJet ISS | First-in-Segment Hill Hold Assist | AGS",
-    specs: [
-      { label: "Engine", val: "1.0L K10C DualJet Dual VVT ISS" },
-      { label: "Mileage", val: "26.68 km/l Petrol | 34.43 km/kg CNG" },
-      { label: "Boot Space", val: "313L Segment-Leading Boot" },
-      { label: "Convenience", val: "Idle Start-Stop, Push Start, AGS" }
-    ],
-    usps: [
-      { title: "26.68 km/l Highest Petrol Mileage", desc: "DualJet Dual VVT engine with Idle Start-Stop technology maximizes every drop of fuel." },
-      { title: "3D Organic Sculpted Modern Styling", desc: "Stylish exterior with 15-inch Urbane Black alloy wheels and spacious cabin." },
-      { title: "Hill Hold Assist in AGS Variants", desc: "Prevents rollback on flyovers and slopes in bumper-to-bumper traffic." },
-      { title: "313-Litre Spacious Boot", desc: "40% larger boot than previous generation for effortless family trips." }
-    ],
-    tamilPitch: [
-      "இந்தியாவிலேயே அதிக மைலேஜ் தரும் பெட்ரோல் கார்களில் முதன்மையானது Celerio (26.68 km/l Petrol & 34.43 km/kg CNG).",
-      "Idle Start-Stop தொழில்நுட்பம் உள்ளதால் சிக்னல்களில் நிற்கும்போது எரிபொருள் வீணாகாமல் தானாகவே சேமிக்கப்படும்.",
-      "AGS ஆட்டோமேட்டிக் மாடலில் Hill Hold வசதி இருப்பதால் மேம்பாலங்களில் வண்டி பின்னோக்கி நகராமல் பாதுகாப்பாகச் செல்லும்.",
-      "313 லிட்டர் பெரிய பூட் ஸ்பேஸ் மற்றும் நவீன 7-இன்ச் டச்ஸ்கிரீன் வசதியுடன் பட்ஜெட்டிற்கு ஏற்ற பிரீமியம் ஹேட்ச்பேக்."
-    ],
-    trimColumns: ["LXi", "VXi / AGS / CNG", "ZXi / AGS", "ZXi+ / AGS"],
-    featureMatrix: [
-      { name: "Dual Airbags, ABS & Idle Start-Stop", vals: [true, true, true, true] },
-      { name: "All 4 Power Windows & 60:40 Split", vals: [false, true, true, true] },
-      { name: "SmartPlay Audio & Steering Ctrl", vals: [false, false, true, true] },
-      { name: "Rear Wiper, Washer & Defogger", vals: [false, false, true, true] },
-      { name: "7\" SmartPlay Studio Touchscreen", vals: [false, false, false, true] },
-      { name: "Push Start/Stop & 15\" Black Alloys", vals: [false, false, false, true] }
-    ],
-    variants: [
-      { name: "LXi (5MT)", highlights: "Dual Airbags, ABS+EBD, Idle Start-Stop, Reverse Parking Sensors" },
-      { name: "VXi (5MT / AGS / CNG)", highlights: "All 4 Power Windows, Central Locking, 60:40 Split Rear Seat, Hill Hold (AGS)" },
-      { name: "ZXi (5MT / AGS)", highlights: "SmartPlay Studio Audio, Steering Controls, Rear Wiper & Defogger, Keyless Entry" },
-      { name: "ZXi+ (5MT / AGS)", highlights: "7\" SmartPlay Studio Touchscreen, Push Start/Stop, 15\" Black Alloy Wheels, Fog Lamps" }
-    ]
-  },
-  "S-PRESSO": {
-    tagline: "Live It Up • Mini-SUV Stance & 180mm Ground Clearance",
-    sub: "1.0L K10C DualJet ISS | High Seating Position | 25.30 km/l",
-    specs: [
-      { label: "Engine", val: "1.0L K10C DualJet Petrol / S-CNG" },
-      { label: "Mileage", val: "25.30 km/l Petrol | 32.73 km/kg CNG" },
-      { label: "Clearance", val: "180mm High SUV Ground Clearance" },
-      { label: "Turning Radius", val: "4.5m Ultra-Tight City Agility" }
-    ],
-    usps: [
-      { title: "Commanding SUV-Like High Seating", desc: "Clear all-round road visibility with 180mm ground clearance for rough roads." },
-      { title: "4.5m Best-in-Class Turning Radius", desc: "Effortless U-turns and easy parking in narrow streets." },
-      { title: "25.30 km/l Petrol & 32.73 km/kg CNG", desc: "Pocket-friendly ownership with low EMI and high fuel savings." },
-      { title: "Dynamic Center Console with SmartPlay", desc: "Youthful digital speedometer with 7\" touchscreen infotainment." }
-    ],
-    tamilPitch: [
-      "குறைந்த பட்ஜெட்டில் SUV போன்ற உயரமான இருக்கை மற்றும் 180mm கிரவுண்ட் கிளியரன்ஸ் கொண்ட ஒரே கார் S-Presso.",
-      "4.5 மீட்டர் Turning Radius இருப்பதால் குறுகிய தெருக்களிலும் நெரிசலான சிட்டி டிராபிக்கிலும் மிக எளிதாகத் திருப்பலாம்.",
-      "பெட்ரோலில் 25.30 km/l மற்றும் CNG-யில் 32.73 km/kg மைலேஜ் தருவதால் பைக் செலவிற்கு இணையாகக் காரில் பயணிக்கலாம்.",
-      "முதல் முறையாக கார் வாங்குபவர்களுக்கு மிகச் சிறந்த தேர்வாகும்."
-    ],
-    trimColumns: ["STD", "LXi / CNG", "VXi / AGS / CNG", "VXi+ / AGS"],
-    featureMatrix: [
-      { name: "Dual Airbags, ABS & 180mm Clearance", vals: [true, true, true, true] },
-      { name: "Air Conditioner & Power Steering", vals: [false, true, true, true] },
-      { name: "Front Power Windows & Central Lock", vals: [false, false, true, true] },
-      { name: "SmartPlay Audio System", vals: [false, false, true, true] },
-      { name: "7\" SmartPlay Studio Touchscreen", vals: [false, false, false, true] },
-      { name: "Steering Controls & Elec ORVMs", vals: [false, false, false, true] }
-    ],
-    variants: [
-      { name: "STD (5MT)", highlights: "Dual Airbags, ABS+EBD, Digital Speedometer, High Ground Clearance" },
-      { name: "LXi (5MT / CNG)", highlights: "Air Conditioner with Heater, Power Steering, Front Sunvisors" },
-      { name: "VXi (5MT / AGS / CNG)", highlights: "SmartPlay Dock Audio, Front Power Windows, Central Locking, Body Colored Bumpers" },
-      { name: "VXi+ (5MT / AGS)", highlights: "7\" SmartPlay Studio Touchscreen, Steering Mounted Controls, Electrically Adjustable ORVMs" }
-    ]
-  },
-  "ALTO K10": {
-    tagline: "Chal Padi • India's Most Trusted Entry Hatchback",
-    sub: "1.0L K10C DualJet | 24.90 km/l Petrol | 33.85 km/kg S-CNG",
-    specs: [
-      { label: "Engine", val: "1.0L K10C DualJet Petrol / S-CNG" },
-      { label: "Mileage", val: "24.90 km/l Petrol | 33.85 km/kg CNG" },
-      { label: "Transmission", val: "5-Speed MT & Auto Gear Shift (AGS)" },
-      { label: "Safety", val: "Dual Airbags, ABS+EBD, ESP, HEARTECT" }
-    ],
-    usps: [
-      { title: "Proven 1.0L K-Series Peppy Engine", desc: "Reliable, zippy performance with 24.90 km/l petrol & 33.85 km/kg CNG efficiency." },
-      { title: "Affordable AGS Automatic Option", desc: "Most accessible automatic car in India for stress-free city driving." },
-      { title: "SmartPlay Studio 7\" Touchscreen", desc: "Apple CarPlay & Android Auto with 4-speaker surround sound in VXi+." },
-      { title: "Unmatched Affordability & Resale", desc: "Lowest total cost of ownership with nationwide Maruti service support." }
-    ],
-    tamilPitch: [
-      "இந்தியக் குடும்பங்களின் முதல் கார் கனவை நனவாக்கும் நம்பகமான மாடல் Alto K10.",
-      "பெட்ரோலில் 24.90 km/l மற்றும் CNG-யில் 33.85 km/kg மைலேஜ் கிடைப்பதால் மாத பட்ஜெட்டிற்கு மிகவும் சிக்கனமானது.",
-      "குறைந்த விலையில் ஆட்டோமேட்டிக் (AGS) கியர்பாக்ஸ் வசதி இருப்பதால் புதிய டிரைவர்களும் எளிதாக ஓட்டலாம்.",
-      "எந்த ஊருக்குச் சென்றாலும் உடனடி சர்வீஸ் மற்றும் அதிக மறுவிற்பனை மதிப்பு (Resale Value) கொண்டது."
-    ],
-    trimColumns: ["STD", "LXi / CNG", "VXi / AGS / CNG", "VXi+ / AGS"],
-    featureMatrix: [
-      { name: "Dual Airbags, ABS+EBD & Sensors", vals: [true, true, true, true] },
-      { name: "Air Conditioner & Power Steering", vals: [false, true, true, true] },
-      { name: "Front Power Windows & Central Lock", vals: [false, false, true, true] },
-      { name: "SmartPlay Dock Audio & 2 Speakers", vals: [false, false, true, false] },
-      { name: "7\" SmartPlay Studio & 4 Speakers", vals: [false, false, false, true] },
-      { name: "Steering Mounted Audio Controls", vals: [false, false, false, true] }
-    ],
-    variants: [
-      { name: "STD (5MT)", highlights: "Dual Airbags, ABS+EBD, Reverse Parking Sensors, HEARTECT Platform" },
-      { name: "LXi (5MT / CNG)", highlights: "Air Conditioner, Power Steering, Front Cabin Lamp" },
-      { name: "VXi (5MT / AGS / CNG)", highlights: "SmartPlay Dock Audio, Front Power Windows, Central Locking, Roof Antenna" },
-      { name: "VXi+ (5MT / AGS)", highlights: "7\" SmartPlay Studio Touchscreen, Steering Controls, 4 Speakers, Silver Accent Inside" }
-    ]
-  },
-  "EECO": {
-    tagline: "Super Comfort • 5 & 7 Seater Family & Business Van",
-    sub: "1.2L K-Series DualJet | 26.78 km/kg S-CNG | 540L Cargo Space",
-    specs: [
-      { label: "Engine", val: "1.2L K12N DualJet Petrol / S-CNG" },
-      { label: "Mileage", val: "19.71 km/l Petrol | 26.78 km/kg CNG" },
-      { label: "Seating", val: "5-Seater AC/Non-AC & 7-Seater Options" },
-      { label: "Utility", val: "Sliding Doors, Flat Cargo Floor, 540L Boot" }
-    ],
-    usps: [
-      { title: "More Power + 25% Higher Fuel Efficiency", desc: "Advanced 1.2L K-Series engine delivers 80.76 PS power and 26.78 km/kg CNG mileage." },
-      { title: "Dual Purpose: Family + Business", desc: "Wide sliding doors and flat cargo floor ideal for both large families and business deliveries." },
-      { title: "Reclining Front Seats & Cabin Air Filter", desc: "Enhanced driver comfort with digital cluster and illuminated hazard switch." },
-      { title: "11+ Safety Features Standard", desc: "Dual airbags, ABS with EBD, reverse parking sensors, and engine immobilizer." }
-    ],
-    tamilPitch: [
-      "குடும்பப் பயன்பாடு மற்றும் வியாபாரம் ஆகிய இரண்டிற்கும் ஒரே நேரத்தில் பயன்படும் மிகச் சிறந்த வாகனம் Eeco.",
-      "1.2 லிட்டர் K-Series இன்ஜின் மூலம் அதிக பவரும், CNG மாடலில் 26.78 km/kg மைலேஜும் கிடைக்கிறது.",
-      "அகலமான ஸ்லைடிங் கதவுகள் (Sliding Doors) இருப்பதால் எளிதாக ஏறி இறங்கவும், சரக்குகளை ஏற்றவும் வசதியாக இருக்கும்.",
-      "குறைந்த முதலீட்டில் அதிக வருமானம் ஈட்டித் தரும் நம்பகமான வாகனம்."
-    ],
-    trimColumns: ["5 STR STD", "7 STR STD", "5 STR AC / CNG"],
-    featureMatrix: [
-      { name: "Dual Airbags, ABS+EBD & Sensors", vals: [true, true, true] },
-      { name: "1.2L K12N Engine & Sliding Doors", vals: [true, true, true] },
-      { name: "5-Seater + 540L Large Cargo Boot", vals: [true, false, true] },
-      { name: "7-Seater Family Layout", vals: [false, true, false] },
-      { name: "Factory Air Conditioner & Heater", vals: [false, false, true] }
-    ],
-    variants: [
-      { name: "5 STR STD (Petrol)", highlights: "Dual Airbags, ABS+EBD, Digital Speedometer, Reclining Front Seats, 540L Boot" },
-      { name: "7 STR STD (Petrol)", highlights: "7-Seater Layout, Dual Airbags, ABS+EBD, Sliding Doors" },
-      { name: "5 STR AC (Petrol / CNG)", highlights: "Factory-Fitted Air Conditioner & Heater, 26.78 km/kg CNG Option" }
-    ]
-  },
-  "VICTORIS": {
-    tagline: "Flagship Arena SUV • Strong Hybrid, AllGrip AWD & 5-Star Safety",
-    sub: "1.5L Strong Hybrid & K15C Smart Hybrid / S-CNG | Level-2 ADAS | Panoramic Sunroof",
-    specs: [
-      { label: "Engine", val: "1.5L Strong Hybrid / Smart Hybrid / S-CNG" },
-      { label: "Mileage", val: "27.97 km/l Hybrid | 21.18 km/l Petrol" },
-      { label: "Safety", val: "6 Airbags Std, Level-2 ADAS, 360° HD Cam" },
-      { label: "SUV Tech", val: "Panoramic Sunroof, Ventilated Seats, HUD" }
-    ],
-    usps: [
-      { title: "Segment-Leading 27.97 km/l Strong Hybrid Efficiency", desc: "Self-charging EV + Petrol powertrain delivers extraordinary city & highway mileage." },
-      { title: "Level-2 ADAS & 6 Airbags Standard Protection", desc: "Adaptive Cruise Control, Lane Keep Assist, Blind Spot Monitor, and 360° HD Camera." },
-      { title: "First-Class Panoramic Sunroof & Ventilated Seats", desc: "Dual-pane panoramic sunroof, front ventilated seats, HUD, and 10.1\" SmartPlay Pro+." },
-      { title: "AllGrip Select AWD & Underbody S-CNG Option", desc: "True all-weather SUV capability plus factory-fitted S-CNG with full boot space." }
-    ],
-    tamilPitch: [
-      "Maruti Arena-வின் பிரம்மாண்ட ஃபிளாக்ஷிப் SUV மாடலான Victoris-ல் Strong Hybrid மூலம் 27.97 km/l வரை அபார மைலேஜ் கிடைக்கிறது.",
-      "பாதுகாப்பிற்காக 6 ஏர்பேக்குகள் ஸ்டாண்டர்டாகவும், Level-2 ADAS, 360 டிகிரி கேமரா மற்றும் Head-Up Display (HUD) வசதிகளும் உள்ளன.",
-      "பெரிய Panoramic Sunroof, Ventilated Front Seats மற்றும் 10.1-இன்ச் SmartPlay Pro+ டச்ஸ்கிரீன் பிரீமியம் சொகுசு அனுபவத்தைத் தருகிறது.",
-      "Creta மற்றும் Seltos கார்களை விட மிகக் குறைந்த எரிபொருள் செலவு, குறைந்த சர்வீஸ் செலவு மற்றும் அதிக ரீசேல் மதிப்பு கொண்ட SUV."
-    ],
-    trimColumns: ["LXi / CNG", "VXi / AT / CNG", "ZXi / ZXi+ (Std)", "ZXi(O) / ZXi+(O)"],
-    featureMatrix: [
-      { name: "6 Airbags, ESP & Hill Hold Std", vals: [true, true, true, true] },
-      { name: "Auto Climate Control & Rear AC", vals: [true, true, true, true] },
-      { name: "7\" SmartPlay Pro & Reverse Cam", vals: [false, true, true, false] },
-      { name: "LED Projector Headlamps & Alloys", vals: [false, false, true, true] },
-      { name: "Cruise Control & Auto Headlamps", vals: [false, true, true, true] },
-      { name: "Panoramic Sunroof (Only in (O))", vals: [false, false, false, true] },
-      { name: "10.1\" SmartPlay Pro+ & Wireless Chg", vals: [false, false, true, true] },
-      { name: "Ventilated Seats, HUD & 360° Cam", vals: [false, false, true, true] },
-      { name: "Level-2 ADAS & Strong Hybrid Tech", vals: [false, false, true, true] }
-    ],
-    variants: [
-      { name: "LXi (1.5L 5MT / S-CNG)", highlights: "6 Airbags, ESP, Hill Hold, Auto AC, Rear AC Vents, Push Start/Stop" },
-      { name: "VXi (1.5L 5MT / 6AT / S-CNG)", highlights: "7\" SmartPlay Pro, Reverse Camera, Cruise Control, Roof Rails, Connected Tech" },
-      { name: "ZXi / ZXi+ (Std 5MT / 6AT / Hybrid)", highlights: "LED Projector Headlamps, Precision Cut Alloys, Auto Headlamps (No Panoramic Sunroof)" },
-      { name: "ZXi (O) / ZXi+ (O) (Optional)", highlights: "Panoramic Sunroof, Level-2 ADAS, Ventilated Seats, 360° HD Camera, HUD, 10.1\" Screen" }
-    ]
-  }
-};
+    let execProfile = JSON.parse(localStorage.getItem("gc_exec_profile") || "null") || {
+      execName: "", execMobile: "",
+      tlName: "", tlMobile: "",
+      cmName: "", cmMobile: "",
+      branchLocation: "Vellore",
+      branchAddress: "",
+      selectedRole: "exec"
+    };
 
-const DEFAULT_BROCHURE_DIRECTORY = [
-  { model: "VICTORIS", subtitle: "Flagship Arena SUV • Strong Hybrid & AllGrip", url: "https://www.marutisuzuki.com/arena/victoris" },
-  { model: "DAZZLING NEW DZIRE", subtitle: "5-Star GNCAP Sedan • Z-Series & S-CNG", url: "https://www.marutisuzuki.com/arena/dzire" },
-  { model: "SWIFT", subtitle: "Epic New Swift • 1.2L Z-Series & S-CNG", url: "https://www.marutisuzuki.com/arena/swift" },
-  { model: "BREZZA", subtitle: "City-Bred Compact SUV • 1.5L Smart Hybrid", url: "https://www.marutisuzuki.com/arena/brezza" },
-  { model: "ERTIGA", subtitle: "India's #1 7-Seater Family & Fleet MPV", url: "https://www.marutisuzuki.com/arena/ertiga" },
-  { model: "WAGON-R", subtitle: "Tall-Boy Hatchback • 1.0L / 1.2L & S-CNG", url: "https://www.marutisuzuki.com/arena/wagonr" },
-  { model: "CELERIO", subtitle: "26.68 km/l Mileage Leader • DualJet ISS", url: "https://www.marutisuzuki.com/arena/celerio" },
-  { model: "S-PRESSO", subtitle: "Mini-SUV Stance • 180mm Ground Clearance", url: "https://www.marutisuzuki.com/arena/s-presso" },
-  { model: "ALTO K10", subtitle: "India's Most Trusted Entry Hatchback", url: "https://www.marutisuzuki.com/arena/alto-k10" },
-  { model: "EECO", subtitle: "5 & 7 Seater Family & Business Van", url: "https://www.marutisuzuki.com/arena/eeco" }
-];
+    let activeCustomerState = {
+      name: "", mobile: "", address: "",
+      lastModel: "", lastVariantIndex: 0
+    };
 
-let customBrochureLinks = JSON.parse(localStorage.getItem("gc_custom_brochure_links") || "{}");
+    // ==================== GOOGLE SHEET LIVE CSV URLs ====================
+    const SHEET_ID = "19ibiJP7vS4WEs4flZ5hAuhNn8RrtOKNU2tkd5tPchjQ";
+    const PRICE_LIST_CSV_URL = localStorage.getItem("gc_price_csv_url") || `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=PRICE%20LIST`;
+    const STOCK_CSV_URL = localStorage.getItem("gc_stock_csv_url") || `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=STOCK`;
+    const DISPATCH_CSV_URL = localStorage.getItem("gc_dispatch_csv_url") || `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=DISPATCH`;
+    const GCPL_YARD_CSV_URL = localStorage.getItem("gc_yard_csv_url") || `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=GCPL%20YARD`;
+    const MODEL_COLOUR_CSV_URL = localStorage.getItem("gc_mc_csv_url") || `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=MODEL%20COLOUR`;
 
-function getBrochureUrlForModel(modelName) {
-  if (customBrochureLinks[modelName] && customBrochureLinks[modelName].trim()) {
-    return customBrochureLinks[modelName].trim();
-  }
-  const found = DEFAULT_BROCHURE_DIRECTORY.find(d => d.model === modelName);
-  return found ? found.url : "https://www.marutisuzuki.com/arena";
-}
+    // Fallback default price list so Model & Variant dropdowns ALWAYS populate even before live Google Sheet sync
+    const DEFAULT_PRICE_LIST = [
+      { model: "DAZZLING NEW DZIRE", variant: "LXi 1.2L MT", colorType: "(M)", exShowroom: 679000, insurance: 32000, roadTax: 81480, safetyRegn: 1500, tcs: 0, fastag: 500, accessories: 10000, msp: 0, sosKit: 0, autoCard: 0 },
+      { model: "DAZZLING NEW DZIRE", variant: "VXi 1.2L MT", colorType: "(M)", exShowroom: 779000, insurance: 35000, roadTax: 93480, safetyRegn: 1500, tcs: 0, fastag: 500, accessories: 12000, msp: 0, sosKit: 0, autoCard: 0 },
+      { model: "DAZZLING NEW DZIRE", variant: "ZXi 1.2L MT", colorType: "(M)", exShowroom: 889000, insurance: 39000, roadTax: 106680, safetyRegn: 1500, tcs: 0, fastag: 500, accessories: 12000, msp: 0, sosKit: 0, autoCard: 0 },
+      { model: "DAZZLING NEW DZIRE", variant: "ZXi+ 1.2L AGS", colorType: "(M)", exShowroom: 1014000, insurance: 43000, roadTax: 152100, safetyRegn: 1500, tcs: 10140, fastag: 500, accessories: 15000, msp: 0, sosKit: 0, autoCard: 0 },
+      { model: "SWIFT", variant: "LXi 1.2L MT", colorType: "(M)", exShowroom: 649000, insurance: 31000, roadTax: 77880, safetyRegn: 1500, tcs: 0, fastag: 500, accessories: 10000, msp: 0, sosKit: 0, autoCard: 0 },
+      { model: "SWIFT", variant: "VXi 1.2L MT", colorType: "(M)", exShowroom: 729500, insurance: 33500, roadTax: 87540, safetyRegn: 1500, tcs: 0, fastag: 500, accessories: 10000, msp: 0, sosKit: 0, autoCard: 0 },
+      { model: "SWIFT", variant: "ZXi 1.2L MT", colorType: "(M)", exShowroom: 829500, insurance: 36500, roadTax: 99540, safetyRegn: 1500, tcs: 0, fastag: 500, accessories: 12000, msp: 0, sosKit: 0, autoCard: 0 },
+      { model: "BREZZA", variant: "LXi 1.5L MT", colorType: "(M)", exShowroom: 834000, insurance: 37000, roadTax: 100080, safetyRegn: 1500, tcs: 0, fastag: 500, accessories: 12000, msp: 0, sosKit: 0, autoCard: 0 },
+      { model: "BREZZA", variant: "VXi 1.5L MT", colorType: "(M)", exShowroom: 969500, insurance: 41000, roadTax: 145425, safetyRegn: 1500, tcs: 0, fastag: 500, accessories: 15000, msp: 0, sosKit: 0, autoCard: 0 },
+      { model: "BREZZA", variant: "ZXi 1.5L MT", colorType: "(M)", exShowroom: 1114500, insurance: 46000, roadTax: 167175, safetyRegn: 1500, tcs: 11145, fastag: 500, accessories: 15000, msp: 0, sosKit: 0, autoCard: 0 },
+      { model: "ERTIGA", variant: "LXi (O) 1.5L MT", colorType: "(M)", exShowroom: 869000, insurance: 38000, roadTax: 104280, safetyRegn: 1500, tcs: 0, fastag: 500, accessories: 12000, msp: 0, sosKit: 0, autoCard: 0 },
+      { model: "ERTIGA", variant: "VXi (O) 1.5L MT", colorType: "(M)", exShowroom: 983000, insurance: 42000, roadTax: 147450, safetyRegn: 1500, tcs: 0, fastag: 500, accessories: 15000, msp: 0, sosKit: 0, autoCard: 0 },
+      { model: "ERTIGA", variant: "ZXi (O) 1.5L CNG", colorType: "(M)", exShowroom: 1188000, insurance: 48000, roadTax: 178200, safetyRegn: 1500, tcs: 11880, fastag: 500, accessories: 15000, msp: 0, sosKit: 0, autoCard: 0 },
+      { model: "VICTORIS", variant: "VXi 1.5L MT", colorType: "(M)", exShowroom: 1099000, insurance: 45000, roadTax: 164850, safetyRegn: 1500, tcs: 10990, fastag: 500, accessories: 15000, msp: 0, sosKit: 0, autoCard: 0 },
+      { model: "VICTORIS", variant: "ZXi+ Strong Hybrid", colorType: "(M)", exShowroom: 1649000, insurance: 62000, roadTax: 247350, safetyRegn: 1500, tcs: 16490, fastag: 500, accessories: 18000, msp: 0, sosKit: 0, autoCard: 0 },
+      { model: "WAGON-R", variant: "LXi 1.0L MT", colorType: "(M)", exShowroom: 554500, insurance: 27000, roadTax: 66540, safetyRegn: 1500, tcs: 0, fastag: 500, accessories: 8000, msp: 0, sosKit: 0, autoCard: 0 },
+      { model: "WAGON-R", variant: "VXi 1.0L CNG", colorType: "(M)", exShowroom: 689500, insurance: 31000, roadTax: 82740, safetyRegn: 1500, tcs: 0, fastag: 500, accessories: 10000, msp: 0, sosKit: 0, autoCard: 0 },
+      { model: "CELERIO", variant: "VXi 1.0L MT", colorType: "(M)", exShowroom: 583500, insurance: 28000, roadTax: 70020, safetyRegn: 1500, tcs: 0, fastag: 500, accessories: 8000, msp: 0, sosKit: 0, autoCard: 0 },
+      { model: "S-PRESSO", variant: "VXi 1.0L MT", colorType: "(M)", exShowroom: 521500, insurance: 26000, roadTax: 62580, safetyRegn: 1500, tcs: 0, fastag: 500, accessories: 8000, msp: 0, sosKit: 0, autoCard: 0 },
+      { model: "ALTO K10", variant: "VXi 1.0L MT", colorType: "(M)", exShowroom: 499500, insurance: 25000, roadTax: 59940, safetyRegn: 1500, tcs: 0, fastag: 500, accessories: 8000, msp: 0, sosKit: 0, autoCard: 0 },
+      { model: "EECO", variant: "5 Str Standard MT", colorType: "(M)", exShowroom: 532000, insurance: 26500, roadTax: 63840, safetyRegn: 1500, tcs: 0, fastag: 500, accessories: 8000, msp: 0, sosKit: 0, autoCard: 0 }
+    ];
 
-// ==================== COMPETITOR COMPARISON MATRIX ====================
-const COMPARISONS = [
-  {
-    id: "victoris_creta",
-    arenaModel: "VICTORIS",
-    rivalName: "Hyundai Creta",
-    otherRivals: ["Kia Seltos", "Toyota Hyryder"],
-    title: "Victoris vs Hyundai Creta",
-    arenaName: "Maruti Victoris",
-    rows: [
-      ["1. Mileage (Hybrid / Petrol)", "27.97 km/l Strong Hybrid | 21.18 Petrol", "17.4 – 18.4 km/l Petrol (No Hybrid)"],
-      ["2. Factory S-CNG Option", "Available (Full Boot Underbody CNG)", "Not Available"],
-      ["3. Safety & ADAS Suite", "6 Airbags Std + Level-2 ADAS + 360° Cam", "6 Airbags + ADAS (Top Variant Only)"],
-      ["4. Sunroof & Cabin Comfort", "Panoramic Sunroof + Ventilated Seats", "Panoramic Sunroof + Ventilated Seats"],
-      ["5. Cockpit Tech & HUD", "Head-Up Display (HUD) + 10.1\" Pro+", "10.25\" Screen (No HUD)"],
-      ["6. All-Wheel Drive Option", "AllGrip Select AWD Available", "Front-Wheel Drive Only"],
-      ["7. Service Network Reach", "4,500+ Arena Workshops Nationwide", "Limited Rural/Tier-3 Service"],
-      ["8. 5-Yr Maintenance & Resale", "Lowest Running Cost & #1 SUV Resale", "Higher Spares & Maintenance Cost"]
-    ],
-    tamilNotes: [
-      "Hyundai Creta-வில் இல்லாத Strong Hybrid (27.97 km/l) மற்றும் கம்பெனி ஃபிட்டட் S-CNG ஆப்ஷன் Victoris-ல் உள்ளது.",
-      "Victoris-ல் Head-Up Display (HUD), Panoramic Sunroof, Ventilated Seats மற்றும் Level-2 ADAS ஆகிய அனைத்து பிரீமியம் வசதிகளும் உள்ளன.",
-      "பெட்ரோல் செலவில் Creta-வை விட லிட்டருக்கு 9 கி.மீ வரை கூடுதல் மைலேஜ் தருவதால் ஆண்டுக்கு ₹45,000+ சேமிக்கலாம்.",
-      "Maruti Suzuki-யின் குறைந்த சர்வீஸ் செலவு மற்றும் அதிக ரீசேல் மதிப்பு Victoris-ன் மிகப் பெரிய பலம்."
-    ]
-  },
-  {
-    id: "victoris_seltos",
-    arenaModel: "VICTORIS",
-    rivalName: "Kia Seltos",
-    otherRivals: ["Hyundai Creta", "Honda Elevate"],
-    title: "Victoris vs Kia Seltos",
-    arenaName: "Maruti Victoris",
-    rows: [
-      ["1. Fuel Efficiency Leader", "27.97 km/l Strong Hybrid | 21.18 Petrol", "17.0 – 17.9 km/l Petrol"],
-      ["2. Factory S-CNG SUV", "Available with Underbody Twin-Cylinder", "Not Available"],
-      ["3. Safety & Driver Assist", "6 Airbags Std + Level-2 ADAS + 360° Cam", "6 Airbags + ADAS (Higher Trims)"],
-      ["4. Sunroof & Comfort", "Panoramic Sunroof + Ventilated Front Seats", "Panoramic Sunroof + Ventilated Seats"],
-      ["5. Ride Comfort & Suspension", "Tuned for Indian Roads & Speed Breakers", "Stiffer Sporty Ride Quality"],
-      ["6. Drivetrain Versatility", "2WD, AllGrip AWD & Strong Hybrid", "2WD Only"],
-      ["7. Spare Parts & Service", "Affordable Spares Across Every Town", "Expensive Body & Service Parts"],
-      ["8. Long-Term Resale Value", "Highest Pre-Owned Demand & Resale", "Moderate Resale Value"]
-    ],
-    tamilNotes: [
-      "Kia Seltos-ஐ விட Victoris Strong Hybrid லிட்டருக்கு சுமார் 10 கி.மீ கூடுதல் மைலேஜ் (27.97 km/l) தருகிறது.",
-      "இந்திய சாலைகளுக்கு ஏற்ற மென்மையான சஸ்பென்ஷன் மற்றும் AllGrip AWD வசதி Victoris-ல் உள்ளது.",
-      "உதிரிபாகங்கள் விலை, சர்வீஸ் நெட்வொர்க் மற்றும் மறுவிற்பனை விலையில் Victoris நிகரற்றது."
-    ]
-  },
-  {
-    id: "dzire_aura",
-    arenaModel: "DAZZLING NEW DZIRE",
-    rivalName: "Hyundai Aura",
-    otherRivals: ["Honda Amaze", "Tata Tigor"],
-    title: "Dazzling New Dzire vs Hyundai Aura",
-    arenaName: "New Dzire",
-    rows: [
-      ["1. Safety Rating & Airbags", "5-Star GNCAP | 6 Airbags & ESP Std", "2-Star GNCAP | 6 Airbags"],
-      ["2. Petrol Mileage (ARAI)", "24.79 – 25.71 km/l (Best-in-Class)", "17.0 – 20.5 km/l"],
-      ["3. Factory S-CNG Mileage", "33.73 km/kg (Highest Sedan CNG)", "28.4 km/kg"],
-      ["4. Sunroof & 360° Camera", "Electric Sunroof + 360° HD Camera", "Not Available"],
-      ["5. Touchscreen & Connectivity", "9\" SmartPlay Pro+ Wireless CarPlay", "8\" Wired Touchscreen"],
-      ["6. Engine & Refinement", "1.2L Z-Series High-Torque Dual VVT", "1.2L Kappa 4-Cyl"],
-      ["7. Rear Cabin & Boot Space", "382L Boot + Rear AC & Fast Charging", "402L Boot + Rear AC"],
-      ["8. Service Cost & Resale", "Lowest Maintenance & #1 Sedan Resale", "Higher Spares & Moderate Resale"]
-    ],
-    tamilNotes: [
-      "பாதுகாப்பில் புதிய Dzire 5-Star GNCAP ரேட்டிங் பெற்றுள்ளது; ஆனால் Hyundai Aura 2-Star மட்டுமே.",
-      "மைலேஜில் Dzire பெட்ரோலில் லிட்டருக்கு 5 கி.மீ கூடுதலாகவும் (25.71 km/l), CNG-யில் கிலோவுக்கு 5 கி.மீ கூடுதலாகவும் (33.73 km/kg) தருகிறது.",
-      "Aura காரில் இல்லாத Electric Sunroof, 360 டிகிரி கேமரா மற்றும் பெரிய 9-இன்ச் வயர்லெஸ் டச்ஸ்கிரீன் Dzire-ல் உள்ளது.",
-      "5 வருட பராமரிப்புச் செலவு மற்றும் மறுவிற்பனை விலையில் Dzire எப்போதும் முதலிடத்தில் உள்ளது."
-    ]
-  },
-  {
-    id: "dzire_amaze",
-    arenaModel: "DAZZLING NEW DZIRE",
-    rivalName: "Honda Amaze",
-    otherRivals: ["Hyundai Aura", "Tata Tigor"],
-    title: "Dazzling New Dzire vs Honda Amaze",
-    arenaName: "New Dzire",
-    rows: [
-      ["1. Starting Price Advantage", "Starts ₹1.20L More Affordable", "Higher Starting Price"],
-      ["2. Safety Rating & Airbags", "5-Star GNCAP | 6 Airbags & ESP Std", "6 Airbags + ADAS (Top Trim)"],
-      ["3. Petrol Mileage (ARAI)", "24.79 – 25.71 km/l", "18.65 – 19.46 km/l"],
-      ["4. Factory S-CNG Option", "Available (33.73 km/kg)", "Not Available"],
-      ["5. Sunroof & 360° Camera", "Electric Sunroof + 360° HD Camera", "No Sunroof / No 360° Cam"],
-      ["6. Infotainment & Wireless", "9\" SmartPlay Pro+ + Wireless Charger", "8\" Screen"],
-      ["7. Service Network Reach", "4,500+ Workshops Across India", "Limited Tier-2/3 Reach"],
-      ["8. 5-Yr Maintenance & Resale", "Segment Benchmark Resale Value", "Moderate Resale Value"]
-    ],
-    tamilNotes: [
-      "Honda Amaze காரில் கம்பெனி ஃபிட்டட் CNG ஆப்ஷன் கிடையாது; Dzire-ல் 33.73 km/kg மைலேஜ் தரும் S-CNG உள்ளது.",
-      "பெட்ரோல் மாடலிலும் Amaze-ஐ விட Dzire லிட்டருக்கு 6 கி.மீ கூடுதல் மைலேஜ் தருவதால் ஆண்டுக்கு ₹30,000 வரை மிச்சமாகும்.",
-      "வேலூர் மற்றும் சுற்றுவட்டார நகரங்களில் Maruti சர்வீஸ் சென்டர்கள் மற்றும் உதிரிபாகங்கள் மிக எளிதாகக் கிடைக்கும்."
-    ]
-  },
-  {
-    id: "swift_nios",
-    arenaModel: "SWIFT",
-    rivalName: "Hyundai Grand i10 Nios",
-    otherRivals: ["Tata Tiago", "Tata Altroz"],
-    title: "All-New Swift vs Hyundai Grand i10 Nios",
-    arenaName: "All-New Swift",
-    rows: [
-      ["1. Petrol Mileage (ARAI)", "24.80 – 25.75 km/l (Segment #1)", "18.0 – 20.7 km/l"],
-      ["2. Factory S-CNG Mileage", "32.85 km/kg", "27.0 km/kg"],
-      ["3. Standard Safety Suite", "6 Airbags, ESP & Hill Hold Std", "6 Airbags, ESP (Higher Trims)"],
-      ["4. Infotainment & Audio", "9\" SmartPlay Pro+ + Arkamys Sound", "8\" Wired Touchscreen"],
-      ["5. Wireless Convenience", "Wireless CarPlay/Auto + Phone Charger", "Wired CarPlay/Auto"],
-      ["6. Driving & Handling", "Sporty Agile Chassis & 4.8m Turning", "Soft City Suspension"],
-      ["7. Rear Comfort & Charging", "Rear AC Vents + Dual Fast USB Ports", "Rear AC Vents"],
-      ["8. Resale & Service Cost", "#1 Hatchback Resale in India", "Higher Service Cost"]
-    ],
-    tamilNotes: [
-      "Z-Series இன்ஜின் மூலம் புதிய Swift பெட்ரோலில் 25.75 km/l மைலேஜ் தருகிறது — Nios-ஐ விட சுமார் 5 km/l அதிகம்.",
-      "Swift-ல் 9-இன்ச் வயர்லெஸ் டச்ஸ்கிரீன் மற்றும் Arkamys சவுண்ட் சிஸ்டம் உள்ளது.",
-      "இளைஞர்களுக்கான ஸ்போர்ட்டி தோற்றம் மற்றும் அதிக ரீசேல் மதிப்பில் Swift நிகரற்றது."
-    ]
-  },
-  {
-    id: "brezza_nexon",
-    arenaModel: "BREZZA",
-    rivalName: "Tata Nexon",
-    otherRivals: ["Hyundai Venue", "Kia Sonet"],
-    title: "Brezza vs Tata Nexon",
-    arenaName: "Maruti Brezza",
-    rows: [
-      ["1. Engine Refinement", "1.5L 4-Cyl Smooth K15C Smart Hybrid", "1.2L 3-Cyl Turbo (More Vibration)"],
-      ["2. Automatic Transmission", "6-Speed Torque Converter AT + Paddle", "6-Speed AMT / 7-Speed DCA"],
-      ["3. Petrol & CNG Mileage", "19.89 km/l Petrol | 25.51 km/kg CNG", "17.44 km/l Petrol | 24.0 CNG"],
-      ["4. Head-Up Display (HUD)", "Yes (Segment Exclusive Cockpit Tech)", "Not Available"],
-      ["5. Camera & Infotainment", "360° HD View Camera + 9\" Pro+ Screen", "360° Camera + 10.25\" Screen"],
-      ["6. Sunroof & Ground Clearance", "Electric Sunroof + 198mm Clearance", "Electric Sunroof + 208mm"],
-      ["7. Electronics Reliability", "Zero-Glitch Proven Suzuki Tech", "Frequent Screen/Sensor Glitches"],
-      ["8. Service & Resale Value", "Fastest Service & Highest SUV Resale", "Longer Service Wait & Lower Resale"]
-    ],
-    tamilNotes: [
-      "Brezza-வில் 1.5 லிட்டர் 4-சிலிண்டர் இன்ஜின் இருப்பதால் சத்தமும் அதிர்வும் இல்லாமல் மிக ஸ்மூத்தாக இயங்கும்.",
-      "Brezza-வின் 6-Speed Torque Converter ஆட்டோமேட்டிக் கியர்பாக்ஸ் டிராபிக்கில் மிகச் சிறப்பாகச் செயல்படும்.",
-      "Head-Up Display (HUD) வசதி மற்றும் குறைந்த சர்வீஸ் செலவு Brezza-வின் மிகப் பெரிய பலம்."
-    ]
-  },
-  {
-    id: "ertiga_carens",
-    arenaModel: "ERTIGA",
-    rivalName: "Kia Carens",
-    otherRivals: ["Toyota Rumion", "Mahindra Bolero Neo"],
-    title: "Ertiga vs Kia Carens",
-    arenaName: "Maruti Ertiga",
-    rows: [
-      ["1. Purchase Price Advantage", "₹1.80L – ₹5.00L More Affordable", "Much Higher Entry & Top Price"],
-      ["2. Petrol Mileage (ARAI)", "20.51 km/l (Smart Hybrid Tech)", "15.7 – 16.5 km/l"],
-      ["3. Factory S-CNG Option", "Available (26.11 km/kg)", "Not Available"],
-      ["4. Automatic Gearbox", "6-Speed Torque Converter AT + Paddle", "iMT / DCT / 6AT (Costly)"],
-      ["5. 2nd & 3rd Row Cooling", "Roof-Mounted Dedicated Rear AC", "Roof-Mounted Rear AC"],
-      ["6. Seating & Practicality", "One-Touch Recline + Air-Cooled Cups", "Good 3rd Row Space"],
-      ["7. Spare Parts & Maintenance", "Lowest Service Cost in 7-Seaters", "Expensive Spares & Body Parts"],
-      ["8. Resale & Fleet Trust", "India's #1 MPV Resale Value", "Moderate Resale Demand"]
-    ],
-    tamilNotes: [
-      "Kia Carens-ஐ விட Ertiga ஆரம்ப விலையிலேயே சுமார் ₹1.8 லட்சம் வரை குறைவு மற்றும் S-CNG (26.11 km/kg) வசதியும் உள்ளது.",
-      "பெட்ரோல் மாடலிலும் Smart Hybrid மூலம் 20.51 km/l மைலேஜ் தருவதால் குடும்பச் செலவு குறையும்.",
-      "உதிரிபாகங்கள் விலை மற்றும் மறுவிற்பனை மதிப்பில் Ertiga இந்தியாவின் நம்பர் 1 7-சீட்டர் கார்."
-    ]
-  },
-  {
-    id: "wagonr_tiago",
-    arenaModel: "WAGON-R",
-    rivalName: "Tata Tiago",
-    otherRivals: ["Hyundai Grand i10 Nios", "Maruti Celerio"],
-    title: "Wagon-R vs Tata Tiago",
-    arenaName: "Maruti Wagon-R",
-    rows: [
-      ["1. Cabin & Entry Comfort", "Tall-Boy Easy Ingress/Egress for Elders", "Low-Slung Hatchback Stance"],
-      ["2. Luggage Boot Space", "341 Litres (100L Larger Boot)", "242 Litres"],
-      ["3. Petrol Mileage (ARAI)", "25.19 km/l (Idle Start-Stop)", "20.09 km/l"],
-      ["4. Factory S-CNG Mileage", "34.05 km/kg (Segment Leader)", "26.49 km/kg"],
-      ["5. Engine Refinement", "1.0L & Smooth 1.2L 4-Cylinder Option", "1.2L 3-Cylinder Engine Only"],
-      ["6. Automatic & Hill Hold", "5-Speed AGS with Hill Hold Assist", "5-Speed AMT"],
-      ["7. Infotainment & Controls", "7\" SmartPlay Studio + Steering Controls", "7\" Harman Touchscreen"],
-      ["8. Resale & Service Cost", "Unmatched Family Car Resale Value", "Lower Resale & Higher Spares"]
-    ],
-    tamilNotes: [
-      "Wagon-R காரில் 341 லிட்டர் பூட் ஸ்பேஸ் உள்ளது (Tiago-வில் 242 லிட்டர் மட்டுமே).",
-      "CNG மைலேஜில் Wagon-R 34.05 km/kg தருவதால் Tiago-வை விட கிலோவுக்கு 7.5 கி.மீ அதிகம் ஓடும்.",
-      "உயரமான Tall-Boy வடிவமைப்பால் வயதானவர்கள் ஏறி இறங்க மிகவும் வசதியானது."
-    ]
-  }
-];
-
-const ARENA_COMPARE_SPECS = {
-  "VICTORIS": {
-    name: "Maruti Victoris",
-    specs: [
-      "6 Airbags Std + Level-2 ADAS + 360° Cam",
-      "27.97 km/l Strong Hybrid | 21.18 Petrol",
-      "Available (Full Boot Underbody S-CNG)",
-      "Panoramic Sunroof (in (O)) + Ventilated Seats",
-      "Head-Up Display (HUD) + 10.1\" Pro+",
-      "1.5L Strong Hybrid / K15C Smart Hybrid",
-      "AllGrip AWD Option + Spacious 5-Seater",
-      "Lowest Running Cost & #1 SUV Resale"
-    ]
-  },
-  "DAZZLING NEW DZIRE": {
-    name: "New Dzire",
-    specs: [
-      "5-Star GNCAP | 6 Airbags & ESP Std",
-      "24.79 – 25.71 km/l (Best-in-Class)",
-      "33.73 km/kg (Highest Sedan CNG)",
-      "Electric Sunroof + 360° HD Camera",
-      "9\" SmartPlay Pro+ Wireless CarPlay",
-      "1.2L Z-Series High-Torque Dual VVT",
-      "382L Boot + Rear AC & Fast Charging",
-      "Lowest Maintenance & #1 Sedan Resale"
-    ]
-  },
-  "SWIFT": {
-    name: "All-New Swift",
-    specs: [
-      "6 Airbags, ESP & Hill Hold Std",
-      "24.80 – 25.75 km/l (Segment #1)",
-      "32.85 km/kg Factory S-CNG",
-      "LED Projector Headlamps + Reverse Cam",
-      "9\" SmartPlay Pro+ + Arkamys Sound",
-      "1.2L Z-Series Z12E Petrol / S-CNG",
-      "Rear AC Vents + Dual Fast USB Ports",
-      "#1 Hatchback Resale in India"
-    ]
-  },
-  "BREZZA": {
-    name: "Maruti Brezza",
-    specs: [
-      "6 Airbags, ESP, Hill Hold | 4-Star GNCAP",
-      "19.89 km/l Petrol (Smart Hybrid)",
-      "25.51 km/kg Factory S-CNG SUV",
-      "Electric Sunroof + 360° HD Camera",
-      "Head-Up Display (HUD) + 9\" Pro+ Screen",
-      "1.5L 4-Cyl Smooth K15C Smart Hybrid",
-      "198mm Ground Clearance + 328L Boot",
-      "Fastest Service & Highest SUV Resale"
-    ]
-  },
-  "ERTIGA": {
-    name: "Maruti Ertiga",
-    specs: [
-      "4 Airbags, ESP & Hill Hold Std",
-      "20.51 km/l (Smart Hybrid Tech)",
-      "26.11 km/kg Factory S-CNG MPV",
-      "Projector Headlamps + Machined Alloys",
-      "7\" SmartPlay Pro + Cruise Control",
-      "1.5L K15C Smart Hybrid + 6-Speed AT",
-      "True 7-Seater + Roof-Mounted Rear AC",
-      "India's #1 MPV Resale Value"
-    ]
-  },
-  "WAGON-R": {
-    name: "Maruti Wagon-R",
-    specs: [
-      "Dual Airbags, ABS+EBD, ESP & Hill Hold",
-      "25.19 km/l (Idle Start-Stop)",
-      "34.05 km/kg (Segment Leader CNG)",
-      "Front Fog Lamps + Rear Wiper/Washer",
-      "7\" SmartPlay Studio + Steering Controls",
-      "1.0L & Smooth 1.2L 4-Cyl DualJet",
-      "Tall-Boy Cabin + 341L Large Boot",
-      "Unmatched Family Car Resale Value"
-    ]
-  },
-  "CELERIO": {
-    name: "Maruti Celerio",
-    specs: [
-      "Dual Airbags, ABS+EBD & Hill Hold (AGS)",
-      "26.68 km/l (India's #1 Petrol Mileage)",
-      "34.43 km/kg Factory S-CNG",
-      "Push Button Start/Stop + 15\" Black Alloys",
-      "7\" SmartPlay Studio + Steering Controls",
-      "1.0L K10C DualJet Dual VVT ISS",
-      "313L Segment-Leading Boot Space",
-      "Lowest Running Cost & High Resale"
-    ]
-  },
-  "S-PRESSO": {
-    name: "Maruti S-Presso",
-    specs: [
-      "Dual Airbags, ABS+EBD, ESP & Hill Hold",
-      "25.30 km/l Petrol (Idle Start-Stop)",
-      "32.73 km/kg Factory S-CNG",
-      "180mm High SUV Ground Clearance",
-      "7\" SmartPlay Studio + Digital Cluster",
-      "1.0L K10C DualJet Petrol / AGS",
-      "Commanding High Seating + 4.5m Radius",
-      "Ultra-Low Maintenance & High Resale"
-    ]
-  },
-  "ALTO K10": {
-    name: "Maruti Alto K10",
-    specs: [
-      "Dual Airbags, ABS+EBD, ESP & Sensors",
-      "24.90 km/l Petrol (K10C DualJet)",
-      "33.85 km/kg Factory S-CNG",
-      "Compact City Agility + Roof Antenna",
-      "7\" SmartPlay Studio + 4 Speakers",
-      "1.0L K10C DualJet 5MT / AGS Auto",
-      "Comfortable 5-Seater + HEARTECT Body",
-      "Lowest Total Ownership Cost & #1 Resale"
-    ]
-  },
-  "EECO": {
-    name: "Maruti Eeco",
-    specs: [
-      "Dual Airbags, ABS+EBD & Reverse Sensors",
-      "19.71 km/l Petrol (1.2L K12N)",
-      "26.78 km/kg Factory S-CNG",
-      "Wide Sliding Doors + Reclining Front Seats",
-      "Digital Instrument Cluster + Heater/AC",
-      "1.2L K12N 4-Cyl High-Torque Engine",
-      "5 & 7-Seater Options + 540L Cargo Boot",
-      "Highest Commercial & Family Resale"
-    ]
-  }
-};
-
-const CUSTOM_RIVAL_DB = [
-  {
-    keys: ["sonet", "kia sonet"],
-    name: "Kia Sonet",
-    specs: [
-      "6 Airbags + ADAS (Top Variant Only)",
-      "18.4 – 19.2 km/l Petrol",
-      "Not Available (No Factory CNG)",
-      "Sunroof + 360° Cam (Higher Trims Only)",
-      "8\" / 10.25\" Touchscreen (No HUD)",
-      "1.2L NA / 1.0L Turbo Petrol",
-      "385L Boot (Tighter Rear Knee Room)",
-      "Expensive Spares & Service Cost"
-    ],
-    tamilNotes: [
-      "Kia Sonet காரில் கம்பெனி ஃபிட்டட் CNG ஆப்ஷன் கிடையாது; ஆனால் Maruti கார்களில் அதிக மைலேஜ் தரும் S-CNG உள்ளது.",
-      "Kia Sonet-ஐ விட Maruti கார்களின் பராமரிப்புச் செலவு, உதிரிபாகங்கள் விலை மற்றும் ரீசேல் மதிப்பு மிகச் சிறந்தது."
-    ]
-  },
-  {
-    keys: ["venue", "hyundai venue"],
-    name: "Hyundai Venue",
-    specs: [
-      "6 Airbags + ADAS (Top Variant Only)",
-      "17.5 – 18.3 km/l Petrol",
-      "Not Available (No Factory CNG)",
-      "Electric Sunroof (No 360° Camera)",
-      "8\" Touchscreen (No Head-Up Display)",
-      "1.2L Kappa / 1.0L Turbo Petrol",
-      "350L Boot + Compact Rear Seat",
-      "Higher Maintenance & Lower Resale"
-    ],
-    tamilNotes: [
-      "Hyundai Venue-வில் 360 டிகிரி கேமரா, Head-Up Display மற்றும் கம்பெனி CNG வசதி கிடையாது.",
-      "மைலேஜ் மற்றும் குறைந்த சர்வீஸ் செலவில் Maruti கார் Venue-வை விட ஆண்டுக்கு ₹30,000+ மிச்சப்படுத்தும்."
-    ]
-  },
-  {
-    keys: ["creta", "hyundai creta"],
-    name: "Hyundai Creta",
-    specs: [
-      "6 Airbags + ADAS (Top Variant Only)",
-      "17.4 – 18.4 km/l Petrol (No Hybrid)",
-      "Not Available (No Factory CNG)",
-      "Panoramic Sunroof + Ventilated Seats",
-      "10.25\" Screen (No Head-Up Display)",
-      "1.5L MPi / 1.5L Turbo Petrol",
-      "Front-Wheel Drive Only (No AWD)",
-      "Higher Spares & Maintenance Cost"
-    ],
-    tamilNotes: [
-      "Hyundai Creta-வில் இல்லாத Strong Hybrid (27.97 km/l) மற்றும் கம்பெனி S-CNG ஆப்ஷன் Victoris-ல் உள்ளது."
-    ]
-  },
-  {
-    keys: ["seltos", "kia seltos"],
-    name: "Kia Seltos",
-    specs: [
-      "6 Airbags + ADAS (Higher Trims)",
-      "17.0 – 17.9 km/l Petrol",
-      "Not Available (No Factory CNG)",
-      "Panoramic Sunroof + Ventilated Seats",
-      "10.25\" Dual Screen Cockpit",
-      "1.5L NA / 1.5L Turbo Petrol",
-      "Stiffer Ride Quality + 2WD Only",
-      "Expensive Body & Service Parts"
-    ],
-    tamilNotes: [
-      "Kia Seltos-ஐ விட Maruti SUV-களில் மென்மையான சஸ்பென்ஷன், குறைந்த உதிரிபாக விலை மற்றும் அதிக மைலேஜ் கிடைக்கும்."
-    ]
-  },
-  {
-    keys: ["punch", "tata punch"],
-    name: "Tata Punch",
-    specs: [
-      "5-Star GNCAP | Dual Airbags (No ESP Std)",
-      "18.8 – 20.09 km/l Petrol",
-      "26.99 km/kg iCNG",
-      "Sunroof in Top Trim (No 360° Cam)",
-      "7\" / 10.25\" Touchscreen",
-      "1.2L 3-Cyl Revotron (More Vibration)",
-      "366L Boot + Compact Cabin",
-      "Longer Service Wait & Lower Resale"
-    ],
-    tamilNotes: [
-      "Tata Punch-ல் 3-சிலிண்டர் இன்ஜின் அதிர்வு (Vibration) அதிகம்; Maruti கார்களில் மிக ஸ்மூத்தான இன்ஜின் மற்றும் 25+ km/l மைலேஜ் கிடைக்கும்."
-    ]
-  },
-  {
-    keys: ["exter", "hyundai exter"],
-    name: "Hyundai Exter",
-    specs: [
-      "6 Airbags Standard",
-      "19.2 – 19.4 km/l Petrol",
-      "27.1 km/kg Hy-CNG",
-      "Single-Pane Sunroof (No 360° Cam)",
-      "8\" Touchscreen + Dashcam",
-      "1.2L 4-Cyl Kappa Petrol",
-      "391L Boot + Tall Stance",
-      "Higher Spare Parts & Service Cost"
-    ],
-    tamilNotes: [
-      "Hyundai Exter-ஐ விட Maruti கார்களில் 5–6 km/l கூடுதல் மைலேஜும் குறைந்த சர்வீஸ் செலவும் கிடைக்கும்."
-    ]
-  },
-  {
-    keys: ["tigor", "tata tigor"],
-    name: "Tata Tigor",
-    specs: [
-      "4-Star GNCAP | Dual Airbags",
-      "19.28 km/l Petrol",
-      "26.49 km/kg iCNG",
-      "No Sunroof / No 360° Camera",
-      "7\" Harman Touchscreen",
-      "1.2L 3-Cyl Revotron Engine",
-      "419L Boot (Smaller Rear Cabin)",
-      "Lower Resale & Higher Maintenance"
-    ],
-    tamilNotes: [
-      "Tata Tigor-ஐ விட Maruti கார்களில் 6 ஏர்பேக்குகள், அதிக மைலேஜ் (25.71 km/l Petrol / 33.73 km/kg CNG) மற்றும் மிக அதிக ரீசேல் மதிப்பு உள்ளது."
-    ]
-  },
-  {
-    keys: ["tiago", "tata tiago"],
-    name: "Tata Tiago",
-    specs: [
-      "4-Star GNCAP | Dual Airbags",
-      "19.0 – 20.09 km/l Petrol",
-      "26.49 km/kg iCNG",
-      "No Sunroof / Basic Styling",
-      "7\" Harman Touchscreen",
-      "1.2L 3-Cyl Revotron (Noisy Cabin)",
-      "242L Small Boot Space",
-      "Lower Resale Value"
-    ],
-    tamilNotes: [
-      "Tata Tiago-வை விட Maruti கார்களில் அதிக மைலேஜ், ஸ்மூத்தான இன்ஜின் மற்றும் குறைந்த சர்வீஸ் செலவு கிடைக்கும்."
-    ]
-  },
-  {
-    keys: ["altroz", "tata altroz"],
-    name: "Tata Altroz",
-    specs: [
-      "5-Star GNCAP | 6 Airbags (Select Trims)",
-      "19.33 km/l Petrol",
-      "26.20 km/kg iCNG",
-      "Sunroof + 360° Cam (Top Trim)",
-      "10.25\" Touchscreen",
-      "1.2L 3-Cyl Revotron Engine",
-      "345L Boot + Low Ground Clearance",
-      "Higher Maintenance & Moderate Resale"
-    ],
-    tamilNotes: [
-      "Tata Altroz-ஐ விட Maruti கார்களில் பெட்ரோல் & CNG மைலேஜ் மிக அதிகம் மற்றும் சர்வீஸ் செலவு பாதியாகக் குறையும்."
-    ]
-  },
-  {
-    keys: ["nexon", "tata nexon"],
-    name: "Tata Nexon",
-    specs: [
-      "5-Star GNCAP | 6 Airbags Std",
-      "17.44 km/l Petrol",
-      "24.0 km/kg iCNG",
-      "Electric Sunroof + 360° Camera",
-      "10.25\" Screen (No Head-Up Display)",
-      "1.2L 3-Cyl Turbo (More Vibration)",
-      "382L Boot + 208mm Clearance",
-      "Longer Service Wait & Lower Resale"
-    ],
-    tamilNotes: [
-      "Tata Nexon-ஐ விட Maruti SUV-களில் 4-சிலிண்டர் ஸ்மூத் இன்ஜின், சிறந்த மைலேஜ் மற்றும் நம்பகமான சர்வீஸ் உள்ளது."
-    ]
-  },
-  {
-    keys: ["aura", "hyundai aura"],
-    name: "Hyundai Aura",
-    specs: [
-      "2-Star GNCAP | 6 Airbags",
-      "17.0 – 20.5 km/l Petrol",
-      "28.4 km/kg CNG",
-      "Not Available (No Sunroof / 360° Cam)",
-      "8\" Wired Touchscreen",
-      "1.2L Kappa 4-Cyl",
-      "402L Boot + Rear AC",
-      "Higher Spares & Moderate Resale"
-    ],
-    tamilNotes: [
-      "Hyundai Aura-வை விட Maruti கார்களில் 5–6 km/l கூடுதல் மைலேஜ் மற்றும் அதிக மறுவிற்பனை மதிப்பு உள்ளது."
-    ]
-  },
-  {
-    keys: ["amaze", "honda amaze"],
-    name: "Honda Amaze",
-    specs: [
-      "6 Airbags + ADAS (Top Trim)",
-      "18.65 – 19.46 km/l Petrol",
-      "Not Available (No Factory CNG)",
-      "No Sunroof / No 360° Camera",
-      "8\" Touchscreen",
-      "1.2L i-VTEC Petrol",
-      "416L Boot Space",
-      "Limited Tier-2/3 Service & Moderate Resale"
-    ],
-    tamilNotes: [
-      "Honda Amaze-ல் கம்பெனி CNG வசதி இல்லை; Maruti கார்களில் 33+ km/kg CNG மைலேஜும் பரவலான சர்வீஸ் நெட்வொர்க்கும் உள்ளது."
-    ]
-  },
-  {
-    keys: ["carens", "kia carens"],
-    name: "Kia Carens",
-    specs: [
-      "6 Airbags + ESP Std",
-      "15.7 – 16.5 km/l Petrol",
-      "Not Available (No Factory CNG)",
-      "Sunroof in Higher Trims Only",
-      "8\" / 10.25\" Touchscreen",
-      "1.5L NA / 1.5L Turbo Petrol",
-      "7-Seater + Roof AC Vents",
-      "Expensive Spares & Higher Price"
-    ],
-    tamilNotes: [
-      "Kia Carens-ஐ விட Maruti கார்களில் விலை மிகக் குறைவு, S-CNG வசதி உள்ளது மற்றும் பராமரிப்புச் செலவு மிகவும் சிக்கனமானது."
-    ]
-  },
-  {
-    keys: ["kwid", "renault kwid"],
-    name: "Renault Kwid",
-    specs: [
-      "1-Star GNCAP | Dual Airbags",
-      "21.46 – 22.3 km/l Petrol",
-      "Not Available (No Factory CNG)",
-      "Basic Styling (No Rear Power Windows)",
-      "8\" MediaNAV Touchscreen",
-      "1.0L 3-Cyl SCe Engine",
-      "279L Boot Space",
-      "Very Low Resale & Limited Service"
-    ],
-    tamilNotes: [
-      "Renault Kwid-ஐ விட Maruti கார்களில் அதிக மைலேஜ் (25+ km/l Petrol & 33+ km/kg CNG), சிறந்த ரீசேல் மதிப்பு மற்றும் எங்கும் கிடைக்கும் சர்வீஸ் வசதி உள்ளது."
-    ]
-  },
-  {
-    keys: ["3xo", "xuv 3xo", "xuv300", "mahindra"],
-    name: "Mahindra XUV 3XO",
-    specs: [
-      "5-Star BNCAP | 6 Airbags + ADAS",
-      "18.06 – 20.1 km/l Petrol",
-      "Not Available (No Factory CNG)",
-      "Panoramic Sunroof + 360° Cam (Top)",
-      "10.25\" Screen (No Head-Up Display)",
-      "1.2L 3-Cyl Turbo Petrol",
-      "364L Boot Space",
-      "Higher Fuel & Maintenance Cost"
-    ],
-    tamilNotes: [
-      "Mahindra XUV 3XO-வில் CNG ஆப்ஷன் கிடையாது; Maruti SUV-களில் அதிக மைலேஜ், குறைந்த சர்வீஸ் செலவு மற்றும் நம்பகமான எலக்ட்ரானிக்ஸ் உள்ளது."
-    ]
-  },
-  {
-    keys: ["hyryder", "toyota hyryder", "taisor", "glanza", "rumion"],
-    name: "Toyota Rival",
-    specs: [
-      "6 Airbags + ESP & Hill Hold",
-      "19.3 – 27.97 km/l",
-      "25.5 – 26.6 km/kg CNG",
-      "Similar Platform Features",
-      "9\" SmartPlay Infotainment",
-      "1.2L / 1.5L K-Series / Hybrid",
-      "Comparable Cabin & Boot Space",
-      "Longer Waiting Period vs Arena"
-    ],
-    tamilNotes: [
-      "Maruti Arena கார்களில் உடனடி டெலிவரி (Ready Stock), சிறப்பான சலுகைகள் மற்றும் பரந்த சர்வீஸ் நெட்வொர்க் கிடைக்கும்."
-    ]
-  }
-];
-
-const COMPARISON_ROW_LABELS = [
-  "1. Safety Rating & Airbags",
-  "2. Petrol Mileage (ARAI)",
-  "3. Factory S-CNG Option",
-  "4. Sunroof & Exterior Tech",
-  "5. Infotainment & Cockpit",
-  "6. Engine & Transmission",
-  "7. Cabin, Space & Utility",
-  "8. Service Cost & Resale"
-];
-
-function lookupCustomRival(inputText) {
-  const clean = (inputText || "").trim();
-  if (!clean) return null;
-  const lower = clean.toLowerCase();
-  const matched = CUSTOM_RIVAL_DB.find(item => item.keys.some(k => lower.includes(k) || k.includes(lower)));
-  if (matched) {
-    return { label: clean, specs: matched.specs, tamilNotes: matched.tamilNotes };
-  }
-  return {
-    label: clean,
-    specs: [
-      "Standard Segment Airbags & ABS",
-      "17.5 – 19.5 km/l Petrol (Approx.)",
-      "Limited / No Factory CNG Option",
-      "Select Features in Top Trims Only",
-      "7\" – 8\" Standard Touchscreen",
-      "1.0L – 1.5L Segment Engine",
-      "Standard 5-Seater Cabin & Boot",
-      "Higher Spares & Moderate Resale"
-    ],
-    tamilNotes: [
-      `${clean} காருடன் ஒப்பிடும்போது Maruti Suzuki Arena கார்களில் அதிக மைலேஜ், குறைந்த பராமரிப்புச் செலவு மற்றும் மிக அதிக மறுவிற்பனை மதிப்பு (Resale Value) கிடைக்கும்.`,
-      `வேலூர் மற்றும் இந்தியா முழுவதும் 4,500-க்கும் மேற்பட்ட Maruti சர்வீஸ் சென்டர்கள் இருப்பதால் உதிரிபாகங்கள் உடனடியாகக் கிடைக்கும்.`
-    ]
-  };
-}
-
-// ==================== APPLICATION STATE ====================
-let priceListData = [...FALLBACK_PRICE_LIST];
-let stockData = [...FALLBACK_STOCK];
-let customerHistory = JSON.parse(localStorage.getItem("gc_customer_history") || "[]");
-let execProfile = JSON.parse(localStorage.getItem("gc_exec_profile") || '{"execName":"","execMobile":"","tlName":"","tlMobile":"","cmName":"","cmMobile":"","branchLocation":"Vellore","branchAddress":"","selectedRole":"exec"}');
-if (!execProfile.branchLocation) execProfile.branchLocation = "Vellore";
-if (!execProfile.selectedRole) execProfile.selectedRole = "exec";
-if (typeof execProfile.branchAddress !== "string") execProfile.branchAddress = "";
-
-let profileLongPressTimer = null;
-let activeCustomerState = { name: "", mobile: "", address: "", lastModel: "DAZZLING NEW DZIRE", lastVariantIndex: 0 };
-let lastStockUpdatedTimestamp = localStorage.getItem("gc_stock_last_updated") || `${getTodayFormatted()} | 09:30 AM`;
-let pendingDeleteIndex = null;
-
-const QUOTE_ROWS_CONFIG = [
-  { key: "exShowroom", label: "Ex-Showroom Cost", type: "add" },
-  { key: "insurance", label: "Insurance Zero Dep (3 Years TP, 1 Year OD)", type: "add" },
-  { key: "roadTax", label: "Lifetime Tax", type: "add" },
-  { key: "safetyRegn", label: "Road Safety Tax & Regn Fees", type: "add" },
-  { key: "tcs", label: "TCS 1%", type: "add" },
-  { key: "msp", label: "MSP+", type: "add" },
-  { key: "accessories", label: "Basic Accessories", type: "add" },
-  { key: "sosKit", label: "SOS KIT", type: "add" },
-  { key: "permit", label: "PROCEEDING & PERMIT", type: "add" },
-  { key: "autoCard", label: "Auto Card", type: "add" },
-  { key: "fastag", label: "Fastag", type: "add" },
-  { key: "consumerOffer", label: "Consumer Offer", type: "sub" },
-  { key: "corpOffer", label: "Corporate/Institution Offer", type: "sub" },
-  { key: "exchangeBonus", label: "Exchange Bonus", type: "sub" },
-  { key: "loanAmount", label: "LOAN AMOUNT", type: "sub" }
-];
-
-// ==================== INITIALIZATION ====================
-window.addEventListener("DOMContentLoaded", () => {
-  loadExecProfileUI();
-  updateHistoryBadge();
-  populateModelDropdowns();
-  populateKnowledgeModules();
-  renderStockFilters();
-  renderStockTable();
-  renderHistoryTable();
-  refreshAllQuoteLiveDisplays();
-  syncGoogleSheet(false);
-  initAndroidKeyboardHelper();
-});
-
-// ==================== ANDROID KEYBOARD ✓ DONE HELPER ====================
-function isAppleMobileDevice() {
-  return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-}
-
-function dismissActiveKeyboard() {
-  const activeEl = document.activeElement;
-  if (activeEl && typeof activeEl.blur === "function") activeEl.blur();
-  const bar = document.getElementById("androidKeyboardBar");
-  if (bar) bar.classList.add("hidden");
-}
-
-function applyEnterKeyHintDone(root = document) {
-  root.querySelectorAll("input").forEach(inp => {
-    if (!inp.hasAttribute("enterkeyhint")) inp.setAttribute("enterkeyhint", "done");
-  });
-}
-
-function initAndroidKeyboardHelper() {
-  applyEnterKeyHintDone(document);
-  const observer = new MutationObserver(() => applyEnterKeyHintDone(document));
-  observer.observe(document.body, { childList: true, subtree: true });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && e.target && e.target.tagName === "INPUT") {
-      e.preventDefault();
-      dismissActiveKeyboard();
+    if (!Array.isArray(priceListData) || priceListData.length === 0) {
+      priceListData = DEFAULT_PRICE_LIST;
     }
-  });
 
-  if (isAppleMobileDevice()) return;
+    const COMPARISON_ROW_LABELS = ["Engine", "Mileage (Petrol)", "Mileage (CNG)", "Safety", "Boot Space", "Ground Clearance", "Key Highlight"];
 
-  const bar = document.getElementById("androidKeyboardBar");
-  const labelEl = document.getElementById("androidKbLabel");
-  if (!bar) return;
+    const ARENA_COMPARE_SPECS = {
+      "VICTORIS": { name: "Victoris", specs: ["1.5L Hybrid / Petrol", "27.97 km/l", "26.60 km/kg", "5-Star | 6 Airbags", "Full Usable", "210 mm", "Level-2 ADAS, HUD"] },
+      "DAZZLING NEW DZIRE": { name: "New Dzire", specs: ["1.2L Z12E", "25.71 km/l", "33.73 km/kg", "5-Star GNCAP", "382 L", "163 mm", "Sunroof, 360° Cam"] },
+      "SWIFT": { name: "New Swift", specs: ["1.2L Z12E", "25.75 km/l", "32.85 km/kg", "6 Airbags Std", "265 L", "163 mm", "Z-Series, ESP Std"] },
+      "BREZZA": { name: "Brezza", specs: ["1.5L K15C", "19.89 km/l", "25.51 km/kg", "6 Airbags Std", "328 L", "198 mm", "Sunroof, HUD, 360°"] },
+      "ERTIGA": { name: "Ertiga", specs: ["1.5L K15C", "20.51 km/l", "26.11 km/kg", "4 Airbags, ESP", "209 L (All Up)", "185 mm", "7-Seater, Roof AC"] },
+      "WAGON-R": { name: "Wagon-R", specs: ["1.0L / 1.2L", "25.19 km/l", "34.05 km/kg", "Dual Airbags", "341 L", "165 mm", "Tall Boy Space"] },
+      "CELERIO": { name: "Celerio", specs: ["1.0L K10C", "26.68 km/l", "34.43 km/kg", "Dual Airbags", "313 L", "170 mm", "#1 Petrol Mileage"] },
+      "S-PRESSO": { name: "S-Presso", specs: ["1.0L K10C", "25.30 km/l", "32.73 km/kg", "Dual Airbags", "270 L", "180 mm", "4.5m Turn Radius"] },
+      "ALTO K10": { name: "Alto K10", specs: ["1.0L K10C", "24.90 km/l", "33.85 km/kg", "Dual Airbags", "214 L", "160 mm", "Best First Car"] },
+      "EECO": { name: "Eeco", specs: ["1.2L K12N", "19.71 km/l", "26.78 km/kg", "Dual Airbags", "540 L", "160 mm", "5/7 Str Sliding"] }
+    };
 
-  const positionBarAboveKeyboard = () => {
-    if (bar.classList.contains("hidden")) return;
-    if (window.visualViewport) {
-      const vv = window.visualViewport;
-      const offsetBottom = Math.max(0, window.innerHeight - (vv.height + vv.offsetTop));
-      bar.style.bottom = offsetBottom + "px";
-    } else {
-      bar.style.bottom = "0px";
+    const CAR_KNOWLEDGE = {
+      "DAZZLING NEW DZIRE": {
+        tagline: "5-Star Safety • Sunroof • 360° Camera",
+        trimColumns: ["LXi", "VXi", "ZXi", "ZXi+"],
+        specs: [{ label: "ENGINE", val: "1.2L Z12E" }, { label: "MILEAGE", val: "25.71 km/l" }, { label: "SAFETY", val: "5-Star GNCAP" }, { label: "BOOT", val: "382 L" }],
+        variants: [
+          { name: "LXi 1.2L MT", highlights: "6 Airbags, ESP, Hill Hold, Rear Defogger" },
+          { name: "VXi 1.2L MT", highlights: "7\" SmartPlay Pro, Steering Controls, Rear AC" },
+          { name: "ZXi 1.2L MT", highlights: "LED Headlamps, Alloys, Push Start, Wireless Charger" },
+          { name: "ZXi+ 1.2L AGS", highlights: "Electric Sunroof, 360° Cam, 9\" Screen, Cruise Control" }
+        ],
+        featureMatrix: [
+          { name: "6 Airbags & ESP Standard", vals: [true, true, true, true] },
+          { name: "7\" SmartPlay Pro", vals: [false, true, true, true] },
+          { name: "Alloy Wheels & LED Headlamps", vals: [false, false, true, true] },
+          { name: "Sunroof & 360° Camera", vals: [false, false, false, true] }
+        ],
+        usps: [{ title: "5-Star Safety", desc: "Global NCAP 5-Star rated sedan." }],
+        tamilPitch: ["புதிய Dzire காரில் 5-Star பாதுகாப்பு மற்றும் அதிக மைலேஜ் உள்ளது."]
+      },
+      "SWIFT": {
+        tagline: "Z-Series Engine • 6 Airbags Standard",
+        trimColumns: ["LXi", "VXi", "ZXi", "ZXi+"],
+        specs: [{ label: "ENGINE", val: "1.2L Z12E" }, { label: "MILEAGE", val: "25.75 km/l" }, { label: "SAFETY", val: "6 Airbags Std" }, { label: "BOOT", val: "265 L" }],
+        variants: [
+          { name: "LXi 1.2L MT", highlights: "6 Airbags, ESP, Hill Hold" },
+          { name: "VXi 1.2L MT", highlights: "7\" SmartPlay Pro, Steering Controls" },
+          { name: "ZXi 1.2L MT", highlights: "LED Projector, Alloys, Wireless Charger" },
+          { name: "ZXi+ 1.2L AGS", highlights: "9\" Screen, Cruise Control, Reverse Cam" }
+        ],
+        featureMatrix: [
+          { name: "6 Airbags & ESP", vals: [true, true, true, true] },
+          { name: "7\" Touch Screen", vals: [false, true, true, true] },
+          { name: "Alloy Wheels", vals: [false, false, true, true] },
+          { name: "9\" SmartPlay Pro+", vals: [false, false, false, true] }
+        ],
+        usps: [{ title: "25.75 km/l Mileage", desc: "Sporty & fuel-efficient." }],
+        tamilPitch: ["புதிய Swift-ல் Z-Series இன்ஜின் மற்றும் 6 ஏர்பேக்ஸ் ஸ்டாண்டர்டாக உள்ளன."]
+      },
+      "BREZZA": {
+        tagline: "1.5L 4-Cyl • 198mm Clearance • HUD",
+        trimColumns: ["LXi", "VXi", "ZXi", "ZXi+"],
+        specs: [{ label: "ENGINE", val: "1.5L K15C" }, { label: "MILEAGE", val: "19.89 km/l" }, { label: "SAFETY", val: "6 Airbags Std" }, { label: "CLEARANCE", val: "198 mm" }],
+        variants: [
+          { name: "LXi 1.5L MT", highlights: "6 Airbags, ESP, Rear AC" },
+          { name: "VXi 1.5L MT", highlights: "7\" Touch Screen, Auto AC" },
+          { name: "ZXi 1.5L MT", highlights: "Sunroof, LED Headlamps, Alloys" },
+          { name: "ZXi+ 1.5L AT", highlights: "360° Cam, HUD, 9\" Screen" }
+        ],
+        featureMatrix: [
+          { name: "6 Airbags & ESP", vals: [true, true, true, true] },
+          { name: "Auto AC", vals: [false, true, true, true] },
+          { name: "Electric Sunroof", vals: [false, false, true, true] },
+          { name: "360° Cam & HUD", vals: [false, false, false, true] }
+        ],
+        usps: [{ title: "4-Cyl Refined SUV", desc: "Smooth & reliable 1.5L engine." }],
+        tamilPitch: ["Brezza-வில் 1.5L 4-Cylinder இன்ஜின் மற்றும் 198mm கிரவுண்ட் கிளியரன்ஸ் உள்ளது."]
+      },
+      "ERTIGA": {
+        tagline: "7-Seater • Roof AC • S-CNG",
+        trimColumns: ["LXi", "VXi", "ZXi", "ZXi+"],
+        specs: [{ label: "ENGINE", val: "1.5L K15C" }, { label: "MILEAGE", val: "20.51 km/l" }, { label: "SEATING", val: "7 Seater" }, { label: "CNG", val: "26.11 km/kg" }],
+        variants: [
+          { name: "LXi (O) 1.5L MT", highlights: "4 Airbags, ESP, Dual AC" },
+          { name: "VXi (O) 1.5L MT", highlights: "Roof AC, Steering Audio Controls" },
+          { name: "ZXi (O) 1.5L CNG", highlights: "7\" Touch Screen, Alloys, Auto AC" },
+          { name: "ZXi+ 1.5L AT", highlights: "Cruise Control, Air Cooled Cup Holders" }
+        ],
+        featureMatrix: [
+          { name: "ESP & Hill Hold", vals: [true, true, true, true] },
+          { name: "Roof Mounted Rear AC", vals: [false, true, true, true] },
+          { name: "Alloy Wheels", vals: [false, false, true, true] },
+          { name: "Cruise Control", vals: [false, false, false, true] }
+        ],
+        usps: [{ title: "India's #1 MPV", desc: "Best 7-seater family value." }],
+        tamilPitch: ["Ertiga 7 பேருக்கு வசதியான இடம் மற்றும் குறைந்த பராமரிப்பு செலவு கொண்டது."]
+      },
+      "VICTORIS": {
+        tagline: "Strong Hybrid • Level-2 ADAS • 5-Star",
+        trimColumns: ["LXi", "VXi", "ZXi", "ZXi+"],
+        specs: [{ label: "ENGINE", val: "1.5L Hybrid" }, { label: "MILEAGE", val: "27.97 km/l" }, { label: "SAFETY", val: "5-Star | ADAS" }, { label: "CLEARANCE", val: "210 mm" }],
+        variants: [
+          { name: "LXi 1.5L MT", highlights: "6 Airbags, Auto AC, Push Start" },
+          { name: "VXi 1.5L MT", highlights: "7\" Screen, Cruise Control" },
+          { name: "ZXi 1.5L MT", highlights: "LED Projectors, Alloys, Panoramic Sunroof (O)" },
+          { name: "ZXi+ Strong Hybrid", highlights: "Level-2 ADAS, HUD, Ventilated Seats, 360° Cam" }
+        ],
+        featureMatrix: [
+          { name: "6 Airbags & ESP", vals: [true, true, true, true] },
+          { name: "Cruise Control", vals: [false, true, true, true] },
+          { name: "Alloy Wheels & LEDs", vals: [false, false, true, true] },
+          { name: "Level-2 ADAS & HUD", vals: [false, false, false, true] }
+        ],
+        usps: [{ title: "27.97 km/l Hybrid", desc: "Best-in-class fuel efficiency." }],
+        tamilPitch: ["Victoris Strong Hybrid-ல் 27.97 km/l மைலேஜும் 5-Star பாதுகாப்பும் உள்ளது."]
+      },
+      "WAGON-R": {
+        tagline: "Tall Boy Space • 341L Boot",
+        trimColumns: ["LXi", "VXi", "ZXi", "ZXi+"],
+        specs: [{ label: "ENGINE", val: "1.0L / 1.2L" }, { label: "MILEAGE", val: "25.19 km/l" }, { label: "CNG", val: "34.05 km/kg" }, { label: "BOOT", val: "341 L" }],
+        variants: [
+          { name: "LXi 1.0L MT", highlights: "Dual Airbags, ABS+EBD" },
+          { name: "VXi 1.0L CNG", highlights: "Power Windows, Music System" },
+          { name: "ZXi 1.2L MT", highlights: "1.2L 4-Cyl Engine, Tachometer" },
+          { name: "ZXi+ 1.2L AGS", highlights: "7\" Touch Screen, Alloys" }
+        ],
+        featureMatrix: [
+          { name: "Dual Airbags & ABS", vals: [true, true, true, true] },
+          { name: "Power Windows", vals: [false, true, true, true] },
+          { name: "1.2L 4-Cyl Engine", vals: [false, false, true, true] },
+          { name: "7\" Screen & Alloys", vals: [false, false, false, true] }
+        ],
+        usps: [{ title: "341L Boot Space", desc: "Segment-leading headroom & boot." }],
+        tamilPitch: ["Wagon-R அதிக ஹெட்ரூம் மற்றும் 341 லிட்டர் பூட் ஸ்பேஸ் கொண்டது."]
+      },
+      "CELERIO": {
+        tagline: "#1 Petrol Mileage • 26.68 km/l",
+        trimColumns: ["LXi", "VXi", "ZXi", "ZXi+"],
+        specs: [{ label: "ENGINE", val: "1.0L K10C" }, { label: "MILEAGE", val: "26.68 km/l" }, { label: "CNG", val: "34.43 km/kg" }, { label: "BOOT", val: "313 L" }],
+        variants: [
+          { name: "LXi 1.0L MT", highlights: "Dual Airbags, ISS" },
+          { name: "VXi 1.0L MT", highlights: "Power Windows, Central Locking" },
+          { name: "ZXi 1.0L MT", highlights: "Audio System, Steering Controls" },
+          { name: "ZXi+ 1.0L AGS", highlights: "7\" Screen, Push Start, Alloys" }
+        ],
+        featureMatrix: [
+          { name: "Idle Start-Stop", vals: [true, true, true, true] },
+          { name: "Power Windows", vals: [false, true, true, true] },
+          { name: "Audio & Steering Controls", vals: [false, false, true, true] },
+          { name: "7\" Screen & Push Start", vals: [false, false, false, true] }
+        ],
+        usps: [{ title: "26.68 km/l", desc: "India's highest petrol mileage." }],
+        tamilPitch: ["Celerio பெட்ரோலில் 26.68 km/l மைலேஜ் தரும் சிறந்த கார்."]
+      },
+      "S-PRESSO": {
+        tagline: "Mini SUV • 180mm Clearance",
+        trimColumns: ["Std", "LXi", "VXi", "VXi+"],
+        specs: [{ label: "ENGINE", val: "1.0L K10C" }, { label: "MILEAGE", val: "25.30 km/l" }, { label: "TURN RADIUS", val: "4.5 m" }, { label: "CLEARANCE", val: "180 mm" }],
+        variants: [
+          { name: "Std 1.0L MT", highlights: "Dual Airbags, High Seating" },
+          { name: "LXi 1.0L MT", highlights: "AC, Power Steering" },
+          { name: "VXi 1.0L MT", highlights: "Front Power Windows, Audio" },
+          { name: "VXi+ 1.0L AGS", highlights: "7\" Touch Screen, Steering Controls" }
+        ],
+        featureMatrix: [
+          { name: "180mm Clearance", vals: [true, true, true, true] },
+          { name: "AC & Power Steering", vals: [false, true, true, true] },
+          { name: "Music System", vals: [false, false, true, true] },
+          { name: "7\" Touch Screen", vals: [false, false, false, true] }
+        ],
+        usps: [{ title: "4.5m Turn Radius", desc: "Effortless city parking." }],
+        tamilPitch: ["S-Presso 4.5 மீட்டர் Turning Radius உடன் சிட்டியில் ஓட்ட மிக எளிது."]
+      },
+      "ALTO K10": {
+        tagline: "Best First Car • 33.85 km/kg CNG",
+        trimColumns: ["Std", "LXi", "VXi", "VXi+"],
+        specs: [{ label: "ENGINE", val: "1.0L K10C" }, { label: "MILEAGE", val: "24.90 km/l" }, { label: "CNG", val: "33.85 km/kg" }, { label: "BOOT", val: "214 L" }],
+        variants: [
+          { name: "Std 1.0L MT", highlights: "Dual Airbags, ABS" },
+          { name: "LXi 1.0L MT", highlights: "AC, Power Steering" },
+          { name: "VXi 1.0L MT", highlights: "Front Power Windows, Audio" },
+          { name: "VXi+ 1.0L AGS", highlights: "7\" Touch Screen, 4 Speakers" }
+        ],
+        featureMatrix: [
+          { name: "Dual Airbags & ABS", vals: [true, true, true, true] },
+          { name: "AC & Power Steering", vals: [false, true, true, true] },
+          { name: "Audio System", vals: [false, false, true, true] },
+          { name: "7\" Touch Screen", vals: [false, false, false, true] }
+        ],
+        usps: [{ title: "Trusted First Car", desc: "Low EMI & low maintenance." }],
+        tamilPitch: ["Alto K10 முதல் முறை கார் வாங்குபவர்களுக்கு மிகவும் ஏற்றது."]
+      },
+      "EECO": {
+        tagline: "5/7 Seater • 540L Boot Space",
+        trimColumns: ["5 Str Std", "7 Str Std", "5 Str AC"],
+        specs: [{ label: "ENGINE", val: "1.2L K12N" }, { label: "MILEAGE", val: "19.71 km/l" }, { label: "CNG", val: "26.78 km/kg" }, { label: "BOOT", val: "540 L" }],
+        variants: [
+          { name: "5 Str Standard MT", highlights: "Sliding Doors, 540L Boot" },
+          { name: "7 Str Standard MT", highlights: "7 Seater Practical Cabin" },
+          { name: "5 Str AC MT", highlights: "Air Conditioner, Heater" }
+        ],
+        featureMatrix: [
+          { name: "Dual Airbags & ABS", vals: [true, true, true] },
+          { name: "7-Seater Layout", vals: [false, true, false] },
+          { name: "Air Conditioner", vals: [false, false, true] }
+        ],
+        usps: [{ title: "540L Cargo", desc: "Perfect for family & business." }],
+        tamilPitch: ["Eeco குடும்பத்திற்கும் தொழிலுக்கும் ஏற்ற 540L பூட் ஸ்பேஸ் கொண்ட கார்."]
+      }
+    };
+
+    const DEFAULT_BROCHURE_DIRECTORY = [
+      { model: "DAZZLING NEW DZIRE", subtitle: "5-Star GNCAP Compact Sedan" },
+      { model: "SWIFT", subtitle: "Sporty Z-Series Hatchback" },
+      { model: "BREZZA", subtitle: "1.5L Compact SUV" },
+      { model: "ERTIGA", subtitle: "7-Seater Family MPV" },
+      { model: "VICTORIS", subtitle: "Strong Hybrid & Level-2 ADAS SUV" },
+      { model: "WAGON-R", subtitle: "Tall Boy Spacious Hatchback" },
+      { model: "CELERIO", subtitle: "India's #1 Petrol Mileage Car" },
+      { model: "S-PRESSO", subtitle: "Mini SUV with High Seating" },
+      { model: "ALTO K10", subtitle: "Best First Family Car" },
+      { model: "EECO", subtitle: "5/7 Seater Utility Van" }
+    ];
+
+    const COMPARISONS = [
+      {
+        arenaModel: "DAZZLING NEW DZIRE", arenaName: "New Dzire", rivalName: "Hyundai Aura",
+        rows: [
+          ["Engine", "1.2L Z12E", "1.2L Kappa"],
+          ["Mileage (Petrol)", "25.71 km/l", "20.50 km/l"],
+          ["Mileage (CNG)", "33.73 km/kg", "28.40 km/kg"],
+          ["Safety", "5-Star GNCAP", "2-Star GNCAP"],
+          ["Boot Space", "382 L", "402 L"],
+          ["Ground Clearance", "163 mm", "165 mm"],
+          ["Key Highlight", "Sunroof & 360° Cam", "No Sunroof / 360°"]
+        ],
+        tamilNotes: ["New Dzire கார் Aura-வை விட 5.33 km/kg அதிக CNG மைலேஜும் 5-Star பாதுகாப்பும் தருகிறது."]
+      },
+      {
+        arenaModel: "SWIFT", arenaName: "New Swift", rivalName: "Hyundai i10 Nios",
+        rows: [
+          ["Engine", "1.2L Z12E", "1.2L Kappa"],
+          ["Mileage (Petrol)", "25.75 km/l", "20.70 km/l"],
+          ["Mileage (CNG)", "32.85 km/kg", "27.30 km/kg"],
+          ["Safety", "6 Airbags Std", "6 Airbags Std"],
+          ["Boot Space", "265 L", "260 L"],
+          ["Ground Clearance", "163 mm", "165 mm"],
+          ["Key Highlight", "9\" Screen, ESP Std", "8\" Screen"]
+        ],
+        tamilNotes: ["New Swift-ல் 5 km/l கூடுதல் மைலேஜும் அதிக ரீசேல் மதிப்பும் கிடைக்கிறது."]
+      },
+      {
+        arenaModel: "BREZZA", arenaName: "Brezza", rivalName: "Tata Nexon",
+        rows: [
+          ["Engine", "1.5L 4-Cyl", "1.2L 3-Cyl Turbo"],
+          ["Mileage (Petrol)", "19.89 km/l", "17.44 km/l"],
+          ["Mileage (CNG)", "25.51 km/kg", "24.00 km/kg"],
+          ["Safety", "6 Airbags, ESP", "5-Star Safety"],
+          ["Boot Space", "328 L", "382 L"],
+          ["Ground Clearance", "198 mm", "208 mm"],
+          ["Key Highlight", "4-Cyl Smooth & HUD", "3-Cyl Turbo"]
+        ],
+        tamilNotes: ["Brezza-வின் 1.5L 4-Cylinder இன்ஜின் மிக அமைதியான ஓட்டுதலையும் குறைந்த சர்வீஸ் செலவையும் தருகிறது."]
+      },
+      {
+        arenaModel: "WAGON-R", arenaName: "Wagon-R", rivalName: "Tata Tiago",
+        rows: [
+          ["Engine", "1.0L / 1.2L", "1.2L 3-Cyl"],
+          ["Mileage (Petrol)", "25.19 km/l", "19.01 km/l"],
+          ["Mileage (CNG)", "34.05 km/kg", "26.49 km/kg"],
+          ["Safety", "Dual Airbags", "4-Star GNCAP"],
+          ["Boot Space", "341 L", "242 L"],
+          ["Ground Clearance", "165 mm", "170 mm"],
+          ["Key Highlight", "341L Boot & Tall Boy", "Compact Cabin"]
+        ],
+        tamilNotes: ["Wagon-R-ல் Tiago-வை விட சுமார் 100 லிட்டர் அதிக பூட் ஸ்பேஸ் உள்ளது."]
+      },
+      {
+        arenaModel: "VICTORIS", arenaName: "Victoris", rivalName: "Hyundai Creta",
+        rows: [
+          ["Engine", "1.5L Strong Hybrid", "1.5L Petrol"],
+          ["Mileage (Petrol)", "27.97 km/l", "17.40 km/l"],
+          ["Mileage (CNG)", "26.60 km/kg", "Not Available"],
+          ["Safety", "5-Star (A&C)", "3-Star GNCAP"],
+          ["Boot Space", "Full Usable", "433 L"],
+          ["Ground Clearance", "210 mm", "190 mm"],
+          ["Key Highlight", "Underbody CNG, HUD", "No CNG / Hybrid"]
+        ],
+        tamilNotes: ["Victoris Strong Hybrid-ல் Creta-வை விட 10 km/l அதிக மைலேஜ் கிடைக்கிறது."]
+      }
+    ];
+
+    function lookupCustomRival(name) {
+      return {
+        label: name,
+        specs: ["Segment Rival", "16–20 km/l (Avg)", "Limited / NA", "Standard Safety", "Avg. Boot", "Avg. Clearance", "Compare Service Network"],
+        tamilNotes: [`${name} உடன் ஒப்பிடும்போது, Maruti Suzuki Arena கார்கள் அதிக மைலேஜ், குறைந்த சர்வீஸ் செலவு மற்றும் 4,500+ சர்வீஸ் நெட்வொர்க் பலத்தைக் கொண்டுள்ளன.`]
+      };
     }
-  };
 
-  document.addEventListener("focusin", (e) => {
-    const t = e.target;
-    if (!t || (t.tagName !== "INPUT" && t.tagName !== "TEXTAREA")) return;
-    if (t.readOnly || t.disabled) return;
-    const fieldHint = t.getAttribute("placeholder") || t.previousElementSibling?.textContent || "Editing Field";
-    if (labelEl) labelEl.textContent = fieldHint.trim();
-    bar.classList.remove("hidden");
-    setTimeout(positionBarAboveKeyboard, 60);
-  });
+    const QUOTE_ROWS_CONFIG = [
+      { key: "exShowroom", label: "Ex-Showroom Price", type: "add" },
+      { key: "insurance", label: "Insurance", type: "add" },
+      { key: "roadTax", label: "Lifetime Tax / Road Tax", type: "add" },
+      { key: "safetyRegn", label: "Road Safety & Regn", type: "add" },
+      { key: "tcs", label: "TCS (1%)", type: "add" },
+      { key: "fastag", label: "FASTag", type: "add" },
+      { key: "accessories", label: "Basic Accessories", type: "add" },
+      { key: "msp", label: "MSP / Extended Warranty", type: "add" },
+      { key: "sosKit", label: "SOS Kit", type: "add" },
+      { key: "autoCard", label: "Auto Card", type: "add" },
+      { key: "consumerOffer", label: "Consumer Offer", type: "sub" },
+      { key: "exchangeBonus", label: "Exchange Bonus", type: "sub" },
+      { key: "corporateOffer", label: "Corporate / ISL Offer", type: "sub" },
+      { key: "dealerDiscount", label: "Dealer Discount", type: "sub" }
+    ];
 
-  document.addEventListener("focusout", () => {
-    setTimeout(() => {
-      const act = document.activeElement;
-      if (!act || (act.tagName !== "INPUT" && act.tagName !== "TEXTAREA")) bar.classList.add("hidden");
-    }, 120);
-  });
-
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener("resize", positionBarAboveKeyboard);
-    window.visualViewport.addEventListener("scroll", positionBarAboveKeyboard);
-  }
-}
-
-// ==================== TOAST NOTIFICATION ====================
-let toastTimeout = null;
-function showToast(msg) {
-  const el = document.getElementById("toastBox");
-  if (!el) return;
-  el.textContent = msg;
-  el.classList.remove("opacity-0");
-  el.classList.add("opacity-100");
-  clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(() => {
-    el.classList.remove("opacity-100");
-    el.classList.add("opacity-0");
-  }, 2600);
-}
-
-// ==================== TEAM PROFILE & SELECTION MODE ====================
-function getActiveProfileUser() {
-  const role = execProfile.selectedRole || "exec";
-  if (role === "tl" && (execProfile.tlName || execProfile.tlMobile)) {
-    return { name: execProfile.tlName || "", mobile: execProfile.tlMobile || "", role: "tl" };
-  }
-  if (role === "cm" && (execProfile.cmName || execProfile.cmMobile)) {
-    return { name: execProfile.cmName || "", mobile: execProfile.cmMobile || "", role: "cm" };
-  }
-  return { name: execProfile.execName || "", mobile: execProfile.execMobile || "", role: "exec" };
-}
-
-function getBranchLocationLabel() {
-  return (execProfile.branchLocation || "").trim() || "Vellore";
-}
-
-function getProformaHeaderAddress() {
-  const loc = getBranchLocationLabel();
-  if (loc.toLowerCase() === "vellore") {
-    return "NO.32 NEW BYE PASS ROAD,VELLORE - 632004";
-  }
-  const addr = (execProfile.branchAddress || "").trim();
-  return addr ? addr : loc;
-}
-
-function updateBranchAddressVisibility() {
-  const wrap = document.getElementById("profBranchAddressWrap");
-  if (!wrap) return;
-  const loc = (document.getElementById("profBranchLocation")?.value || "Vellore").trim();
-  const isVellore = loc === "" || loc.toLowerCase() === "vellore";
-  wrap.classList.toggle("hidden", isVellore);
-}
-
-function startProfileLongPress(role) {
-  cancelProfileLongPress();
-  profileLongPressTimer = setTimeout(() => {
-    selectProfileUser(role);
-  }, 500);
-}
-
-function cancelProfileLongPress() {
-  if (profileLongPressTimer) {
-    clearTimeout(profileLongPressTimer);
-    profileLongPressTimer = null;
-  }
-}
-
-function selectProfileUser(role) {
-  execProfile.selectedRole = role;
-  localStorage.setItem("gc_exec_profile", JSON.stringify(execProfile));
-  updateProfileSelectionUI();
-  updateExecSummaryLabel();
-  refreshAllQuoteLiveDisplays();
-  renderBestMyCar();
-  renderComparison();
-  renderBrochureDirectory();
-  const labelMap = { exec: "Executive", tl: "Team Leader", cm: "Cluster Manager" };
-  showToast(`${labelMap[role]} selected as Active User!`);
-}
-
-function updateProfileSelectionUI() {
-  const activeRole = execProfile.selectedRole || "exec";
-  const roles = [
-    { key: "exec", boxId: "profBoxExec", badgeId: "profBadgeExec" },
-    { key: "tl", boxId: "profBoxTl", badgeId: "profBadgeTl" },
-    { key: "cm", boxId: "profBoxCm", badgeId: "profBadgeCm" }
-  ];
-  roles.forEach(r => {
-    const box = document.getElementById(r.boxId);
-    const badge = document.getElementById(r.badgeId);
-    const isSel = r.key === activeRole;
-    if (box) {
-      box.classList.toggle("bg-emerald-100", isSel);
-      box.classList.toggle("border-emerald-500", isSel);
-      box.classList.toggle("bg-slate-50", !isSel);
-      box.classList.toggle("border-slate-200", !isSel);
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove("opacity-0", "pointer-events-none");
+      box.classList.add("opacity-100");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.remove("opacity-100");
+        box.classList.add("opacity-0", "pointer-events-none");
+      }, 2600);
     }
-    if (badge) badge.classList.toggle("hidden", !isSel);
-  });
-}
 
-function toggleExecProfile() {
-  const form = document.getElementById("execProfileForm");
-  const icon = document.getElementById("execToggleIcon");
-  const isHidden = form.classList.contains("hidden");
-  form.classList.toggle("hidden");
-  icon.textContent = isHidden ? "Done ▲" : "Edit ▼";
-}
-
-function loadExecProfileUI() {
-  document.getElementById("profExecName").value = execProfile.execName || "";
-  document.getElementById("profExecMobile").value = execProfile.execMobile || "";
-  document.getElementById("profTlName").value = execProfile.tlName || "";
-  document.getElementById("profTlMobile").value = execProfile.tlMobile || "";
-  document.getElementById("profCmName").value = execProfile.cmName || "";
-  document.getElementById("profCmMobile").value = execProfile.cmMobile || "";
-  document.getElementById("profBranchLocation").value = execProfile.branchLocation || "Vellore";
-  document.getElementById("profBranchAddress").value = execProfile.branchAddress || "";
-  updateBranchAddressVisibility();
-  updateProfileSelectionUI();
-  updateExecSummaryLabel();
-}
-
-function saveExecProfile() {
-  const locInput = (document.getElementById("profBranchLocation").value || "").trim();
-  execProfile = {
-    ...execProfile,
-    execName: document.getElementById("profExecName").value.trim(),
-    execMobile: document.getElementById("profExecMobile").value.trim(),
-    tlName: document.getElementById("profTlName").value.trim(),
-    tlMobile: document.getElementById("profTlMobile").value.trim(),
-    cmName: document.getElementById("profCmName").value.trim(),
-    cmMobile: document.getElementById("profCmMobile").value.trim(),
-    branchLocation: locInput || "Vellore",
-    branchAddress: document.getElementById("profBranchAddress").value.trim(),
-    selectedRole: execProfile.selectedRole || "exec"
-  };
-  localStorage.setItem("gc_exec_profile", JSON.stringify(execProfile));
-  updateBranchAddressVisibility();
-  updateProfileSelectionUI();
-  updateExecSummaryLabel();
-  refreshAllQuoteLiveDisplays();
-  renderBestMyCar();
-  renderComparison();
-  renderBrochureDirectory();
-}
-
-function updateExecSummaryLabel() {
-  const el = document.getElementById("execSummaryLabel");
-  const active = getActiveProfileUser();
-  const branch = getBranchLocationLabel();
-  if (active.name) {
-    el.textContent = `${active.name}${active.mobile ? " • " + active.mobile : ""} (${branch})`;
-  } else {
-    el.textContent = `Team Profile — ${branch} (Tap Edit)`;
-  }
-}
-
-// ==================== CUSTOMER DETAILS & MODEL/VARIANT LIVE SYNC ====================
-function autoExpandTextarea(el) {
-  if (!el) return;
-  el.style.height = "auto";
-  el.style.height = Math.max(44, el.scrollHeight) + "px";
-}
-
-function syncCustomerFields(sourcePrefix) {
-  const nameMap = { rq: "rqCustName", pi: "piCustName", bmc: "bmcCustName", cmp: "cmpCustName", eb: "ebCustName" };
-  const mobMap = { rq: "rqCustMobile", pi: "piCustMobile", bmc: "bmcCustMobile", cmp: "cmpCustMobile", eb: "ebCustMobile" };
-  const addrMap = { rq: "rqCustAddr", pi: "piCustAddr" };
-
-  if (nameMap[sourcePrefix]) {
-    const el = document.getElementById(nameMap[sourcePrefix]);
-    if (el) activeCustomerState.name = el.value;
-  }
-  if (mobMap[sourcePrefix]) {
-    const el = document.getElementById(mobMap[sourcePrefix]);
-    if (el) activeCustomerState.mobile = el.value;
-  }
-  if (addrMap[sourcePrefix]) {
-    const el = document.getElementById(addrMap[sourcePrefix]);
-    if (el) activeCustomerState.address = el.value;
-  }
-
-  applyCustomerStateToInputs(sourcePrefix);
-  refreshAllQuoteLiveDisplays();
-}
-
-function applyCustomerStateToInputs(skipPrefix = "") {
-  const nameMap = { rq: "rqCustName", pi: "piCustName", bmc: "bmcCustName", cmp: "cmpCustName", eb: "ebCustName" };
-  const mobMap = { rq: "rqCustMobile", pi: "piCustMobile", bmc: "bmcCustMobile", cmp: "cmpCustMobile", eb: "ebCustMobile" };
-  const addrMap = { rq: "rqCustAddr", pi: "piCustAddr" };
-
-  Object.entries(nameMap).forEach(([pfx, id]) => {
-    if (pfx === skipPrefix) return;
-    const el = document.getElementById(id);
-    if (el) el.value = activeCustomerState.name || "";
-  });
-  Object.entries(mobMap).forEach(([pfx, id]) => {
-    if (pfx === skipPrefix) return;
-    const el = document.getElementById(id);
-    if (el) el.value = activeCustomerState.mobile || "";
-  });
-  Object.entries(addrMap).forEach(([pfx, id]) => {
-    if (pfx === skipPrefix) return;
-    const el = document.getElementById(id);
-    if (el) {
-      el.value = activeCustomerState.address || "";
-      autoExpandTextarea(el);
+    function getTodayFormatted() {
+      const d = new Date();
+      return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
     }
-  });
-}
 
-let isSyncingVehicle = false;
+    function formatINR(num) {
+      const n = Math.round(cleanNum(num));
+      return "₹" + n.toLocaleString("en-IN");
+    }
 
-function syncVehicleAcrossModules(modelName, variantIndex = 0, source = "") {
-  if (isSyncingVehicle || !modelName) return;
-  isSyncingVehicle = true;
-  try {
-    const upperModel = modelName.toUpperCase();
-    activeCustomerState.lastModel = upperModel;
-    activeCustomerState.lastVariantIndex = variantIndex;
+    function autoExpandTextarea(el) {
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = (el.scrollHeight) + "px";
+    }
 
-    ["rq", "pi"].forEach(prefix => {
-      if (prefix === source) return;
-      const modSel = document.getElementById(prefix + "Model");
-      if (!modSel) return;
-      const matchedOpt = [...modSel.options].find(o => o.value.toUpperCase() === upperModel || upperModel.includes(o.value.toUpperCase()) || o.value.toUpperCase().includes(upperModel));
-      if (matchedOpt) {
-        modSel.value = matchedOpt.value;
-        const variants = priceListData.filter(item => item.model === matchedOpt.value);
-        const varSel = document.getElementById(prefix + "Variant");
-        if (varSel) {
-          varSel.innerHTML = variants.map((v, idx) => `<option value="${idx}">${v.variant} ${v.colorType}</option>`).join("");
-          const safeIdx = Math.min(Math.max(0, variantIndex), Math.max(0, variants.length - 1));
-          varSel.value = String(safeIdx);
-          onVariantChange(prefix, true, false);
+    function dismissActiveKeyboard() {
+      if (document.activeElement) document.activeElement.blur();
+      document.getElementById("androidKeyboardBar")?.classList.add("hidden");
+    }
+
+    function stopKcTimer() {
+      if (kcTimerInterval) {
+        clearInterval(kcTimerInterval);
+        kcTimerInterval = null;
+      }
+    }
+
+    // ==================== NAVIGATION ====================
+    const ALL_VIEWS = [
+      "home", "rough", "proforma", "bestcar", "comparison",
+      "brochure", "stock", "about", "history", "vehiclestatus", "knowledge"
+    ];
+
+    function navigate(viewId) {
+      ALL_VIEWS.forEach(v => {
+        const el = document.getElementById("view-" + v);
+        if (el) el.classList.toggle("hidden", v !== viewId);
+      });
+
+      const homeBtn = document.getElementById("headerHomeBtn");
+      const syncBar = document.getElementById("headerSyncBar");
+      if (viewId === "home") {
+        homeBtn?.classList.add("hidden");
+        syncBar?.classList.remove("hidden");
+        stopKcTimer();
+      } else {
+        homeBtn?.classList.remove("hidden");
+        syncBar?.classList.add("hidden");
+      }
+
+      if (viewId === "rough") refreshQuotePreview("rq");
+      if (viewId === "proforma") refreshQuotePreview("pi");
+      if (viewId === "bestcar") renderBestMyCar();
+      if (viewId === "comparison") renderComparison();
+      if (viewId === "brochure") renderBrochureDirectory();
+      if (viewId === "stock") { renderStockFilters(); renderStockTable(); }
+      if (viewId === "history") { updateHistoryBadge(); renderHistoryTable(); }
+      if (viewId === "vehiclestatus") { updateVsLastUpdateBadge(); }
+      if (viewId === "knowledge") { initKnowledgeCenterView(); }
+      else { stopKcTimer(); }
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    // ==================== TEAM PROFILE ====================
+    function toggleExecProfile() {
+      const form = document.getElementById("execProfileForm");
+      const icon = document.getElementById("execToggleIcon");
+      if (!form) return;
+      const isHidden = form.classList.contains("hidden");
+      form.classList.toggle("hidden", !isHidden);
+      if (icon) icon.textContent = isHidden ? "Close ▲" : "Edit ▼";
+    }
+
+    function getActiveProfileUser() {
+      const role = execProfile.selectedRole || "exec";
+      if (role === "tl") return { name: execProfile.tlName || "", mobile: execProfile.tlMobile || "", role: "tl" };
+      if (role === "cm") return { name: execProfile.cmName || "", mobile: execProfile.cmMobile || "", role: "cm" };
+      return { name: execProfile.execName || "", mobile: execProfile.execMobile || "", role: "exec" };
+    }
+
+    function getBranchLocationLabel() {
+      return (execProfile.branchLocation || "").trim() || "Vellore";
+    }
+
+    function getProformaHeaderAddress() {
+      const loc = getBranchLocationLabel();
+      if (loc.toLowerCase() === "vellore") {
+        return "NO.32 NEW BYE PASS ROAD,VELLORE - 632004";
+      }
+      const customAddr = (execProfile.branchAddress || "").trim();
+      return customAddr ? customAddr : loc;
+    }
+
+    function startProfileLongPress(role) {
+      cancelProfileLongPress();
+      profileLongPressTimer = setTimeout(() => selectProfileUser(role), 450);
+    }
+
+    function cancelProfileLongPress() {
+      if (profileLongPressTimer) {
+        clearTimeout(profileLongPressTimer);
+        profileLongPressTimer = null;
+      }
+    }
+
+    function selectProfileUser(role) {
+      execProfile.selectedRole = role;
+      localStorage.setItem("gc_exec_profile", JSON.stringify(execProfile));
+      applyProfileSelectionUI();
+      refreshQuotePreview("pi");
+      showToast("Active User Updated!");
+    }
+
+    function applyProfileSelectionUI() {
+      const activeRole = execProfile.selectedRole || "exec";
+      ["exec", "tl", "cm"].forEach(r => {
+        const cap = r.charAt(0).toUpperCase() + r.slice(1);
+        const box = document.getElementById("profBox" + cap);
+        const badge = document.getElementById("profBadge" + cap);
+        const isSel = r === activeRole;
+        if (box) {
+          box.className = isSel
+            ? "rounded-xl p-2 border-2 border-emerald-500 bg-emerald-50 transition-colors cursor-pointer select-none"
+            : "rounded-xl p-2 border border-slate-200 bg-slate-50 transition-colors cursor-pointer select-none";
         }
+        if (badge) badge.classList.toggle("hidden", !isSel);
+      });
+      const active = getActiveProfileUser();
+      const summary = document.getElementById("execSummaryLabel");
+      if (summary) summary.textContent = active.name ? `${active.name}${active.mobile ? " • " + active.mobile : ""}` : "Team Profile (Tap Edit)";
+    }
+
+    function saveExecProfile() {
+      execProfile.execName = (document.getElementById("profExecName")?.value || "").trim();
+      execProfile.execMobile = (document.getElementById("profExecMobile")?.value || "").trim();
+      execProfile.tlName = (document.getElementById("profTlName")?.value || "").trim();
+      execProfile.tlMobile = (document.getElementById("profTlMobile")?.value || "").trim();
+      execProfile.cmName = (document.getElementById("profCmName")?.value || "").trim();
+      execProfile.cmMobile = (document.getElementById("profCmMobile")?.value || "").trim();
+      execProfile.branchLocation = (document.getElementById("profBranchLocation")?.value || "").trim() || "Vellore";
+      execProfile.branchAddress = (document.getElementById("profBranchAddress")?.value || "").trim();
+
+      const addrWrap = document.getElementById("profBranchAddressWrap");
+      if (addrWrap) {
+        addrWrap.classList.toggle("hidden", execProfile.branchLocation.toLowerCase() === "vellore");
+      }
+
+      localStorage.setItem("gc_exec_profile", JSON.stringify(execProfile));
+      applyProfileSelectionUI();
+      refreshQuotePreview("pi");
+    }
+
+    function loadExecProfileUI() {
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ""; };
+      setVal("profExecName", execProfile.execName);
+      setVal("profExecMobile", execProfile.execMobile);
+      setVal("profTlName", execProfile.tlName);
+      setVal("profTlMobile", execProfile.tlMobile);
+      setVal("profCmName", execProfile.cmName);
+      setVal("profCmMobile", execProfile.cmMobile);
+      setVal("profBranchLocation", execProfile.branchLocation || "Vellore");
+      setVal("profBranchAddress", execProfile.branchAddress);
+      const addrWrap = document.getElementById("profBranchAddressWrap");
+      if (addrWrap) {
+        addrWrap.classList.toggle("hidden", (execProfile.branchLocation || "Vellore").toLowerCase() === "vellore");
+      }
+      applyProfileSelectionUI();
+    }
+
+    // ==================== CUSTOMER & VEHICLE SYNC ====================
+    function syncCustomerFields(sourcePrefix) {
+      const nameMap = { rq: "rqCustName", pi: "piCustName", bmc: "bmcCustName", cmp: "cmpCustName", eb: "ebCustName" };
+      const mobMap = { rq: "rqCustMobile", pi: "piCustMobile", bmc: "bmcCustMobile", cmp: "cmpCustMobile", eb: "ebCustMobile" };
+      const addrMap = { rq: "rqCustAddr", pi: "piCustAddr" };
+
+      if (nameMap[sourcePrefix]) activeCustomerState.name = document.getElementById(nameMap[sourcePrefix])?.value || "";
+      if (mobMap[sourcePrefix]) activeCustomerState.mobile = document.getElementById(mobMap[sourcePrefix])?.value || "";
+      if (addrMap[sourcePrefix]) activeCustomerState.address = document.getElementById(addrMap[sourcePrefix])?.value || "";
+
+      Object.entries(nameMap).forEach(([k, id]) => { if (k !== sourcePrefix) { const el = document.getElementById(id); if (el) el.value = activeCustomerState.name; } });
+      Object.entries(mobMap).forEach(([k, id]) => { if (k !== sourcePrefix) { const el = document.getElementById(id); if (el) el.value = activeCustomerState.mobile; } });
+      Object.entries(addrMap).forEach(([k, id]) => { if (k !== sourcePrefix) { const el = document.getElementById(id); if (el) el.value = activeCustomerState.address; } });
+
+      if (sourcePrefix === "rq" || sourcePrefix === "pi") refreshQuotePreview(sourcePrefix);
+    }
+
+    function syncVehicleAcrossModules(model, variantIdx, source) {
+      activeCustomerState.lastModel = model;
+      activeCustomerState.lastVariantIndex = variantIdx || 0;
+      const targetModel = String(model || "").trim().toUpperCase();
+      const targetVarIdx = parseInt(variantIdx || 0, 10);
+
+      // 1. Sync Rough Quotation (rq) & Proforma Invoice (pi)
+      ["rq", "pi"].forEach(prefix => {
+        if (prefix === source) return;
+        const modSel = document.getElementById(prefix + "Model");
+        const varSel = document.getElementById(prefix + "Variant");
+        if (!modSel || !varSel) return;
+        const matchedOpt = [...modSel.options].find(o => {
+          const v = o.value.toUpperCase();
+          return v === targetModel || v.includes(targetModel) || targetModel.includes(v);
+        });
+        if (matchedOpt) {
+          modSel.value = matchedOpt.value;
+          onModelChange(prefix, false, false);
+          if (varSel.options.length > targetVarIdx) {
+            varSel.value = String(targetVarIdx);
+            onVariantChange(prefix, true, true);
+          } else if (varSel.options.length > 0) {
+            varSel.value = "0";
+            onVariantChange(prefix, true, true);
+          }
+        }
+      });
+
+      // 2. Sync Best My Car (bmc)
+      if (source !== "bmc") {
+        const bmcModSel = document.getElementById("bmcModelSelect");
+        const bmcVarSel = document.getElementById("bmcVariantSelect");
+        if (bmcModSel && bmcVarSel) {
+          const matchedOpt = [...bmcModSel.options].find(o => {
+            const v = o.value.toUpperCase();
+            return v === targetModel || v.includes(targetModel) || targetModel.includes(v);
+          });
+          if (matchedOpt) {
+            bmcModSel.value = matchedOpt.value;
+            onBmcModelChange(false);
+            if (bmcVarSel.options.length > targetVarIdx) {
+              bmcVarSel.value = String(targetVarIdx);
+              renderBestMyCar();
+            }
+          }
+        }
+      }
+
+      // 3. Sync Comparison (cmp) — Model only (no variant)
+      if (source !== "cmp") {
+        const cmpPriSel = document.getElementById("cmpPrimaryModelSelect");
+        if (cmpPriSel) {
+          const matchedOpt = [...cmpPriSel.options].find(o => {
+            const v = o.value.toUpperCase();
+            return v === targetModel || v.includes(targetModel) || targetModel.includes(v);
+          });
+          if (matchedOpt) {
+            cmpPriSel.value = matchedOpt.value;
+            onCmpPrimaryModelChange(false);
+          }
+        }
+      }
+    }
+
+    function populateModelDropdowns() {
+      const models = [...new Set(priceListData.map(p => p.model).filter(Boolean))];
+      ["rq", "pi"].forEach(prefix => {
+        const modSel = document.getElementById(prefix + "Model");
+        if (!modSel) return;
+        modSel.innerHTML = models.map(m => `<option value="${m}">${m}</option>`).join("");
+        if (models.length > 0) onModelChange(prefix, false, true);
+      });
+    }
+
+    function buildQuoteInputs(prefix) {
+      const cont = document.getElementById(prefix + "CostInputs");
+      if (!cont) return;
+      cont.innerHTML = QUOTE_ROWS_CONFIG.map(row => `
+        <div>
+          <label class="block text-[9.5px] font-bold ${row.type === "sub" ? "text-rose-700" : "text-slate-600"} mb-0.5 truncate">${row.label}</label>
+          <input type="number" id="${prefix}_in_${row.key}" value="0" oninput="refreshQuotePreview('${prefix}')" class="w-full border ${row.type === "sub" ? "border-rose-200 bg-rose-50/40" : "border-slate-300 bg-slate-50"} rounded-lg px-2 py-1.5 text-xs font-bold focus:bg-white focus:outline-none focus:border-blue-700" />
+        </div>
+      `).join("");
+    }
+
+    function updateStockLastUpdatedBadge() {
+      const el = document.getElementById("stkLastUpdateText");
+      if (!el) return;
+      el.textContent = lastStockUpdatedTimestamp ? `Last Update: ${lastStockUpdatedTimestamp}` : "Last Update: Sync Pending";
+    }
+
+    function getBrochureUrlForModel(modelName) {
+      return customBrochureLinks[modelName] || "https://www.marutisuzuki.com/";
+    }
+
+    // ==================== INITIALIZE ON LOAD ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        buildQuoteInputs("rq");
+        buildQuoteInputs("pi");
+        loadExecProfileUI();
+        updateHistoryBadge();
+        updateStockLastUpdatedBadge();
+        updateVsLastUpdateBadge();
+        if (priceListData.length > 0) populateModelDropdowns();
+        populateKnowledgeModules();
+        syncGoogleSheet(false);
+        syncDispatchSheet(false);
+      } catch (e) {
+        console.error("Init error:", e);
       }
     });
-
-    if (source !== "bmc") {
-      const bmcMod = document.getElementById("bmcModelSelect");
-      if (bmcMod) {
-        const matchedOpt = [...bmcMod.options].find(o => o.value.toUpperCase() === upperModel || upperModel.includes(o.value.toUpperCase()) || o.value.toUpperCase().includes(upperModel));
-        if (matchedOpt) {
-          bmcMod.value = matchedOpt.value;
-          onBmcModelChange(false);
-          const bmcVar = document.getElementById("bmcVariantSelect");
-          if (bmcVar && bmcVar.options.length > 0) {
-            const safeIdx = Math.min(Math.max(0, variantIndex), bmcVar.options.length - 1);
-            bmcVar.value = String(safeIdx);
-          }
-          renderBestMyCar();
-        }
-      }
-    }
-
-    if (source !== "cmp") {
-      const cmpPriSel = document.getElementById("cmpPrimaryModelSelect");
-      if (cmpPriSel) {
-        const matchedOpt = [...cmpPriSel.options].find(o => o.value.toUpperCase() === upperModel || upperModel.includes(o.value.toUpperCase()) || o.value.toUpperCase().includes(upperModel));
-        if (matchedOpt) {
-          cmpPriSel.value = matchedOpt.value;
-          const matchIdx = COMPARISONS.findIndex(c => c.arenaModel === matchedOpt.value);
-          if (matchIdx >= 0) document.getElementById("cmpRivalSelect").value = String(matchIdx);
-          renderComparison();
-        }
-      }
-    }
-  } finally {
-    isSyncingVehicle = false;
-  }
-}
-
-// ==================== NAVIGATION ====================
-function navigate(viewName) {
-  const views = ["home", "rough", "proforma", "bestcar", "comparison", "brochure", "stock", "about", "history", "vehiclestatus", "knowledge"];
-  views.forEach(v => {
-    const el = document.getElementById("view-" + v);
-    if (el) el.classList.toggle("hidden", v !== viewName);
-  });
-
-  const isHome = viewName === "home";
-  const headerEl = document.getElementById("appMainHeader");
-  const logoBox = document.getElementById("headerLogoBox");
-  const logoSvg = document.getElementById("headerLogoSvg");
-  const titleEl = document.getElementById("headerTitleText");
-  const subEl = document.getElementById("headerSubText");
-  const syncBar = document.getElementById("headerSyncBar");
-  const homeBtn = document.getElementById("headerHomeBtn");
-
-  homeBtn.classList.toggle("hidden", isHome);
-  syncBar.classList.toggle("hidden", !isHome);
-  subEl.classList.toggle("hidden", !isHome);
-
-  if (isHome) {
-    headerEl.className = "navy-grad text-white px-3.5 pt-3 pb-3.5 rounded-b-2xl shadow-lg sticky top-0 z-40 transition-all";
-    logoBox.className = "shrink-0 bg-gradient-to-b from-blue-900 to-slate-950 border border-amber-400/70 rounded-xl p-1.5 shadow-md transition-all";
-    logoSvg.setAttribute("width", "76");
-    logoSvg.setAttribute("height", "34");
-    titleEl.className = "text-sm sm:text-base font-black tracking-tight leading-tight text-white truncate";
-  } else {
-    headerEl.className = "navy-grad text-white px-3 py-1.5 rounded-b-xl shadow-md sticky top-0 z-40 transition-all";
-    logoBox.className = "shrink-0 bg-gradient-to-b from-blue-900 to-slate-950 border border-amber-400/70 rounded-lg p-1 shadow-sm transition-all";
-    logoSvg.setAttribute("width", "48");
-    logoSvg.setAttribute("height", "22");
-    titleEl.className = "text-xs font-black tracking-tight leading-tight text-white truncate";
-  }
-
-  applyCustomerStateToInputs();
-  if (viewName === "brochure") renderBrochureDirectory();
-  if (viewName === "comparison") syncComparisonPrimaryModelFromLastQuote();
-  if (viewName === "rough" || viewName === "proforma") refreshAllQuoteLiveDisplays();
-  if (viewName === "vehiclestatus") {
-    const vsBr = document.getElementById("vsBranchFooter");
-    if (vsBr) vsBr.textContent = `Ganesh Cars • ${getBranchLocationLabel()}`;
-    updateVsLastUpdateBadge();
-    if (dispatchData.length === 0 || gcplYardData.length === 0) syncDispatchSheet(false);
-  }
-  if (viewName === "knowledge") {
-    initKnowledgeCenterView();
-  } else {
-    stopKcTimer();
-  }
-}
-
-function updateStockLastUpdatedBadge() {
-  const el = document.getElementById("stkLastUpdateText");
-  if (el) el.textContent = `Last Update: ${lastStockUpdatedTimestamp}`;
-}
-
-// ==================== MODULE 1 & 2: LIVE QUOTATION & PROFORMA ENGINE ====================
-function formatINR(num) {
-  return "₹" + Math.round(num || 0).toLocaleString("en-IN");
-}
-
-function getTodayFormatted() {
-  const d = new Date();
-  const dd = String(d.getDate()).padStart(2, "0");
-  const mm = String(d.getMonth() + 1).padStart(2, "0");
-  const yyyy = d.getFullYear();
-  return `${dd}/${mm}/${yyyy}`;
-}
-
-function populateModelDropdowns() {
-  const models = [...new Set(priceListData.map(item => item.model))];
-  ["rq", "pi"].forEach(prefix => {
-    const modSel = document.getElementById(prefix + "Model");
-    if (!modSel) return;
-    const prev = modSel.value;
-    modSel.innerHTML = models.map(m => `<option value="${m}">${m}</option>`).join("");
-    if (prev && models.includes(prev)) modSel.value = prev;
-    buildCostInputs(prefix);
-    onModelChange(prefix, false, false);
-  });
-}
-
-function buildCostInputs(prefix) {
-  const container = document.getElementById(prefix + "CostInputs");
-  if (!container) return;
-  container.innerHTML = QUOTE_ROWS_CONFIG.map(row => {
-    const isSub = row.type === "sub";
-    const bgCls = isSub ? "bg-rose-50/70 border-rose-200" : "bg-slate-50 border-slate-200";
-    const lblCls = isSub ? "text-rose-800" : "text-slate-700";
-    return `
-      <div class="rounded-xl p-1.5 border ${bgCls}">
-        <label class="block text-[9.5px] font-bold ${lblCls} truncate mb-0.5" title="${row.label}">${row.label}</label>
-        <input
-          type="number"
-          id="${prefix}_in_${row.key}"
-          value="0"
-          oninput="refreshQuotePreview('${prefix}')"
-          class="w-full border border-slate-300 rounded-lg px-2 py-1 text-xs font-extrabold bg-white text-slate-900 focus:outline-none focus:border-blue-700"
-        />
-      </div>
-    `;
-  }).join("");
-}
 
 function onModelChange(prefix, shouldSync = true, updatePreview = true) {
   const modSel = document.getElementById(prefix + "Model");
@@ -3130,7 +2263,7 @@ function onModelChange(prefix, shouldSync = true, updatePreview = true) {
   varSel.innerHTML = variants.map((v, idx) => `<option value="${idx}">${v.variant} ${v.colorType}</option>`).join("");
   if (variants.length > 0) {
     varSel.value = "0";
-    onVariantChange(prefix, false, updatePreview);
+    onVariantChange(prefix, true, updatePreview);
     if (shouldSync) syncVehicleAcrossModules(selectedModel, 0, prefix);
   }
 }
@@ -3361,15 +2494,17 @@ function buildWhatsAppDirectHref(phoneDigits, msgText) {
 async function captureElementCanvas(elementId) {
   const el = document.getElementById(elementId);
   if (!el) throw new Error("Capture element not found");
-  return await html2canvas(el, { scale: 2.5, backgroundColor: "#FFFFFF", useCORS: true, logging: false });
-}
-
-function canvasToPngBlob(canvas) {
-  return new Promise((resolve, reject) => {
-    canvas.toBlob(blob => {
-      if (blob) resolve(blob);
-      else reject(new Error("Canvas toBlob failed"));
-    }, "image/png");
+  const isWideInvoice = elementId === "piCaptureCard";
+  const targetWidth = isWideInvoice ? 620 : el.scrollWidth;
+  return await html2canvas(el, {
+    scale: 2.5,
+    backgroundColor: "#FFFFFF",
+    useCORS: true,
+    logging: false,
+    scrollX: 0,
+    scrollY: 0,
+    width: targetWidth,
+    windowWidth: Math.max(document.documentElement.clientWidth, targetWidth + 40)
   });
 }
 
@@ -3505,7 +2640,11 @@ async function syncGoogleSheet(manual = false) {
           }
         }
         const headers = pRows[hIdx].map(h => h.trim().toLowerCase());
-        const findPCol = (patterns) => headers.findIndex(h => patterns.some(p => h === p || h.includes(p)));
+        const findPCol = (patterns) => {
+          const exactIdx = headers.findIndex(h => patterns.some(p => h === p));
+          if (exactIdx >= 0) return exactIdx;
+          return headers.findIndex(h => patterns.some(p => h.includes(p)));
+        };
 
         const iModel = findPCol(["model"]);
         const iVariant = findPCol(["variant"]);
@@ -3553,13 +2692,76 @@ async function syncGoogleSheet(manual = false) {
           populateModelDropdowns();
           onBmcModelChange(false);
           refreshAllQuoteLiveDisplays();
+        } else if (manual) {
+          showToast("PRICE LIST sheet rows not matched — check column headers");
         }
       }
     }
 
     if (stockRes.ok) {
-      const sText = await stockRes.text();
-      const sRows = parseCSV(sText);
+      let sRows = [];
+      try {
+        // Priority 1: Use export?format=csv endpoint so Google Sheets returns ALL cell types (Numeric, Alphanumeric, Alphabetic) as exact text
+        const exportUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&sheet=STOCK`;
+        const eRes = await fetch(exportUrl, { cache: "no-store" });
+        if (eRes.ok) {
+          const eText = await eRes.text();
+          if (eText && !eText.trim().startsWith("<!DOCTYPE") && !eText.trim().startsWith("<html")) {
+            sRows = parseCSV(eText);
+          }
+        }
+      } catch (e) {}
+
+      // Priority 2: Use tqx=out:json and read formatted value (.f) to preserve mixed Numeric/Alphanumeric/Alphabetic columns
+      if (sRows.length < 2) {
+        try {
+          const jUrl = STOCK_CSV_URL.replace("tqx=out:csv", "tqx=out:json");
+          const jRes = await fetch(jUrl, { cache: "no-store" });
+          if (jRes.ok) {
+            const jText = await jRes.text();
+            const match = jText.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);?/);
+            if (match && match[1]) {
+              const jsonObj = JSON.parse(match[1]);
+              const table = jsonObj.table;
+              if (table && Array.isArray(table.cols) && Array.isArray(table.rows)) {
+                const headerRow = table.cols.map(c => (c.label || c.id || "").trim());
+                if (headerRow.some(Boolean)) sRows.push(headerRow);
+                table.rows.forEach(tr => {
+                  const rowCells = (tr.c || []).map(cell => {
+                    if (!cell) return "";
+                    return (cell.f !== undefined && cell.f !== null) ? String(cell.f).trim() : (cell.v !== undefined && cell.v !== null ? String(cell.v).trim() : "");
+                  });
+                  if (rowCells.some(Boolean)) sRows.push(rowCells);
+                });
+              }
+            }
+          }
+        } catch (e) {}
+      }
+
+      // Priority 3: Fallback to tqx=out:html parser
+      if (sRows.length < 2) {
+        try {
+          const hUrl = STOCK_CSV_URL.replace("tqx=out:csv", "tqx=out:html");
+          const hRes = await fetch(hUrl, { cache: "no-store" });
+          if (hRes.ok) {
+            const hText = await hRes.text();
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(hText, "text/html");
+            const trs = doc.querySelectorAll("table tr");
+            trs.forEach(tr => {
+              const cells = [...tr.querySelectorAll("th, td")].map(td => (td.textContent || "").trim());
+              if (cells.length > 0) sRows.push(cells);
+            });
+          }
+        } catch (e) {}
+      }
+
+      // Priority 4: Final fallback to default gviz CSV response
+      if (sRows.length < 2) {
+        const sText = await stockRes.text();
+        sRows = parseCSV(sText);
+      }
       if (sRows.length >= 2) {
         let shIdx = 0;
         for (let i = 0; i < Math.min(sRows.length, 10); i++) {
@@ -3570,11 +2772,15 @@ async function syncGoogleSheet(manual = false) {
           }
         }
         const sHeaders = sRows[shIdx].map(h => h.trim().toLowerCase());
-        const findSCol = (patterns) => sHeaders.findIndex(h => patterns.some(p => h === p || h.includes(p)));
+        const findSCol = (patterns) => {
+          const exactIdx = sHeaders.findIndex(h => patterns.some(p => h === p));
+          if (exactIdx >= 0) return exactIdx;
+          return sHeaders.findIndex(h => patterns.some(p => h.includes(p)));
+        };
         const siModel = findSCol(["model"]);
         const siVar = findSCol(["variant"]);
         const siCol = findSCol(["color", "colour"]);
-        const siCh = findSCol(["chassis", "vin"]);
+        const siCh = findSCol(["chassis no", "chassis", "vin"]);
         const siDisp = findSCol(["display"]);
         const siStat = findSCol(["veh. status", "veh status", "status"]);
         const siAge = findSCol(["ageing", "aging", "age"]);
@@ -4263,12 +3469,16 @@ function renderStockTable() {
 
   const okCount = rows.filter(r => (r["Veh. Status"] || "").toLowerCase() === "ok").length;
   const trCount = rows.filter(r => (r["Veh. Status"] || "").toLowerCase().includes("transit")).length;
+  const ibndCount = rows.filter(r => (r["Veh. Status"] || "").toLowerCase().includes("ibnd")).length;
 
   document.getElementById("stkTotalCount").textContent = rows.length;
   document.getElementById("stkOkCount").textContent = okCount;
   document.getElementById("stkTransitCount").textContent = trCount;
+  const ibndEl = document.getElementById("stkIbndCount");
+  if (ibndEl) ibndEl.textContent = ibndCount;
 
   const tbody = document.getElementById("stkTableBody");
+  if (!tbody) return;
   if (rows.length === 0) {
     tbody.innerHTML = `<tr><td colspan="7" class="text-center text-rose-700 py-8 font-black text-sm">No Stock</td></tr>`;
     return;
@@ -5146,6 +4356,8 @@ let kcState = {
 let kcTimerInterval = null;
 let kcTimeLeft = 45;
 let kcShowingSaved = false;
+let kcRulesViewCount = 0;
+let kcTimerPausedByRules = false;
 
 function buildKcMixedOrder() {
   const m = KC_QUESTION_BANK.filter(q => q.cat === "Maruti Arena").map(q => q.id);
@@ -5196,6 +4408,9 @@ function saveKcState() {
 function initKnowledgeCenterView() {
   loadKcState();
   kcShowingSaved = false;
+  kcRulesViewCount = 0;
+  kcTimerPausedByRules = false;
+  document.getElementById("kcRulesModal")?.classList.add("hidden");
   document.getElementById("kcSavedListWrap").classList.add("hidden");
   document.getElementById("kcQuestionCard").classList.remove("hidden");
   document.getElementById("kcNavButtons").classList.remove("hidden");
@@ -5208,10 +4423,48 @@ function initKnowledgeCenterView() {
   renderKcCurrentQuestion();
 }
 
-function stopKcTimer() {
-  if (kcTimerInterval) {
-    clearInterval(kcTimerInterval);
-    kcTimerInterval = null;
+function resumeKcTimerFromCurrent() {
+  if (kcTimerInterval) return;
+  if (kcTimeLeft <= 0) return;
+  updateKcTimerUI();
+  kcTimerInterval = setInterval(() => {
+    if (kcTimeLeft > 0) {
+      kcTimeLeft--;
+      updateKcTimerUI();
+      if (kcTimeLeft === 0) {
+        stopKcTimer();
+        handleKcTimeoutAutoSkip();
+      }
+    } else {
+      stopKcTimer();
+    }
+  }, 1000);
+}
+
+function openKcRulesModal() {
+  if (kcRulesViewCount >= 2) {
+    // 3rd+ tap: DO NOT pause timer, DO NOT hide question; show small toast only
+    showToast("Rules: 2 times allowed only per session");
+    return;
+  }
+  kcRulesViewCount++;
+  const qId = kcState.order[kcState.cursor];
+  const ansRec = kcState.answers[qId];
+  const isLocked = Boolean(ansRec && (ansRec.status === "right" || ansRec.status === "wrong" || ansRec.status === "skipped"));
+  if (!isLocked && !kcShowingSaved && kcTimerInterval) {
+    stopKcTimer();
+    kcTimerPausedByRules = true;
+  } else {
+    kcTimerPausedByRules = false;
+  }
+  document.getElementById("kcRulesModal")?.classList.remove("hidden");
+}
+
+function closeKcRulesModal() {
+  document.getElementById("kcRulesModal")?.classList.add("hidden");
+  if (kcTimerPausedByRules) {
+    kcTimerPausedByRules = false;
+    resumeKcTimerFromCurrent();
   }
 }
 
