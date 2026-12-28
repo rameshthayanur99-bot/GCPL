@@ -2213,12 +2213,30 @@
       }
     }
 
+    function getAllUniqueModels() {
+      const sheetModels = [...new Set(priceListData.map(p => (p.model || "").trim().toUpperCase()).filter(Boolean))];
+      if (sheetModels.length > 0) return sheetModels;
+      return Object.keys(CAR_KNOWLEDGE);
+    }
+
+    function findKnowledgeKeyForModel(modelName) {
+      const u = (modelName || "").trim().toUpperCase();
+      if (CAR_KNOWLEDGE[u]) return u;
+      const keys = Object.keys(CAR_KNOWLEDGE);
+      const found = keys.find(k => u.includes(k) || k.includes(u));
+      return found || keys[0];
+    }
+
     function populateModelDropdowns() {
-      const models = [...new Set(priceListData.map(p => p.model).filter(Boolean))];
+      const models = getAllUniqueModels();
       ["rq", "pi"].forEach(prefix => {
         const modSel = document.getElementById(prefix + "Model");
         if (!modSel) return;
+        const prevVal = modSel.value;
         modSel.innerHTML = models.map(m => `<option value="${m}">${m}</option>`).join("");
+        if (prevVal && models.includes(prevVal)) {
+          modSel.value = prevVal;
+        }
         if (models.length > 0) onModelChange(prefix, false, true);
       });
     }
@@ -2250,6 +2268,15 @@
 
     function getBrochureUrlForModel(modelName) {
       return customBrochureLinks[modelName] || "https://www.marutisuzuki.com/";
+    }
+
+    function canvasToPngBlob(canvas) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(blob => {
+          if (blob) resolve(blob);
+          else reject(new Error("Canvas toBlob failed"));
+        }, "image/png");
+      });
     }
 
     // ==================== INITIALIZE ON LOAD ====================
@@ -2714,7 +2741,7 @@ async function syncGoogleSheet(manual = false) {
           priceListData = parsedPrices;
           localStorage.setItem("gc_cached_price_list", JSON.stringify(parsedPrices));
           populateModelDropdowns();
-          onBmcModelChange(false);
+          populateKnowledgeModules();
           refreshAllQuoteLiveDisplays();
         } else if (manual) {
           showToast("PRICE LIST sheet rows not matched — check column headers");
@@ -2834,7 +2861,7 @@ async function syncGoogleSheet(manual = false) {
       if (Array.isArray(cachedP) && cachedP.length > 0) {
         priceListData = cachedP;
         populateModelDropdowns();
-        onBmcModelChange(false);
+        populateKnowledgeModules();
         refreshAllQuoteLiveDisplays();
       }
       const cachedS = JSON.parse(localStorage.getItem("gc_cached_stock") || "null");
@@ -2948,17 +2975,27 @@ async function shareOnlyPNGToWhatsApp(elementId, filePrefix) {
 
 // ==================== MODULE 3, 4, 5: BEST MY CAR, COMPARISON, E-BROCHURE ====================
 function populateKnowledgeModules() {
-  const modelKeys = Object.keys(CAR_KNOWLEDGE);
+  const modelKeys = getAllUniqueModels();
 
   const bmcSel = document.getElementById("bmcModelSelect");
-  bmcSel.innerHTML = modelKeys.map(k => `<option value="${k}">${k}</option>`).join("");
-  onBmcModelChange(false);
+  if (bmcSel) {
+    const prevBmc = bmcSel.value;
+    bmcSel.innerHTML = modelKeys.map(k => `<option value="${k}">${k}</option>`).join("");
+    if (prevBmc && modelKeys.includes(prevBmc)) bmcSel.value = prevBmc;
+    onBmcModelChange(false);
+  }
 
   const cmpPriSel = document.getElementById("cmpPrimaryModelSelect");
-  cmpPriSel.innerHTML = modelKeys.map(k => `<option value="${k}">${k}</option>`).join("");
+  if (cmpPriSel) {
+    const prevCmp = cmpPriSel.value;
+    cmpPriSel.innerHTML = modelKeys.map(k => `<option value="${k}">${k}</option>`).join("");
+    if (prevCmp && modelKeys.includes(prevCmp)) cmpPriSel.value = prevCmp;
+  }
 
   const cmpRivSel = document.getElementById("cmpRivalSelect");
-  cmpRivSel.innerHTML = COMPARISONS.map((c, i) => `<option value="${i}">${c.rivalName} (vs ${c.arenaName})</option>`).join("");
+  if (cmpRivSel) {
+    cmpRivSel.innerHTML = COMPARISONS.map((c, i) => `<option value="${i}">${c.rivalName} (vs ${c.arenaName})</option>`).join("");
+  }
   syncComparisonPrimaryModelFromLastQuote();
 
   renderBrochureDirectory();
@@ -3050,12 +3087,15 @@ function resetCustomBrochureLinks() {
 }
 
 function onBmcModelChange(shouldSync = false) {
-  const key = document.getElementById("bmcModelSelect").value;
-  const sheetVariants = priceListData.filter(p => p.model.includes(key) || key.includes(p.model)).map(p => `${p.variant} ${p.colorType}`);
-  const fallbackVariants = (CAR_KNOWLEDGE[key]?.variants || []).map(v => v.name);
+  const bmcSel = document.getElementById("bmcModelSelect");
+  const varSel = document.getElementById("bmcVariantSelect");
+  if (!bmcSel || !varSel) return;
+  const key = bmcSel.value;
+  const kKey = findKnowledgeKeyForModel(key);
+  const sheetVariants = priceListData.filter(p => p.model === key || p.model.includes(key) || key.includes(p.model)).map(p => `${p.variant} ${p.colorType}`);
+  const fallbackVariants = (CAR_KNOWLEDGE[kKey]?.variants || []).map(v => v.name);
   const list = sheetVariants.length > 0 ? sheetVariants : fallbackVariants;
 
-  const varSel = document.getElementById("bmcVariantSelect");
   varSel.innerHTML = list.map((v, idx) => `<option value="${idx}">${v}</option>`).join("");
   renderBestMyCar();
   if (shouldSync) syncVehicleAcrossModules(key, 0, "bmc");
@@ -3295,7 +3335,10 @@ function getVariantSpecificPitchData(modelKey, variantText) {
 }
 
 function renderBestMyCar() {
-  const key = document.getElementById("bmcModelSelect").value;
+  const bmcSel = document.getElementById("bmcModelSelect");
+  if (!bmcSel) return;
+  const rawModel = bmcSel.value;
+  const key = findKnowledgeKeyForModel(rawModel);
   const data = CAR_KNOWLEDGE[key];
   if (!data) return;
 
@@ -3303,7 +3346,7 @@ function renderBestMyCar() {
   const selectedVariantText = varSel.options[varSel.selectedIndex]?.text || "";
   const pitch = getVariantSpecificPitchData(key, selectedVariantText);
 
-  document.getElementById("bmcCardTitle").textContent = key;
+  document.getElementById("bmcCardTitle").textContent = rawModel || key;
   document.getElementById("bmcCardVariant").textContent = selectedVariantText;
 
   const activeUser = getActiveProfileUser();
@@ -3340,6 +3383,7 @@ function renderBestMyCar() {
 function syncComparisonPrimaryModelFromLastQuote() {
   const lastM = (activeCustomerState.lastModel || "").toUpperCase();
   const cmpPriSel = document.getElementById("cmpPrimaryModelSelect");
+  if (!cmpPriSel) return;
   if (lastM) {
     const matchedOpt = [...cmpPriSel.options].find(o => o.value === lastM || lastM.includes(o.value) || o.value.includes(lastM));
     if (matchedOpt) cmpPriSel.value = matchedOpt.value;
@@ -3348,8 +3392,11 @@ function syncComparisonPrimaryModelFromLastQuote() {
 }
 
 function onCmpPrimaryModelChange(shouldSync = false) {
-  const priModel = document.getElementById("cmpPrimaryModelSelect").value;
-  const matchIdx = COMPARISONS.findIndex(c => c.arenaModel === priModel);
+  const cmpPriSel = document.getElementById("cmpPrimaryModelSelect");
+  if (!cmpPriSel) return;
+  const priModel = cmpPriSel.value;
+  const kKey = findKnowledgeKeyForModel(priModel);
+  const matchIdx = COMPARISONS.findIndex(c => c.arenaModel === priModel || c.arenaModel === kKey);
   if (matchIdx >= 0) document.getElementById("cmpRivalSelect").value = String(matchIdx);
   renderComparison();
   if (shouldSync) syncVehicleAcrossModules(priModel, activeCustomerState.lastVariantIndex || 0, "cmp");
@@ -3360,9 +3407,10 @@ function onCmpRivalSelectChange() {
   const cmp = COMPARISONS[idx];
   if (cmp && cmp.arenaModel) {
     const cmpPriSel = document.getElementById("cmpPrimaryModelSelect");
-    if ([...cmpPriSel.options].some(o => o.value === cmp.arenaModel)) {
-      cmpPriSel.value = cmp.arenaModel;
-      syncVehicleAcrossModules(cmp.arenaModel, activeCustomerState.lastVariantIndex || 0, "cmp");
+    const matchedOpt = [...cmpPriSel.options].find(o => o.value === cmp.arenaModel || o.value.includes(cmp.arenaModel) || cmp.arenaModel.includes(o.value));
+    if (matchedOpt) {
+      cmpPriSel.value = matchedOpt.value;
+      syncVehicleAcrossModules(matchedOpt.value, activeCustomerState.lastVariantIndex || 0, "cmp");
     }
   }
   document.getElementById("cmpCustomRivalInput").value = "";
@@ -3370,12 +3418,15 @@ function onCmpRivalSelectChange() {
 }
 
 function renderComparison() {
-  const priModel = document.getElementById("cmpPrimaryModelSelect").value;
+  const cmpPriSel = document.getElementById("cmpPrimaryModelSelect");
+  if (!cmpPriSel) return;
+  const priModel = cmpPriSel.value;
+  const kKey = findKnowledgeKeyForModel(priModel);
   const idx = parseInt(document.getElementById("cmpRivalSelect").value || "0", 10);
   const baseCmp = COMPARISONS[idx] || COMPARISONS[0];
   const customRival = (document.getElementById("cmpCustomRivalInput").value || "").trim();
 
-  const arenaData = ARENA_COMPARE_SPECS[priModel];
+  const arenaData = ARENA_COMPARE_SPECS[priModel] || ARENA_COMPARE_SPECS[kKey];
   const arenaLabel = arenaData ? arenaData.name : (priModel || baseCmp.arenaName);
 
   let rivalLabel = baseCmp.rivalName;
@@ -3388,7 +3439,7 @@ function renderComparison() {
     const arenaSpecs = arenaData ? arenaData.specs : baseCmp.rows.map(r => r[1]);
     rowsToShow = COMPARISON_ROW_LABELS.map((featLabel, i) => [featLabel, arenaSpecs[i] || "-", customInfo.specs[i] || "-"]);
     notes = customInfo.tamilNotes;
-  } else if (priModel === baseCmp.arenaModel) {
+  } else if (priModel === baseCmp.arenaModel || kKey === baseCmp.arenaModel) {
     rivalLabel = baseCmp.rivalName;
     rowsToShow = baseCmp.rows;
     notes = baseCmp.tamilNotes;
