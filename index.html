@@ -2308,9 +2308,10 @@
       const info = document.getElementById("vsSyncInfoText");
       if (info) info.textContent = "Syncing Dispatch & Yard sheets...";
       try {
-        const [res, yardRes] = await Promise.all([
+        const [res, yardRes, mcRes] = await Promise.all([
           fetch(DISPATCH_CSV_URL, { cache: "no-store" }),
-          fetch(GCPL_YARD_CSV_URL, { cache: "no-store" }).catch(() => null)
+          fetch(GCPL_YARD_CSV_URL, { cache: "no-store" }).catch(() => null),
+          fetch(MODEL_COLOUR_CSV_URL, { cache: "no-store" }).catch(() => null)
         ]);
         if (!res.ok) throw new Error("fail");
         const rows = parseCSV(await res.text());
@@ -2345,8 +2346,29 @@
             localStorage.setItem("gc_cached_gcpl_yard", JSON.stringify(gcplYardData));
           }
         }
+        if (mcRes && mcRes.ok) {
+          const mcRows = parseCSV(await mcRes.text());
+          if (mcRows.length >= 2) {
+            const models = {};
+            const colours = {};
+            // Column A (0) = MODEL CODE, Column B (1) = MODEL NAME
+            // Column D (3) = COLOUR CODE, Column E (4) = COLOUR NAME
+            mcRows.slice(1).forEach(r => {
+              const mc = (r[0] || "").trim().toUpperCase();
+              const mn = (r[1] || "").trim();
+              if (mc && mn) models[mc] = mn;
+              const cc = (r[3] || "").trim().toUpperCase();
+              const cn = (r[4] || "").trim();
+              if (cc && cn) colours[cc] = cn;
+            });
+            modelColorMap = { models, colours };
+            localStorage.setItem("gc_cached_model_colour", JSON.stringify(modelColorMap));
+          }
+        }
         updateVsLastUpdateBadge();
-        if (info) info.textContent = `● Ready (${dispatchData.length} Dispatch, ${gcplYardData.length} Yard)`;
+        const mCnt = Object.keys(modelColorMap.models || {}).length;
+        const cCnt = Object.keys(modelColorMap.colours || {}).length;
+        if (info) info.textContent = `● Ready (${dispatchData.length} Dispatch, ${gcplYardData.length} Yard, ${mCnt}M/${cCnt}C)`;
         if (manual) showToast("Dispatch & Yard Synced!");
       } catch (e) {
         updateVsLastUpdateBadge();
@@ -2363,10 +2385,14 @@
       if (!m) return;
 
       const displayVin = m.vin || cleanInputVin;
+      const modelCodeUpper = (m.model || "").trim().toUpperCase();
+      const colourCodeUpper = (m.colour || "").trim().toUpperCase();
+      const mappedModel = (modelColorMap.models && modelColorMap.models[modelCodeUpper]) || m.model || "-";
+      const mappedColour = (modelColorMap.colours && modelColorMap.colours[colourCodeUpper]) || m.colour || "-";
       document.getElementById("vsHeaderVinText").textContent = `VIN: ${displayVin}`;
       document.getElementById("vsOutVin").textContent = displayVin;
-      document.getElementById("vsOutModel").textContent = m.model || "-";
-      document.getElementById("vsOutColour").textContent = m.colour || "-";
+      document.getElementById("vsOutModel").textContent = mappedModel;
+      document.getElementById("vsOutColour").textContent = mappedColour;
       document.getElementById("vsOutFor").textContent = m.forCode || "-";
       document.getElementById("vsOutMulInvDate").textContent = m.invoicedOn || "-";
 
