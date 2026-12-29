@@ -2551,7 +2551,15 @@
       document.getElementById("grCardBranch").textContent = `Ganesh Cars • ${getBranchLocationLabel()}`;
       const f = document.getElementById("grCardFooter");
       f.className = "pt-2.5 border-t border-slate-200 grid grid-cols-2 gap-2 text-[9.5px] items-stretch";
-      const leftBox = `<div class="bg-amber-50/80 border border-amber-300 rounded-lg p-2"><p class="font-black text-amber-950 uppercase text-[8.5px]">Sales Desk</p><p class="font-extrabold text-slate-900">${act.name||"Arena Executive"}</p>${act.mobile?`<p class="font-black text-amber-900">📞 ${act.mobile}</p>`:""}</div>`;
+      const salesMembers = [
+        { name: (execProfile.execName || "").trim(), role: "Executive", mobile: (execProfile.execMobile || "").trim() },
+        { name: (execProfile.tlName || "").trim(), role: "Team Leader", mobile: (execProfile.tlMobile || "").trim() },
+        { name: (execProfile.cmName || "").trim(), role: "Cluster Manager", mobile: (execProfile.cmMobile || "").trim() }
+      ].filter(m => m.name || m.mobile);
+      const salesHtml = salesMembers.length
+        ? salesMembers.map((m, i) => `<div class="${i>0?"mt-1.5":""}"><p class="font-extrabold text-slate-900">${m.name||"-"}</p><p class="text-[8.5px] text-slate-600">${m.role}</p>${m.mobile?`<p class="font-black text-amber-900">📞 ${m.mobile}</p>`:""}</div>`).join("")
+        : `<div><p class="font-extrabold text-slate-900">${act.name||"Arena Executive"}</p>${act.mobile?`<p class="font-black text-amber-900">📞 ${act.mobile}</p>`:""}</div>`;
+      const leftBox = `<div class="bg-amber-50/80 border border-amber-300 rounded-lg p-2"><p class="font-black text-amber-950 uppercase text-[8.5px] mb-1">Sales Desk</p>${salesHtml}</div>`;
       if (grStage === "retail") {
         const sah = (grServiceContact.svcName || grServiceContact.svcRole || grServiceContact.svcMobile) ? `<div class="pt-1.5 border-t border-amber-300/70"><p class="font-black text-amber-950 uppercase text-[8.5px]">Service Assistance</p><p class="font-extrabold text-slate-900">${grServiceContact.svcName||"-"}</p>${grServiceContact.svcRole?`<p class="text-[8.5px] text-slate-600">${grServiceContact.svcRole}</p>`:""}<p class="font-black text-amber-900">📞 ${grServiceContact.svcMobile||"-"}</p></div>` : "";
         f.innerHTML = `${leftBox}<div class="bg-amber-50/80 border border-amber-300 rounded-lg p-2 space-y-1"><div><p class="font-black text-amber-950 uppercase text-[8.5px]">Customer Care</p><p class="font-extrabold text-slate-900">${grServiceContact.name||GR_DEFAULT_SERVICE.name}</p><p class="text-[8.5px] text-slate-600">${grServiceContact.role||GR_DEFAULT_SERVICE.role}</p><p class="font-black text-amber-900">📞 ${grServiceContact.mobile||GR_DEFAULT_SERVICE.mobile}</p></div>${sah}</div>`;
