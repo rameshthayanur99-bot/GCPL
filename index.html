@@ -179,6 +179,89 @@
 </head>
 <body class="min-h-screen flex flex-col max-w-lg mx-auto bg-slate-100 shadow-2xl">
 
+  <!-- ==================== SECURITY / ACCESS GATE OVERLAY ==================== -->
+  <div id="accessGateOverlay" class="fixed inset-0 z-[100] bg-slate-900/95 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-sm bg-white rounded-2xl shadow-2xl border-2 border-amber-400 overflow-hidden">
+      <!-- Top Brand Header -->
+      <div class="navy-grad text-white px-4 py-3 text-center border-b-2 border-amber-400">
+        <h2 class="text-base font-black tracking-tight text-white">GANESH CARS PVT LTD</h2>
+        <p class="text-[10.5px] font-bold text-amber-300 mt-0.5">Authorized Team Access Only</p>
+      </div>
+
+      <!-- 1. LOGIN / REGISTRATION FORM -->
+      <div id="accessLoginFormWrap" class="p-4 space-y-3">
+        <p class="text-[11px] font-bold text-slate-600 text-center leading-snug">
+          Please enter your details to request app access. Admin approval is required.
+        </p>
+
+        <div class="space-y-2.5 text-xs">
+          <div>
+            <label class="block text-[10.5px] font-extrabold text-slate-700 mb-1">1. Location (Branch Name) *</label>
+            <input type="text" id="accInputLocation" placeholder="e.g. Vellore, Ranipet, Arcot" class="w-full border-2 border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-800" />
+          </div>
+          <div>
+            <label class="block text-[10.5px] font-extrabold text-slate-700 mb-1">2. Full Name *</label>
+            <input type="text" id="accInputName" placeholder="Enter Your Name" class="w-full border-2 border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-800" />
+          </div>
+          <div>
+            <label class="block text-[10.5px] font-extrabold text-slate-700 mb-1">3. Mobile Number (10 Digits) *</label>
+            <input type="tel" id="accInputMobile" maxlength="10" placeholder="Enter 10-Digit Mobile No" class="w-full border-2 border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-800" />
+          </div>
+          <div>
+            <label class="block text-[10.5px] font-extrabold text-slate-700 mb-1">4. Common Password *</label>
+            <input type="password" id="accInputPassword" placeholder="Enter Team Password" class="w-full border-2 border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-800" />
+          </div>
+        </div>
+
+        <p id="accLoginError" class="hidden text-[11px] font-extrabold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1.5 text-center"></p>
+
+        <button type="button" id="accSubmitBtn" onclick="submitAccessRequest()" class="w-full navy-grad text-white font-black text-xs py-3 rounded-xl shadow-md">
+          Submit Access Request
+        </button>
+      </div>
+
+      <!-- 2. PENDING / TIMER / TIMEOUT / DECLINED / REMOVED STATUS VIEW -->
+      <div id="accessStatusWrap" class="hidden p-4 space-y-3 text-center">
+        <div id="accStatusBadge" class="inline-block px-3 py-1 rounded-full text-[11px] font-black bg-amber-100 text-amber-900 border border-amber-300">
+          ⏳ Waiting for Admin Approval
+        </div>
+
+        <div id="accTimerBox" class="bg-slate-900 text-amber-300 rounded-xl py-3 px-4 border-2 border-amber-400">
+          <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-300">Approval Time Remaining</p>
+          <p id="accCountdownText" class="text-2xl font-black font-mono tracking-widest mt-0.5">01:00:00</p>
+        </div>
+
+        <p id="accStatusMessage" class="text-xs font-bold text-slate-700 leading-relaxed">
+          Your request has been sent. Please contact Admin for approval within 1 hour.
+        </p>
+
+        <div class="text-[11px] bg-slate-50 border border-slate-200 rounded-xl p-2 text-slate-700">
+          <p class="font-extrabold" id="accUserSummaryText">-</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="checkUserAccessStatus(true)" class="bg-blue-900 hover:bg-blue-800 text-white font-extrabold text-[11px] py-2.5 rounded-xl shadow">
+            ↻ Check Status
+          </button>
+          <button type="button" onclick="resetAccessLogin()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-[11px] py-2.5 rounded-xl">
+            Edit Details
+          </button>
+        </div>
+      </div>
+
+      <!-- ADMIN CONTACT CARD (ALWAYS SHOWN ON GATE) -->
+      <div class="bg-gradient-to-r from-amber-50 via-white to-amber-50 border-t-2 border-amber-300 p-3 text-center space-y-1">
+        <p class="text-[9px] font-black uppercase tracking-wider text-amber-800">Admin Contact For Approval</p>
+        <p class="text-xs font-black text-blue-950">B. Ramesh</p>
+        <p class="text-[10px] font-bold text-slate-700">Asst. General Manager • Ganesh Cars Pvt Ltd, Vellore</p>
+        <div class="flex items-center justify-center gap-2 pt-1">
+          <a href="tel:7092402221" class="bg-blue-900 text-white font-extrabold text-[10.5px] px-3 py-1 rounded-lg shadow">📞 7092402221</a>
+          <a href="https://wa.me/917092402221" target="_blank" rel="noopener" class="bg-emerald-600 text-white font-extrabold text-[10.5px] px-3 py-1 rounded-lg shadow">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== TOP NAVY-BLUE & GOLD HEADER ==================== -->
   <header id="appMainHeader" class="navy-grad text-white px-3.5 pt-3 pb-3.5 rounded-b-2xl shadow-lg sticky top-0 z-40 transition-all">
     <div class="flex items-center justify-between gap-2">
@@ -1204,6 +1287,237 @@
     const GCPL_YARD_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=GCPL%20YARD`;
     const MODEL_COLOUR_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=MODEL%20COLOUR`;
     const VAHAN_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Vahan`;
+    const ACCESS_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=ACCESS`;
+    // IMPORTANT: Paste your deployed Google Apps Script Web App URL below after deploying AccessScript.gs
+    const ACCESS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbywQdcdNeLP44mPIE0QcUmE-r-gDk2WIXim1wG4SUsETqJ1rUVKgWaEtpVg54ZjgxIMTA/exec";
+    const ACCESS_COMMON_PASSWORD = "Gcpl@2027";
+    const ACCESS_STORAGE_KEY = "gc_user_access_v1";
+    const ACCESS_DEVICE_KEY = "gc_device_id_v1";
+    const ACCESS_TIMEOUT_MS = 60 * 60 * 1000; // 1 Hour
+    let accessTimerInterval = null;
+    let accessAutoPollInterval = null;
+
+    // ==================== SECURITY / ACCESS GATE LOGIC ====================
+    function getOrCreateDeviceId() {
+      let did = localStorage.getItem(ACCESS_DEVICE_KEY);
+      if (!did) {
+        did = "GC-" + Math.random().toString(36).substring(2, 8).toUpperCase() + Date.now().toString(36).slice(-4).toUpperCase();
+        localStorage.setItem(ACCESS_DEVICE_KEY, did);
+      }
+      return did;
+    }
+    function getSavedAccessUser() {
+      try { return JSON.parse(localStorage.getItem(ACCESS_STORAGE_KEY) || "null"); } catch (e) { return null; }
+    }
+    function saveAccessUser(user) {
+      try { localStorage.setItem(ACCESS_STORAGE_KEY, JSON.stringify(user)); } catch (e) {}
+    }
+    function stopAccessTimer() {
+      if (accessTimerInterval) { clearInterval(accessTimerInterval); accessTimerInterval = null; }
+      if (accessAutoPollInterval) { clearInterval(accessAutoPollInterval); accessAutoPollInterval = null; }
+    }
+    function showAccessLoginView() {
+      stopAccessTimer();
+      document.getElementById("accessGateOverlay")?.classList.remove("hidden");
+      document.getElementById("accessLoginFormWrap")?.classList.remove("hidden");
+      document.getElementById("accessStatusWrap")?.classList.add("hidden");
+    }
+    function unlockAppAccess() {
+      stopAccessTimer();
+      document.getElementById("accessGateOverlay")?.classList.add("hidden");
+    }
+    function resetAccessLogin() {
+      const user = getSavedAccessUser();
+      if (user) {
+        if (document.getElementById("accInputLocation")) document.getElementById("accInputLocation").value = user.location || "";
+        if (document.getElementById("accInputName")) document.getElementById("accInputName").value = user.name || "";
+        if (document.getElementById("accInputMobile")) document.getElementById("accInputMobile").value = user.mobile || "";
+      }
+      showAccessLoginView();
+    }
+    function renderAccessStatusUI(state, user) {
+      document.getElementById("accessGateOverlay")?.classList.remove("hidden");
+      document.getElementById("accessLoginFormWrap")?.classList.add("hidden");
+      document.getElementById("accessStatusWrap")?.classList.remove("hidden");
+
+      const badge = document.getElementById("accStatusBadge");
+      const timerBox = document.getElementById("accTimerBox");
+      const msg = document.getElementById("accStatusMessage");
+      const sum = document.getElementById("accUserSummaryText");
+      const cd = document.getElementById("accCountdownText");
+
+      if (sum && user) sum.textContent = `${user.name || "-"} • ${user.mobile || "-"} • ${user.location || "-"}`;
+      stopAccessTimer();
+
+      if (state === "pending") {
+        badge.className = "inline-block px-3 py-1 rounded-full text-[11px] font-black bg-amber-100 text-amber-900 border border-amber-300";
+        badge.textContent = "⏳ Waiting for Admin Approval";
+        msg.textContent = "Your request has been sent. Checking automatically every 10 seconds...";
+        timerBox.classList.remove("hidden");
+
+        const updateTimer = () => {
+          const left = Math.max(0, (user.requestedAt + ACCESS_TIMEOUT_MS) - Date.now());
+          const hrs = Math.floor(left / 3600000);
+          const mins = Math.floor((left % 3600000) / 60000);
+          const secs = Math.floor((left % 60000) / 1000);
+          if (cd) cd.textContent = `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+          if (left <= 0) {
+            stopAccessTimer();
+            renderAccessStatusUI("timeout", user);
+          }
+        };
+        updateTimer();
+        accessTimerInterval = setInterval(updateTimer, 1000);
+        accessAutoPollInterval = setInterval(() => { checkUserAccessStatus(false); }, 10000);
+      } else if (state === "timeout") {
+        badge.className = "inline-block px-3 py-1 rounded-full text-[11px] font-black bg-rose-100 text-rose-900 border border-rose-300";
+        badge.textContent = "⏰ Approval Time Expired";
+        msg.textContent = "1 hour waiting time is over. Please contact Admin to approve your access.";
+        timerBox.classList.add("hidden");
+      } else if (state === "declined") {
+        badge.className = "inline-block px-3 py-1 rounded-full text-[11px] font-black bg-rose-100 text-rose-900 border border-rose-300";
+        badge.textContent = "✕ Access Declined";
+        msg.textContent = "Your access request was declined by Admin. Please contact Admin for details.";
+        timerBox.classList.add("hidden");
+      } else if (state === "removed") {
+        badge.className = "inline-block px-3 py-1 rounded-full text-[11px] font-black bg-slate-800 text-white border border-slate-900";
+        badge.textContent = "🔒 Access Removed";
+        msg.textContent = "Your access to this application has been removed. Contact Admin.";
+        timerBox.classList.add("hidden");
+      } else if (state === "device_mismatch") {
+        badge.className = "inline-block px-3 py-1 rounded-full text-[11px] font-black bg-rose-100 text-rose-900 border border-rose-300";
+        badge.textContent = "📱 Already Registered on Another Phone";
+        msg.textContent = "This mobile number is locked to another device. If you changed your phone, contact Admin to clear your old Device ID.";
+        timerBox.classList.add("hidden");
+      }
+    }
+
+    async function submitAccessRequest() {
+      const loc = (document.getElementById("accInputLocation")?.value || "").trim();
+      const name = (document.getElementById("accInputName")?.value || "").trim();
+      const mob = (document.getElementById("accInputMobile")?.value || "").replace(/\D/g, "");
+      const pwd = (document.getElementById("accInputPassword")?.value || "");
+      const err = document.getElementById("accLoginError");
+      const showErr = (m) => { err.textContent = m; err.classList.remove("hidden"); };
+
+      err.classList.add("hidden");
+      if (!loc) return showErr("Please enter your Branch Location.");
+      if (!name) return showErr("Please enter your Name.");
+      if (mob.length !== 10) return showErr("Please enter a valid 10-digit Mobile Number.");
+      if (pwd !== ACCESS_COMMON_PASSWORD) return showErr("Invalid Common Password! (Check Capital/Small letters)");
+
+      const btn = document.getElementById("accSubmitBtn");
+      btn.disabled = true; btn.textContent = "Submitting...";
+
+      const deviceId = getOrCreateDeviceId();
+      const user = { location: loc, name: name, mobile: mob, deviceId: deviceId, requestedAt: Date.now(), status: "pending" };
+      saveAccessUser(user);
+
+      // Send to Google Apps Script (if configured)
+      if (ACCESS_SCRIPT_URL) {
+        try {
+          await fetch(ACCESS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ location: loc, name: name, mobile: mob, deviceId: deviceId })
+          });
+        } catch (e) {}
+      }
+
+      btn.disabled = false; btn.textContent = "Submit Access Request";
+      renderAccessStatusUI("pending", user);
+      showToast("Request submitted! Waiting for Admin approval.");
+    }
+
+    async function checkUserAccessStatus(manual = false) {
+      const user = getSavedAccessUser();
+      if (!user || !user.mobile) { showAccessLoginView(); return; }
+      const targetMob = String(user.mobile).replace(/\D/g, "").slice(-10);
+      const myDeviceId = user.deviceId || getOrCreateDeviceId();
+
+      try {
+        const res = await fetch(`${ACCESS_CSV_URL}&_t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("fail");
+        const rows = parseCSV(await res.text());
+        if (rows.length >= 2) {
+          // Column D (3) = Mobile No, Column F (5) = Status, Column G (6) = Device ID
+          let foundStatus = "";
+          let foundDeviceId = "";
+          for (let i = rows.length - 1; i >= 1; i--) {
+            const rowMob = String(rows[i][3] || "").replace(/\D/g, "").slice(-10);
+            if (rowMob && rowMob === targetMob) {
+              foundStatus = String(rows[i][5] || "").trim().toLowerCase();
+              foundDeviceId = String(rows[i][6] || "").trim();
+              break;
+            }
+          }
+          if (foundDeviceId && myDeviceId && foundDeviceId !== myDeviceId) {
+            user.status = "device_mismatch";
+            saveAccessUser(user);
+            renderAccessStatusUI("device_mismatch", user);
+            if (manual) showToast("Locked: Registered on another device.");
+            return;
+          }
+          if (foundStatus === "ok" || foundStatus === "yes" || foundStatus === "approved") {
+            user.status = "approved";
+            user.deviceId = myDeviceId;
+            saveAccessUser(user);
+            unlockAppAccess();
+            if (manual) showToast("✅ Access Approved! Welcome.");
+            return;
+          }
+          if (foundStatus === "no" || foundStatus === "declined") {
+            user.status = "declined";
+            saveAccessUser(user);
+            renderAccessStatusUI("declined", user);
+            if (manual) showToast("Access Declined by Admin.");
+            return;
+          }
+          if (foundStatus === "remove" || foundStatus === "removed") {
+            user.status = "removed";
+            saveAccessUser(user);
+            renderAccessStatusUI("removed", user);
+            if (manual) showToast("Access Removed by Admin.");
+            return;
+          }
+        }
+        // Still pending in sheet
+        if (user.status === "approved") {
+          unlockAppAccess();
+        } else if (Date.now() > user.requestedAt + ACCESS_TIMEOUT_MS) {
+          renderAccessStatusUI("timeout", user);
+        } else if (manual) {
+          showToast("Still waiting for Admin approval.");
+        }
+      } catch (e) {
+        if (user.status === "approved") unlockAppAccess();
+        else if (Date.now() > user.requestedAt + ACCESS_TIMEOUT_MS) renderAccessStatusUI("timeout", user);
+        if (manual) showToast("Could not check status (Offline).");
+      }
+    }
+
+    function initAccessGate() {
+      const user = getSavedAccessUser();
+      if (!user || !user.mobile) { showAccessLoginView(); return; }
+      if (user.status === "approved") {
+        unlockAppAccess();
+        checkUserAccessStatus(false); // Background verify for Remove/No/Device ID
+      } else if (user.status === "declined") {
+        renderAccessStatusUI("declined", user);
+        checkUserAccessStatus(false);
+      } else if (user.status === "removed") {
+        renderAccessStatusUI("removed", user);
+        checkUserAccessStatus(false);
+      } else if (user.status === "device_mismatch") {
+        renderAccessStatusUI("device_mismatch", user);
+        checkUserAccessStatus(false);
+      } else {
+        if (Date.now() > user.requestedAt + ACCESS_TIMEOUT_MS) renderAccessStatusUI("timeout", user);
+        else renderAccessStatusUI("pending", user);
+        checkUserAccessStatus(false);
+      }
+    }
 
     const DEFAULT_PRICE_LIST = [
       { model: "DAZZLING NEW DZIRE", variant: "LXi 1.2L MT", colorType: "(M)", exShowroom: 679000, insurance: 32000, roadTax: 81480, safetyRegn: 1500, tcs: 0, fastag: 500, accessories: 10000, msp: 0, sosKit: 0, autoCard: 0 },
@@ -2666,6 +2980,7 @@
     // ==================== INIT ====================
     window.addEventListener("DOMContentLoaded", () => {
       try {
+        initAccessGate();
         buildQuoteInputs("rq"); buildQuoteInputs("pi"); loadExecProfileUI(); updateHistoryBadge();
         updateStockLastUpdatedBadge(); updatePriceLastUpdatedBadges(); updateVsLastUpdateBadge();
         populateModelDropdowns(); populateKnowledgeModules(); initGreetingsView();
