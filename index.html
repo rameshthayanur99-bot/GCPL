@@ -1209,10 +1209,10 @@
           </div>
         </div>
         <div class="grid grid-cols-4 gap-1 text-center">
-          <div class="bg-amber-50 border border-amber-300 rounded-lg py-1 px-1"><span class="block text-[8px] font-bold text-amber-800 leading-tight">Last Day</span><span class="block text-xs font-black text-amber-950 leading-tight mt-0.5" id="vhYesterdayCount">0</span></div>
-          <div class="bg-emerald-50 border border-emerald-300 rounded-lg py-1 px-1"><span class="block text-[8px] font-bold text-emerald-800 leading-tight">This Month</span><span class="block text-xs font-black text-emerald-950 leading-tight mt-0.5" id="vhMonthCount">0</span></div>
-          <div class="bg-purple-50 border border-purple-300 rounded-lg py-1 px-1"><span class="block text-[8px] font-bold text-purple-800 leading-tight">Last Month</span><span class="block text-xs font-black text-purple-950 leading-tight mt-0.5" id="vhLastMonthCount">0</span></div>
-          <div class="bg-blue-50 border border-blue-200 rounded-lg py-1 px-1"><span class="block text-[8px] font-bold text-blue-800 leading-tight">Total</span><span class="block text-xs font-black text-blue-950 leading-tight mt-0.5" id="vhTotalCount">0</span></div>
+          <button type="button" id="vhCardLastDay" onclick="setVahanDateFilter('lastDay')" class="bg-amber-50 border border-amber-300 rounded-lg py-1 px-1 transition-all cursor-pointer active:scale-95"><span class="block text-[8px] font-bold text-amber-800 leading-tight">Last Day</span><span class="block text-xs font-black text-amber-950 leading-tight mt-0.5" id="vhYesterdayCount">0</span></button>
+          <button type="button" id="vhCardThisMonth" onclick="setVahanDateFilter('thisMonth')" class="bg-emerald-50 border border-emerald-300 rounded-lg py-1 px-1 transition-all cursor-pointer active:scale-95"><span class="block text-[8px] font-bold text-emerald-800 leading-tight">This Month</span><span class="block text-xs font-black text-emerald-950 leading-tight mt-0.5" id="vhMonthCount">0</span></button>
+          <button type="button" id="vhCardLastMonth" onclick="setVahanDateFilter('lastMonth')" class="bg-purple-50 border border-purple-300 rounded-lg py-1 px-1 transition-all cursor-pointer active:scale-95"><span class="block text-[8px] font-bold text-purple-800 leading-tight">Last Month</span><span class="block text-xs font-black text-purple-950 leading-tight mt-0.5" id="vhLastMonthCount">0</span></button>
+          <button type="button" id="vhCardTotal" onclick="setVahanDateFilter('total')" class="bg-blue-50 border-2 border-blue-900 ring-2 ring-blue-400 shadow-md scale-[1.02] rounded-lg py-1 px-1 transition-all cursor-pointer active:scale-95"><span class="block text-[8px] font-bold text-blue-800 leading-tight">Total</span><span class="block text-xs font-black text-blue-950 leading-tight mt-0.5" id="vhTotalCount">0</span></button>
         </div>
         <div class="grid grid-cols-4 gap-1 text-xs">
           <div class="relative">
@@ -1460,6 +1460,22 @@
             return;
           }
           if (foundStatus === "ok" || foundStatus === "yes" || foundStatus === "approved") {
+            // Auto re-capture Device ID in Google Sheet if Column G was cleared by Admin
+            if (!foundDeviceId && myDeviceId && ACCESS_SCRIPT_URL) {
+              try {
+                fetch(ACCESS_SCRIPT_URL, {
+                  method: "POST",
+                  mode: "no-cors",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    location: user.location || "",
+                    name: user.name || "",
+                    mobile: targetMob,
+                    deviceId: myDeviceId
+                  })
+                }).catch(() => {});
+              } catch (e) {}
+            }
             user.status = "approved";
             user.deviceId = myDeviceId;
             saveAccessUser(user);
@@ -2220,6 +2236,13 @@
         if (sRes.ok) {
           const sRows = parseCSV(await sRes.text());
           if (sRows.length >= 2) {
+            // Read Last Update Date & Time directly from AD2 cell (row index 1, column index 29)
+            const ad2 = (sRows[1] && sRows[1][29]) ? String(sRows[1][29]).trim() : "";
+            if (ad2) {
+              lastStockUpdatedTimestamp = ad2;
+              localStorage.setItem("gc_stock_last_updated", ad2);
+              updateStockLastUpdatedBadge();
+            }
             const sh = sRows[0].map(h => h.trim().toLowerCase());
             const fs = (ps) => sh.findIndex(h => ps.some(p => h === p || h.includes(p)));
             const iM = fs(["model"]), iV = fs(["variant"]), iC = fs(["color","colour"]), iCh = fs(["chassis","vin"]), iD = fs(["display"]), iSt = fs(["veh. status","status"]), iA = fs(["ageing","age"]);
@@ -2229,7 +2252,7 @@
               if (!mod && !vari) continue;
               ps.push({ MODEL: mod, VARIANT: vari, COLOR: iC >= 0 ? (r[iC] || "").trim() : "", "Chassis No": iCh >= 0 ? (r[iCh] || "").trim() : "", Display: iD >= 0 ? (r[iD] || "").trim() : "", "Veh. Status": iSt >= 0 ? (r[iSt] || "").trim() : "", Ageing: iA >= 0 ? (r[iA] || "").trim() : "" });
             }
-            if (ps.length > 0) { stockData = ps; localStorage.setItem("gc_cached_stock", JSON.stringify(ps)); lastStockUpdatedTimestamp = `${getTodayFormatted()} | ${new Date().toLocaleTimeString([], { hour:"2-digit", minute:"2-digit" })}`; localStorage.setItem("gc_stock_last_updated", lastStockUpdatedTimestamp); renderStockFilters(); renderStockTable(); }
+            if (ps.length > 0) { stockData = ps; localStorage.setItem("gc_cached_stock", JSON.stringify(ps)); renderStockFilters(); renderStockTable(); }
           }
         }
         if (st) st.textContent = "● Live Sheet Synced"; if (tm) tm.textContent = `Updated ${new Date().toLocaleTimeString([], { hour:"2-digit", minute:"2-digit" })}`;
@@ -2913,7 +2936,43 @@
     // ==================== MODULE 12: VAHAN ====================
     let vahanData = []; try { vahanData = JSON.parse(localStorage.getItem("gc_cached_vahan") || "[]"); } catch (e) { vahanData = []; }
     let vhSelectedLocs = [], vhSelectedTls = [], vhSelectedExus = [], vhSelectedRtos = [];
-    function initVahanView() { updateVahanLastUpdateBadge(); renderVahanFilterMenus(); renderVahanTable(); if (vahanData.length === 0) syncVahanSheet(false); }
+    let vhActiveDateFilter = "total"; // 'lastDay' | 'thisMonth' | 'lastMonth' | 'total'
+    function setVahanDateFilter(mode) {
+      vhActiveDateFilter = mode || "total";
+      updateVahanSummaryCardHighlight();
+      renderVahanFilterMenus();
+      renderVahanTable();
+    }
+    function getVahanDateFilteredRows() {
+      if (vhActiveDateFilter === "total") return vahanData;
+      const hi = getHighestVahanDateObj(vahanData), rm = hi ? hi.getMonth() : new Date().getMonth(), ry = hi ? hi.getFullYear() : new Date().getFullYear(), pm = rm===0?11:rm-1, py = rm===0?ry-1:ry;
+      return vahanData.filter(r => {
+        const dt = parseVahanDateObj(r.regDate);
+        if (!dt) return false;
+        if (vhActiveDateFilter === "lastDay") return !!(hi && dt.getFullYear()===hi.getFullYear() && dt.getMonth()===hi.getMonth() && dt.getDate()===hi.getDate());
+        if (vhActiveDateFilter === "thisMonth") return !!(dt.getFullYear()===ry && dt.getMonth()===rm);
+        if (vhActiveDateFilter === "lastMonth") return !!(dt.getFullYear()===py && dt.getMonth()===pm);
+        return true;
+      });
+    }
+    function closeVhDropdowns() {
+      ["vhDropLoc","vhDropTl","vhDropExu","vhDropRto"].forEach(id => document.getElementById(id)?.classList.add("hidden"));
+    }
+    function updateVahanSummaryCardHighlight() {
+      const cfg = [
+        { mode: "lastDay", id: "vhCardLastDay", base: "bg-amber-50 border border-amber-300 opacity-75", active: "bg-amber-100 border-2 border-amber-700 ring-2 ring-amber-400 shadow-md scale-[1.03]" },
+        { mode: "thisMonth", id: "vhCardThisMonth", base: "bg-emerald-50 border border-emerald-300 opacity-75", active: "bg-emerald-100 border-2 border-emerald-700 ring-2 ring-emerald-400 shadow-md scale-[1.03]" },
+        { mode: "lastMonth", id: "vhCardLastMonth", base: "bg-purple-50 border border-purple-300 opacity-75", active: "bg-purple-100 border-2 border-purple-700 ring-2 ring-purple-400 shadow-md scale-[1.03]" },
+        { mode: "total", id: "vhCardTotal", base: "bg-blue-50 border border-blue-200 opacity-75", active: "bg-blue-100 border-2 border-blue-900 ring-2 ring-blue-400 shadow-md scale-[1.03]" }
+      ];
+      cfg.forEach(c => {
+        const el = document.getElementById(c.id);
+        if (!el) return;
+        const isSel = vhActiveDateFilter === c.mode;
+        el.className = `${isSel ? c.active : c.base} rounded-lg py-1 px-1 transition-all cursor-pointer active:scale-95`;
+      });
+    }
+    function initVahanView() { updateVahanLastUpdateBadge(); updateVahanSummaryCardHighlight(); renderVahanFilterMenus(); renderVahanTable(); if (vahanData.length === 0) syncVahanSheet(false); }
     function parseVahanDateObj(raw) {
       const s = String(raw || "").trim(); if (!s) return null;
       const dmy = s.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})/);
@@ -2942,39 +3001,58 @@
       const m = { loc:"vhDropLoc", tl:"vhDropTl", exu:"vhDropExu", rto:"vhDropRto" };
       Object.entries(m).forEach(([k, id]) => { const e = document.getElementById(id); if (!e) return; if (k === type) e.classList.toggle("hidden"); else e.classList.add("hidden"); });
     }
+    function buildVhCheckboxList(elId, items, selectedArr, type) {
+      const box = document.getElementById(elId);
+      if (!box) return;
+      const headerHtml = `<div class="sticky top-0 bg-white border-b border-slate-200 px-1.5 py-1 mb-0.5 flex items-center justify-between z-10"><span class="text-[9px] font-bold text-slate-500 uppercase">Select Multiple</span><button type="button" onclick="closeVhDropdowns()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[10px] px-2 py-0.5 rounded-md shadow-sm">✓ Done</button></div>`;
+      if (!items.length) { box.innerHTML = headerHtml + `<p class="text-[10px] text-slate-400 text-center py-2">No options</p>`; return; }
+      box.innerHTML = headerHtml + items.map(it => {
+        const chk = selectedArr.includes(it) ? "checked" : "";
+        const safe = String(it).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        return `<label class="flex items-center gap-1.5 px-2 py-1 rounded-lg hover:bg-blue-50 cursor-pointer text-[10.5px] font-bold text-slate-800"><input type="checkbox" ${chk} onchange="onVhToggle('${type}', '${safe}', this.checked)" class="accent-blue-900 w-3.5 h-3.5" /><span class="truncate">${it}</span></label>`;
+      }).join("");
+    }
     function renderVahanFilterMenus() {
-      const allLocs = [...new Set(vahanData.map(r => r.exuLocation).filter(Boolean))].sort();
-      const r1 = vhSelectedLocs.length ? vahanData.filter(r => vhSelectedLocs.includes(r.exuLocation)) : vahanData;
-      const validTls = [...new Set(r1.map(r => r.tlName).filter(Boolean))].sort(); vhSelectedTls = vhSelectedTls.filter(t => validTls.includes(t));
+      const baseRows = getVahanDateFilteredRows();
+      const allLocs = [...new Set(baseRows.map(r => r.exuLocation).filter(Boolean))].sort();
+      const r1 = vhSelectedLocs.length ? baseRows.filter(r => vhSelectedLocs.includes(r.exuLocation)) : baseRows;
+      const validTls = [...new Set(r1.map(r => r.tlName).filter(Boolean))].sort();
       const r2 = vhSelectedTls.length ? r1.filter(r => vhSelectedTls.includes(r.tlName)) : r1;
-      const validExus = [...new Set(r2.map(r => r.exuName).filter(Boolean))].sort(); vhSelectedExus = vhSelectedExus.filter(e => validExus.includes(e));
-      const allRtos = [...new Set(vahanData.map(r => r.regLocation).filter(Boolean))].sort();
+      const validExus = [...new Set(r2.map(r => r.exuName).filter(Boolean))].sort();
+      const r3 = vhSelectedExus.length ? r2.filter(r => vhSelectedExus.includes(r.exuName)) : r2;
+      const validRtos = [...new Set(r3.map(r => r.regLocation).filter(Boolean))].sort();
       buildVhCheckboxList("vhDropLoc", allLocs, vhSelectedLocs, "loc"); buildVhCheckboxList("vhDropTl", validTls, vhSelectedTls, "tl");
-      buildVhCheckboxList("vhDropExu", validExus, vhSelectedExus, "exu"); buildVhCheckboxList("vhDropRto", allRtos, vhSelectedRtos, "rto");
+      buildVhCheckboxList("vhDropExu", validExus, vhSelectedExus, "exu"); buildVhCheckboxList("vhDropRto", validRtos, vhSelectedRtos, "rto");
       document.getElementById("vhLabelLoc").textContent = vhSelectedLocs.length ? `${vhSelectedLocs.length} Sel` : "All";
       document.getElementById("vhLabelTl").textContent = vhSelectedTls.length ? `${vhSelectedTls.length} Sel` : "All";
       document.getElementById("vhLabelExu").textContent = vhSelectedExus.length ? `${vhSelectedExus.length} Sel` : "All";
       document.getElementById("vhLabelRto").textContent = vhSelectedRtos.length ? `${vhSelectedRtos.length} Sel` : "All";
-    }
-    function buildVhCheckboxList(id, items, sel, type) {
-      const b = document.getElementById(id); if (!b) return;
-      b.innerHTML = items.length ? items.map(v => `<label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-blue-50 cursor-pointer text-[11px] font-bold"><input type="checkbox" ${sel.includes(v)?"checked":""} onchange="onVhToggle('${type}','${v.replace(/'/g,"\\'")}',this.checked)" class="w-3.5 h-3.5 accent-blue-900" /><span class="truncate">${v}</span></label>`).join("") : `<p class="text-[10.5px] text-slate-500 text-center py-2">No options</p>`;
     }
     function onVhToggle(type, val, chk) {
       const up = (arr) => chk ? [...new Set([...arr, val])] : arr.filter(x => x !== val);
       if (type==="loc") vhSelectedLocs = up(vhSelectedLocs); if (type==="tl") vhSelectedTls = up(vhSelectedTls); if (type==="exu") vhSelectedExus = up(vhSelectedExus); if (type==="rto") vhSelectedRtos = up(vhSelectedRtos);
       renderVahanFilterMenus(); renderVahanTable();
     }
-    function resetVahanFilters() { vhSelectedLocs=[]; vhSelectedTls=[]; vhSelectedExus=[]; vhSelectedRtos=[]; const q=document.getElementById("vhSearchInput"); if(q) q.value=""; ["vhDropLoc","vhDropTl","vhDropExu","vhDropRto"].forEach(id=>document.getElementById(id)?.classList.add("hidden")); renderVahanFilterMenus(); renderVahanTable(); }
+    function resetVahanFilters() { vhSelectedLocs=[]; vhSelectedTls=[]; vhSelectedExus=[]; vhSelectedRtos=[]; vhActiveDateFilter="total"; updateVahanSummaryCardHighlight(); const q=document.getElementById("vhSearchInput"); if(q) q.value=""; ["vhDropLoc","vhDropTl","vhDropExu","vhDropRto"].forEach(id=>document.getElementById(id)?.classList.add("hidden")); renderVahanFilterMenus(); renderVahanTable(); }
     function renderVahanTable() {
       const q = (document.getElementById("vhSearchInput")?.value || "").trim().toLowerCase();
       const fl = vahanData.filter(r => (!vhSelectedLocs.length || vhSelectedLocs.includes(r.exuLocation)) && (!vhSelectedTls.length || vhSelectedTls.includes(r.tlName)) && (!vhSelectedExus.length || vhSelectedExus.includes(r.exuName)) && (!vhSelectedRtos.length || vhSelectedRtos.includes(r.regLocation)) && (!q || `${r.regDate} ${r.cusName} ${r.regNo} ${r.exuName} ${r.tlName} ${r.exuLocation} ${r.regLocation}`.toLowerCase().includes(q)));
       const hi = getHighestVahanDateObj(vahanData), rm = hi ? hi.getMonth() : new Date().getMonth(), ry = hi ? hi.getFullYear() : new Date().getFullYear(), pm = rm===0?11:rm-1, py = rm===0?ry-1:ry;
       let ld = 0, mc = 0, lmc = 0;
-      fl.forEach(r => { const dt = parseVahanDateObj(r.regDate); if (!dt) return; if (hi && dt.getFullYear()===hi.getFullYear() && dt.getMonth()===hi.getMonth() && dt.getDate()===hi.getDate()) ld++; if (dt.getFullYear()===ry && dt.getMonth()===rm) mc++; if (dt.getFullYear()===py && dt.getMonth()===pm) lmc++; });
+      const isLastDayRow = (dt) => !!(dt && hi && dt.getFullYear()===hi.getFullYear() && dt.getMonth()===hi.getMonth() && dt.getDate()===hi.getDate());
+      const isThisMonthRow = (dt) => !!(dt && dt.getFullYear()===ry && dt.getMonth()===rm);
+      const isLastMonthRow = (dt) => !!(dt && dt.getFullYear()===py && dt.getMonth()===pm);
+      fl.forEach(r => { const dt = parseVahanDateObj(r.regDate); if (!dt) return; if (isLastDayRow(dt)) ld++; if (isThisMonthRow(dt)) mc++; if (isLastMonthRow(dt)) lmc++; });
       document.getElementById("vhYesterdayCount").textContent = ld; document.getElementById("vhMonthCount").textContent = mc; document.getElementById("vhLastMonthCount").textContent = lmc; document.getElementById("vhTotalCount").textContent = fl.length;
+      const tableRows = vhActiveDateFilter === "total" ? fl : fl.filter(r => {
+        const dt = parseVahanDateObj(r.regDate);
+        if (vhActiveDateFilter === "lastDay") return isLastDayRow(dt);
+        if (vhActiveDateFilter === "thisMonth") return isThisMonthRow(dt);
+        if (vhActiveDateFilter === "lastMonth") return isLastMonthRow(dt);
+        return true;
+      });
       const tb = document.getElementById("vhTableBody"); if (!tb) return;
-      tb.innerHTML = fl.length ? fl.map((r, i) => `<tr><td class="text-center font-bold">${i+1}</td><td class="font-semibold">${r.regDate||"-"}</td><td class="font-extrabold">${r.cusName||"-"}</td><td class="font-mono font-black text-blue-950">${r.regNo||"-"}</td><td>${r.exuName||"-"}</td><td>${r.tlName||"-"}</td><td><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-teal-900 border border-teal-200">${r.exuLocation||"-"}</span></td><td class="font-bold">${r.regLocation||"-"}</td></tr>`).join("") : `<tr><td colspan="8" class="text-center py-6 text-slate-500 font-semibold">No matching records.</td></tr>`;
+      tb.innerHTML = tableRows.length ? tableRows.map((r, i) => `<tr><td class="text-center font-bold">${i+1}</td><td class="font-semibold">${r.regDate||"-"}</td><td class="font-extrabold">${r.cusName||"-"}</td><td class="font-mono font-black text-blue-950">${r.regNo||"-"}</td><td>${r.exuName||"-"}</td><td>${r.tlName||"-"}</td><td><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-teal-900 border border-teal-200">${r.exuLocation||"-"}</span></td><td class="font-bold">${r.regLocation||"-"}</td></tr>`).join("") : `<tr><td colspan="8" class="text-center py-6 text-rose-700 font-black">No Data</td></tr>`;
     }
 
     // ==================== INIT ====================
