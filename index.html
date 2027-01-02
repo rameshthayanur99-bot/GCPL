@@ -152,70 +152,54 @@
     .navy-grad { background: linear-gradient(135deg, #051338 0%, #0A2463 55%, #1648A8 100%); }
     .card-shadow { box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04); }
     .module-btn { transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease; }
-    .module-btn:active { transform: scale(0.97); }
-    .quote-paper { background: #FFFFFF; color: #000000; font-family: Arial, Helvetica, sans-serif; position: relative; }
-    .pi-flex-row { display: flex; align-items: center; width: 100%; min-height: 25px; border-bottom: 1px solid #000000; background-color: #ffffff; font-size: 11px; font-weight: 700; color: #000000; }
-    .pi-flex-row .pi-col-l { width: 45%; height: 100%; min-height: 25px; border-right: 1px solid #000000; padding: 2px 8px; display: flex; align-items: center; justify-content: flex-start; text-align: left; line-height: 1.2; }
-    .pi-flex-row .pi-col-r { width: 55%; height: 100%; min-height: 25px; padding: 2px 8px; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.2; }
-    .pi-row-peach { background-color: #f8ebe6 !important; min-height: 29px !important; font-size: 13.5px !important; font-weight: 800 !important; }
-    .pi-row-peach .pi-col-l, .pi-row-peach .pi-col-r { min-height: 29px !important; }
-    .pi-row-green { background-color: #e4efe0 !important; min-height: 29px !important; font-size: 13.5px !important; font-weight: 800 !important; }
-    .pi-row-green .pi-col-l, .pi-row-green .pi-col-r { min-height: 29px !important; }
-    .pi-bottom-row { display: flex; align-items: center; width: 100%; min-height: 24px; border-bottom: 1px solid #000000; font-size: 10.5px; font-weight: 700; }
-    .pi-bottom-row > div:first-child { width: 45%; min-height: 24px; border-right: 1px solid #000000; padding: 2px 8px; display: flex; align-items: center; }
-    .pi-bottom-row > div:last-child { width: 55%; min-height: 24px; padding: 2px 8px; display: flex; align-items: center; }
-    .quote-table th, .quote-table td { border: 1px solid #1E293B; padding: 5px 7px; font-size: 11px; line-height: 1.3; vertical-align: middle !important; }
-    .excel-table th, .excel-table td { border: 1px solid #CBD5E1; padding: 7px 10px; font-size: 12px; white-space: nowrap; vertical-align: middle; }
-    .excel-table th { background-color: #0A2463; color: #FFFFFF; font-weight: 700; position: sticky; top: 0; z-index: 10; }
-    .excel-table tr:nth-child(even) td { background-color: #F8FAFC; }
-    ::-webkit-scrollbar { height: 6px; width: 6px; }
-    ::-webkit-scrollbar-track { background: #E2E8F0; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 4px; }
-    @keyframes kcStarFloat { 0% { transform: translate(0, 0) scale(0.45) rotate(0deg); opacity: 0; } 15% { opacity: 1; transform: translate(var(--tx-mid, 0px), -22px) scale(1.2) rotate(22deg); } 75% { opacity: 0.95; } 100% { transform: translate(var(--tx-end, 0px), -105px) scale(0.55) rotate(110deg); opacity: 0; } }
-    .kc-star-particle { position: fixed; pointer-events: none; z-index: 9999; font-size: 18px; line-height: 1; animation: kcStarFloat 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; text-shadow: 0 0 8px rgba(251, 191, 36, 0.85); }
-    @keyframes kcFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .kc-fade-in { animation: kcFadeIn 0.25s ease-out forwards; }
+    .module-btn:active { transform: scale(0.98); }
+    .excel-table th { background: #0A2463; color: #FFFFFF; font-size: 10px; font-weight: 800; padding: 6px 8px; white-space: nowrap; position: sticky; top: 0; z-index: 10; border: 1px solid #1E3A8A; }
+    .excel-table td { font-size: 10.5px; padding: 5px 8px; border: 1px solid #CBD5E1; white-space: nowrap; }
+    .quote-table th { font-size: 10px; padding: 5px 7px; border: 1px solid #334155; }
+    .quote-table td { font-size: 10px; padding: 5px 7px; border: 1px solid #CBD5E1; }
+    .quote-paper { position: relative; background: #FFFFFF; }
+    .pi-flex-row { display: flex; width: 100%; border-bottom: 1px solid #000000; font-size: 11px; font-weight: 700; color: #000000; }
+    .pi-col-l { width: 65%; border-right: 1px solid #000000; padding: 2.5px 8px; }
+    .pi-col-r { width: 35%; padding: 2.5px 8px; text-align: center; }
+    .pi-row-peach { background-color: #fde8d7; font-weight: 800; }
+    .pi-row-green { background-color: #d7f5dc; font-weight: 900; font-size: 12px; }
+    .pi-bottom-row { display: flex; width: 100%; border-bottom: 1px solid #000000; font-size: 10.5px; font-weight: 700; }
+    .pi-bottom-cell-l { width: 45%; border-right: 1px solid #000000; padding: 3px 8px; text-align: left; }
+    .pi-bottom-cell-r { width: 55%; padding: 3px 8px; text-align: left; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col max-w-lg mx-auto bg-slate-100 shadow-2xl">
+<body class="min-h-screen flex flex-col">
 
-  <!-- ==================== SECURITY / ACCESS GATE OVERLAY ==================== -->
-  <div id="accessGateOverlay" class="fixed inset-0 z-[100] bg-slate-900/95 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="w-full max-w-sm bg-white rounded-2xl shadow-2xl border-2 border-amber-400 overflow-hidden">
-      <!-- Top Brand Header -->
-      <div class="navy-grad text-white px-4 py-3 text-center border-b-2 border-amber-400">
-        <h2 class="text-base font-black tracking-tight text-white">GANESH CARS PVT LTD</h2>
-        <p class="text-[10.5px] font-bold text-amber-300 mt-0.5">Authorized Team Access Only</p>
+  <!-- ==================== SECURITY ACCESS GATE OVERLAY ==================== -->
+  <div id="accessGateOverlay" class="hidden fixed inset-0 z-50 bg-slate-900/95 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto">
+    <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border-2 border-amber-400 overflow-hidden my-auto">
+      <div class="navy-grad text-white px-4 py-4 text-center border-b-2 border-amber-400">
+        <h2 class="text-base font-black tracking-wide">GANESH CARS PVT LTD</h2>
+        <p class="text-[10.5px] font-bold text-amber-300 mt-0.5">Security Access Verification</p>
       </div>
 
-      <!-- 1. LOGIN / REGISTRATION FORM -->
-      <div id="accessLoginFormWrap" class="p-4 space-y-3">
-        <p class="text-[11px] font-bold text-slate-600 text-center leading-snug">
-          Please enter your details to request app access. Admin approval is required.
-        </p>
-
-        <div class="space-y-2.5 text-xs">
-          <div>
-            <label class="block text-[10.5px] font-extrabold text-slate-700 mb-1">1. Location (Branch Name) *</label>
-            <input type="text" id="accInputLocation" placeholder="e.g. Vellore, Ranipet, Arcot" class="w-full border-2 border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-800" />
-          </div>
-          <div>
-            <label class="block text-[10.5px] font-extrabold text-slate-700 mb-1">2. Full Name *</label>
-            <input type="text" id="accInputName" placeholder="Enter Your Name" class="w-full border-2 border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-800" />
-          </div>
-          <div>
-            <label class="block text-[10.5px] font-extrabold text-slate-700 mb-1">3. Mobile Number (10 Digits) *</label>
-            <input type="tel" id="accInputMobile" maxlength="10" placeholder="Enter 10-Digit Mobile No" class="w-full border-2 border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-800" />
-          </div>
-          <div>
-            <label class="block text-[10.5px] font-extrabold text-slate-700 mb-1">4. Common Password *</label>
-            <input type="password" id="accInputPassword" placeholder="Enter Team Password" class="w-full border-2 border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-800" />
-          </div>
+      <!-- 1. LOGIN / REQUEST FORM VIEW -->
+      <div id="accessLoginFormWrap" class="p-4 space-y-2.5 text-xs">
+        <div>
+          <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Branch Location</label>
+          <input type="text" id="accInputLocation" placeholder="e.g. Vellore, Ranipet, Gudiyatham" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Full Name</label>
+          <input type="text" id="accInputName" placeholder="Enter Your Name" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Mobile Number</label>
+          <input type="tel" id="accInputMobile" maxlength="10" placeholder="10-Digit Mobile Number" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Common Password</label>
+          <input type="password" id="accInputPassword" placeholder="Enter Common Password" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-700" />
         </div>
 
-        <p id="accLoginError" class="hidden text-[11px] font-extrabold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1.5 text-center"></p>
+        <p id="accLoginError" class="hidden text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1.5 text-center"></p>
 
-        <button type="button" id="accSubmitBtn" onclick="submitAccessRequest()" class="w-full navy-grad text-white font-black text-xs py-3 rounded-xl shadow-md">
+        <button type="button" id="accSubmitBtn" onclick="submitAccessRequest()" class="w-full navy-grad text-white font-extrabold text-xs py-3 rounded-xl shadow-md">
           Submit Access Request
         </button>
       </div>
@@ -375,97 +359,99 @@
             </div>
           </div>
 
-          <div class="rounded-xl p-2 border border-blue-200 bg-blue-50/60 space-y-2">
+          <div class="grid grid-cols-1 gap-2 pt-1 border-t border-slate-100">
             <div>
-              <label class="block text-[9.5px] font-bold text-blue-950 mb-0.5">Branch Location</label>
-              <input type="text" id="profBranchLocation" oninput="saveExecProfile()" placeholder="Vellore" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-white focus:outline-none focus:border-blue-700" />
+              <label class="block text-[9.5px] font-bold text-slate-600 mb-0.5">Branch Location</label>
+              <input type="text" id="profBranchLocation" oninput="saveExecProfile()" placeholder="e.g. Vellore, Ranipet, Gudiyatham" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-white focus:outline-none focus:border-blue-700" />
             </div>
             <div id="profBranchAddressWrap" class="hidden">
-              <label class="block text-[9.5px] font-bold text-blue-950 mb-0.5">Branch Address</label>
-              <textarea id="profBranchAddress" rows="2" oninput="autoExpandTextarea(this); saveExecProfile()" placeholder="Enter full branch address for Proforma Invoice" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700 resize-none leading-snug"></textarea>
+              <label class="block text-[9.5px] font-bold text-slate-600 mb-0.5">Branch Address (for Proforma Invoice)</label>
+              <input type="text" id="profBranchAddress" oninput="saveExecProfile()" placeholder="Enter full branch address" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-blue-700" />
             </div>
           </div>
         </div>
       </div>
 
       <!-- 2. ARENA SALES MODULES GRID (ALL 12 MODULES) -->
-      <div class="grid grid-cols-2 gap-2.5">
-        <button onclick="navigate('rough')" class="module-btn bg-white p-3 rounded-2xl card-shadow border border-slate-200 text-left flex items-center gap-2.5 hover:border-blue-600">
-          <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-900 flex items-center justify-center shrink-0 font-black text-sm border border-blue-200">₹</div>
-          <h3 class="text-xs font-extrabold text-slate-900 leading-tight">1. Rough Quotation</h3>
+      <div class="grid grid-cols-2 gap-1.5">
+        <button onclick="navigate('rough')" class="module-btn bg-white px-2 py-1.5 rounded-xl card-shadow border border-slate-200 text-left flex items-center gap-2 hover:border-blue-600">
+          <div class="w-7 h-7 rounded-lg bg-blue-50 text-blue-900 flex items-center justify-center shrink-0 font-black text-xs border border-blue-200">₹</div>
+          <h3 class="text-[11px] font-extrabold text-slate-900 leading-tight">1. Rough Quotation</h3>
         </button>
 
-        <button onclick="navigate('proforma')" class="module-btn bg-white p-3 rounded-2xl card-shadow border border-slate-200 text-left flex items-center gap-2.5 hover:border-blue-600">
-          <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-900 flex items-center justify-center shrink-0 font-black text-xs border border-indigo-200">PI</div>
-          <h3 class="text-xs font-extrabold text-slate-900 leading-tight">2. Proforma Invoice</h3>
+        <button onclick="navigate('proforma')" class="module-btn bg-white px-2 py-1.5 rounded-xl card-shadow border border-slate-200 text-left flex items-center gap-2 hover:border-blue-600">
+          <div class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-900 flex items-center justify-center shrink-0 font-black text-[11px] border border-indigo-200">PI</div>
+          <h3 class="text-[11px] font-extrabold text-slate-900 leading-tight">2. Proforma Invoice</h3>
         </button>
 
-        <button onclick="navigate('bestcar')" class="module-btn bg-white p-3 rounded-2xl card-shadow border border-slate-200 text-left flex items-center gap-2.5 hover:border-blue-600">
-          <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 font-black text-sm border border-amber-200">★</div>
-          <h3 class="text-xs font-extrabold text-slate-900 leading-tight">3. Best My Car</h3>
+        <button onclick="navigate('bestcar')" class="module-btn bg-white px-2 py-1.5 rounded-xl card-shadow border border-slate-200 text-left flex items-center gap-2 hover:border-blue-600">
+          <div class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 font-black text-xs border border-amber-200">★</div>
+          <h3 class="text-[11px] font-extrabold text-slate-900 leading-tight">3. Best My Car</h3>
         </button>
 
-        <button onclick="navigate('comparison')" class="module-btn bg-white p-3 rounded-2xl card-shadow border border-slate-200 text-left flex items-center gap-2.5 hover:border-blue-600">
-          <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0 font-black text-xs border border-emerald-200">VS</div>
-          <h3 class="text-xs font-extrabold text-slate-900 leading-tight">4. Comparison</h3>
+        <button onclick="navigate('comparison')" class="module-btn bg-white px-2 py-1.5 rounded-xl card-shadow border border-slate-200 text-left flex items-center gap-2 hover:border-blue-600">
+          <div class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0 font-black text-[11px] border border-emerald-200">VS</div>
+          <h3 class="text-[11px] font-extrabold text-slate-900 leading-tight">4. Comparison</h3>
         </button>
 
-        <button onclick="navigate('brochure')" class="module-btn bg-white p-3 rounded-2xl card-shadow border border-slate-200 text-left flex items-center gap-2.5 hover:border-blue-600">
-          <div class="w-8 h-8 rounded-lg bg-sky-50 text-sky-800 flex items-center justify-center shrink-0 font-black text-xs border border-sky-200">EB</div>
-          <h3 class="text-xs font-extrabold text-slate-900 leading-tight">5. Car E-Brochure</h3>
+        <button onclick="navigate('brochure')" class="module-btn bg-white px-2 py-1.5 rounded-xl card-shadow border border-slate-200 text-left flex items-center gap-2 hover:border-blue-600">
+          <div class="w-7 h-7 rounded-lg bg-sky-50 text-sky-800 flex items-center justify-center shrink-0 font-black text-[11px] border border-sky-200">EB</div>
+          <h3 class="text-[11px] font-extrabold text-slate-900 leading-tight">5. Car E-Brochure</h3>
         </button>
 
-        <button onclick="navigate('stock')" class="module-btn bg-white p-3 rounded-2xl card-shadow border border-slate-200 text-left flex items-center gap-2.5 hover:border-blue-600">
-          <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-800 flex items-center justify-center shrink-0 font-black text-[10px] border border-purple-200">STK</div>
-          <h3 class="text-xs font-extrabold text-slate-900 leading-tight">6. Stock Details</h3>
+        <button onclick="navigate('stock')" class="module-btn bg-white px-2 py-1.5 rounded-xl card-shadow border border-slate-200 text-left flex items-center gap-2 hover:border-blue-600">
+          <div class="w-7 h-7 rounded-lg bg-purple-50 text-purple-800 flex items-center justify-center shrink-0 font-black text-[9.5px] border border-purple-200">STK</div>
+          <h3 class="text-[11px] font-extrabold text-slate-900 leading-tight">6. Stock Details</h3>
         </button>
 
-        <button onclick="navigate('about')" class="module-btn bg-white p-3 rounded-2xl card-shadow border border-slate-200 text-left flex items-center gap-2.5 hover:border-blue-600">
-          <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-800 flex items-center justify-center shrink-0 font-black text-xs border border-rose-200">GC</div>
-          <h3 class="text-xs font-extrabold text-slate-900 leading-tight">7. About Ganesh Cars</h3>
+        <button onclick="navigate('about')" class="module-btn bg-white px-2 py-1.5 rounded-xl card-shadow border border-slate-200 text-left flex items-center gap-2 hover:border-blue-600">
+          <div class="w-7 h-7 rounded-lg bg-rose-50 text-rose-800 flex items-center justify-center shrink-0 font-black text-[11px] border border-rose-200">GC</div>
+          <h3 class="text-[11px] font-extrabold text-slate-900 leading-tight">7. About Ganesh Cars</h3>
         </button>
 
-        <button onclick="navigate('history')" class="module-btn bg-white p-3 rounded-2xl card-shadow border border-slate-200 text-left flex items-center gap-2.5 hover:border-blue-600">
-          <div class="w-8 h-8 rounded-lg bg-teal-50 text-teal-800 flex items-center justify-center shrink-0 font-black text-[10px] border border-teal-200">CH</div>
-          <h3 class="text-xs font-extrabold text-slate-900 leading-tight">8. Customer History</h3>
+        <button onclick="navigate('history')" class="module-btn bg-white px-2 py-1.5 rounded-xl card-shadow border border-slate-200 text-left flex items-center gap-2 hover:border-blue-600">
+          <div class="w-7 h-7 rounded-lg bg-teal-50 text-teal-800 flex items-center justify-center shrink-0 font-black text-[9.5px] border border-teal-200">CH</div>
+          <h3 class="text-[11px] font-extrabold text-slate-900 leading-tight">8. Customer History</h3>
         </button>
 
-        <button onclick="navigate('vehiclestatus')" class="module-btn bg-white p-3 rounded-2xl card-shadow border border-slate-200 text-left flex items-center gap-2.5 hover:border-blue-600">
-          <div class="w-8 h-8 rounded-lg bg-cyan-50 text-cyan-800 flex items-center justify-center shrink-0 font-black text-[10px] border border-cyan-200">VIN</div>
-          <h3 class="text-xs font-extrabold text-slate-900 leading-tight">9. Vehicle Status</h3>
+        <button onclick="navigate('vehiclestatus')" class="module-btn bg-white px-2 py-1.5 rounded-xl card-shadow border border-slate-200 text-left flex items-center gap-2 hover:border-blue-600">
+          <div class="w-7 h-7 rounded-lg bg-cyan-50 text-cyan-800 flex items-center justify-center shrink-0 font-black text-[9.5px] border border-cyan-200">VIN</div>
+          <h3 class="text-[11px] font-extrabold text-slate-900 leading-tight">9. Vehicle Status</h3>
         </button>
 
-        <button onclick="navigate('knowledge')" class="module-btn bg-white p-3 rounded-2xl card-shadow border border-slate-200 text-left flex items-center gap-2.5 hover:border-amber-500">
-          <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-800 flex items-center justify-center shrink-0 font-black text-[10px] border border-amber-300">KC</div>
-          <h3 class="text-xs font-extrabold text-slate-900 leading-tight">10. Knowledge Center</h3>
+        <button onclick="navigate('knowledge')" class="module-btn bg-white px-2 py-1.5 rounded-xl card-shadow border border-slate-200 text-left flex items-center gap-2 hover:border-amber-500">
+          <div class="w-7 h-7 rounded-lg bg-amber-50 text-amber-800 flex items-center justify-center shrink-0 font-black text-[9.5px] border border-amber-300">KC</div>
+          <h3 class="text-[11px] font-extrabold text-slate-900 leading-tight">10. Knowledge Center</h3>
         </button>
 
-        <button onclick="navigate('greetings')" class="module-btn bg-white p-3 rounded-2xl card-shadow border border-slate-200 text-left flex items-center gap-2.5 hover:border-rose-500">
-          <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 flex items-center justify-center shrink-0 font-black text-sm border border-rose-200">🎉</div>
-          <h3 class="text-xs font-extrabold text-slate-900 leading-tight">11. Greetings</h3>
+        <button onclick="navigate('greetings')" class="module-btn bg-white px-2 py-1.5 rounded-xl card-shadow border border-slate-200 text-left flex items-center gap-2 hover:border-rose-500">
+          <div class="w-7 h-7 rounded-lg bg-rose-50 text-rose-700 flex items-center justify-center shrink-0 font-black text-xs border border-rose-200">🎉</div>
+          <h3 class="text-[11px] font-extrabold text-slate-900 leading-tight">11. Greetings</h3>
         </button>
 
-        <button onclick="navigate('vahan')" class="module-btn bg-white p-3 rounded-2xl card-shadow border border-slate-200 text-left flex items-center gap-2.5 hover:border-teal-600">
-          <div class="w-8 h-8 rounded-lg bg-teal-50 text-teal-800 flex items-center justify-center shrink-0 font-black text-[10px] border border-teal-300">RTO</div>
-          <h3 class="text-xs font-extrabold text-slate-900 leading-tight">12. VAHAN</h3>
+        <button onclick="navigate('vahan')" class="module-btn bg-white px-2 py-1.5 rounded-xl card-shadow border border-slate-200 text-left flex items-center gap-2 hover:border-teal-600">
+          <div class="w-7 h-7 rounded-lg bg-teal-50 text-teal-800 flex items-center justify-center shrink-0 font-black text-[9.5px] border border-teal-300">RTO</div>
+          <h3 class="text-[11px] font-extrabold text-slate-900 leading-tight">12. VAHAN</h3>
+        </button>
+
+        <button id="homeIbndModuleBtn" onclick="navigate('ibnd')" class="hidden module-btn bg-white px-2 py-1.5 rounded-xl card-shadow border border-slate-200 text-left flex items-center gap-2 hover:border-indigo-600">
+          <div class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-900 flex items-center justify-center shrink-0 font-black text-[8.5px] border border-indigo-300">IBND</div>
+          <h3 class="text-[11px] font-extrabold text-slate-900 leading-tight">13. IBND &amp; Vahan</h3>
         </button>
       </div>
 
-      <!-- 3. DEVELOPED BY CORPORATE FOOTER -->
-      <div class="pt-1">
-        <div class="bg-gradient-to-r from-amber-50/90 via-white to-amber-50/70 border border-amber-300/90 rounded-xl px-4 py-2 card-shadow flex items-center justify-center gap-4">
-          <div class="shrink-0 pr-3.5 border-r border-amber-300/80 text-right">
-            <p class="text-[9.5px] font-black uppercase tracking-wider text-amber-700 leading-tight">Developed By</p>
-            <p class="text-[8.5px] font-semibold text-slate-500 mt-0.5 leading-tight">In-House Tech Initiative</p>
-          </div>
-          <div class="shrink-0 text-left">
-            <p class="text-xs font-black text-blue-950 leading-tight">B. Ramesh</p>
-            <p class="text-[10px] font-bold text-slate-700 leading-tight mt-0.5">Asst. General Manager</p>
-            <p class="text-[9.5px] font-semibold text-slate-600 leading-tight mt-0.5">Ganesh Cars Private Limited<br/>Vellore</p>
-          </div>
+      <!-- 3. DEVELOPED BY CREDIT CARD (ALWAYS VISIBLE ON HOME SCREEN) -->
+      <div class="rounded-xl px-3 py-2 card-shadow border border-amber-300 bg-gradient-to-r from-amber-50 via-white to-amber-50 flex items-center gap-2.5">
+        <div class="flex-1 text-right pr-2.5 border-r border-amber-300/90 leading-tight">
+          <p class="text-[9.5px] font-black uppercase tracking-wider text-amber-800">DEVELOPED BY</p>
+          <p class="text-[9px] font-semibold text-slate-600 mt-0.5">In-House Tech Initiative</p>
+        </div>
+        <div class="flex-1 text-left pl-0.5 leading-tight space-y-0.5">
+          <p class="text-[11.5px] font-black text-blue-950">B. Ramesh</p>
+          <p class="text-[9.5px] font-extrabold text-slate-800">Asst. General Manager</p>
+          <p class="text-[9px] font-semibold text-slate-600">Ganesh Cars Pvt Ltd, Vellore</p>
         </div>
       </div>
-      <span id="historyBadgeCount" class="hidden">0 Saved Leads</span>
     </section>
 
     <!-- ==================== MODULE 1: ROUGH QUOTATION ==================== -->
@@ -508,43 +494,39 @@
         <div id="rqCostInputs" class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100"></div>
 
         <button onclick="generateQuotePreview('rq')" class="w-full navy-grad text-white font-extrabold text-xs py-3 rounded-xl shadow-md">
-          Save to Customer History &amp; Refresh Quote
+          Save to Customer History &amp; Refresh Quotation
         </button>
       </div>
 
       <div id="rqOutputWrapper" class="space-y-2.5">
-        <div id="rqCaptureCard" class="quote-paper p-4 rounded-xl border-2 border-slate-800 shadow-md">
-          <div class="flex items-center justify-between border-b-2 border-slate-800 pb-2.5 mb-3">
+        <div id="rqCaptureCard" class="quote-paper rounded-2xl overflow-hidden border-2 border-slate-800 shadow-lg bg-white p-4 space-y-3">
+          <div class="flex items-start justify-between border-b-2 border-slate-900 pb-2">
             <div>
-              <h3 class="text-base font-black text-slate-900 tracking-wide uppercase">QUOTATION</h3>
-              <p class="text-[10.5px] font-semibold text-slate-500">On-Road Price Estimate</p>
+              <h3 class="text-lg font-black tracking-tight text-slate-950 uppercase leading-tight">QUOTATION</h3>
+              <p class="text-[11px] font-bold text-slate-500">On-Road Price Estimate</p>
             </div>
-            <div class="text-right">
-              <p class="text-[11px] font-extrabold text-slate-800" id="rqOutDate"></p>
+            <span id="rqOutDate" class="text-[11.5px] font-extrabold text-slate-900">Date: -</span>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-[11px] space-y-1">
+            <p class="font-extrabold text-slate-900" id="rqOutCustLine">Customer Name: -</p>
+            <p class="font-bold text-slate-700 whitespace-pre-line" id="rqOutAddrLine">Address: -</p>
+            <p class="font-bold text-slate-800" id="rqOutMobLine">Mobile: -</p>
+            <div class="border-t border-slate-200 pt-1.5 mt-1.5 space-y-0.5 text-[11px]">
+              <p class="font-bold text-slate-600">Model: <span class="font-black text-slate-950" id="rqOutModel">-</span></p>
+              <p class="font-bold text-slate-600">Variant: <span class="font-black text-slate-950" id="rqOutVariant">-</span></p>
             </div>
           </div>
-
-          <div class="bg-slate-50 p-3 rounded-lg border border-slate-300 mb-3 space-y-2 text-[11.5px]">
-            <div class="space-y-1 border-b border-slate-200 pb-2">
-              <p class="font-extrabold text-slate-950 break-words leading-snug" id="rqOutCustLine">Customer Name: -</p>
-              <p class="font-semibold text-slate-800 break-words leading-snug" id="rqOutAddrLine">Address: -</p>
-              <p class="font-bold text-slate-900" id="rqOutMobLine">Mobile: -</p>
-            </div>
-            <div class="pt-0.5 space-y-0.5">
-              <p class="font-bold text-slate-700">Model: <span class="font-black text-slate-950" id="rqOutModel"></span></p>
-              <p class="font-bold text-slate-700">Variant: <span class="font-black text-slate-950" id="rqOutVariant"></span></p>
-            </div>
+          <div class="rounded-lg overflow-hidden border border-slate-300">
+            <table class="w-full quote-table border-collapse">
+              <thead>
+                <tr class="bg-slate-800 text-white">
+                  <th class="border border-slate-800 px-2.5 py-2 text-left font-bold">Particulars</th>
+                  <th class="border border-slate-800 px-2.5 py-2 text-right font-bold">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="rqOutTableBody"></tbody>
+            </table>
           </div>
-
-          <table class="w-full border-collapse text-[11px] mb-2">
-            <thead>
-              <tr class="bg-slate-800 text-white">
-                <th class="border border-slate-800 px-2.5 py-1.5 text-left font-bold">Particulars</th>
-                <th class="border border-slate-800 px-2.5 py-1.5 text-right font-bold">Amount</th>
-              </tr>
-            </thead>
-            <tbody id="rqOutTableBody"></tbody>
-          </table>
         </div>
 
         <div class="grid grid-cols-3 gap-1.5">
@@ -603,13 +585,6 @@
       <div id="piOutputWrapper" class="space-y-2.5">
         <div class="overflow-x-auto rounded-xl shadow-lg border border-slate-400 bg-white">
           <div id="piCaptureCard" class="quote-paper w-[620px] min-w-[620px] mx-auto border-2 border-black bg-white">
-            <div class="pointer-events-none select-none absolute left-[41%] top-[35%] -translate-x-1/2 -translate-y-1/2 opacity-[0.22] z-0 flex flex-col items-center">
-              <svg width="165" height="44" viewBox="0 0 180 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 37 C22 36 30 33 42 21 C56 9 86 7 118 11 C138 14 152 21 164 31 L148 34 L168 36" stroke="#64748B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span style="font-size:23px;font-weight:900;letter-spacing:6px;color:#64748B;line-height:1;margin-top:1px;">GANESH</span>
-            </div>
-
             <div class="relative z-10">
               <div class="flex items-center justify-between border-b border-black bg-white px-2.5 py-2">
                 <div id="piLeftLogoContainer" style="width:136px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;">
@@ -695,7 +670,7 @@
                 </div>
                 <div style="width:35%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
                   <div style="font-size:11px;font-weight:700;margin-bottom:2px;">For Ganesh Cars Pvt Ltd.,</div>
-                  <div id="piStampContainer">
+                  <div id="piStampContainer" style="position:relative;width:118px;height:90px;display:flex;align-items:center;justify-content:center;">
                     <svg width="90" height="90" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-label="Ganesh Cars Round Stamp">
                       <defs>
                         <path id="topArc" d="M 22,70 A 48,48 0 1,1 118,70" />
@@ -717,22 +692,28 @@
                       <text x="70" y="83" text-anchor="middle" fill="#2c2a6b" font-family="Arial, sans-serif" font-weight="900" font-size="6.8" letter-spacing="0.2">MARUTI SUZUKI</text>
                       <text x="70" y="92" text-anchor="middle" fill="#2c2a6b" font-family="Arial, sans-serif" font-weight="800" font-size="6.8" letter-spacing="0.8">ARENA</text>
                     </svg>
+                    <!-- Natural Handwritten Blue Ink Signature (No CSS transform so html2canvas renders it perfectly over the stamp) -->
+                    <img
+                      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='56' viewBox='0 0 180 76'%3E%3Cpath d='M16 56 L22 14 C23 8 44 7 45 20 C46 31 27 35 20 34 C29 38 35 47 41 53 C45 57 48 45 52 42 C56 39 58 49 62 48 C65 47 68 38 72 41 C75 43 76 49 79 47 C82 45 84 37 88 40 C91 42 91 49 95 47 C99 45 103 36 109 38 C113 40 107 49 114 48 C120 47 125 36 129 38 C132 40 124 44 128 47 C131 50 137 47 141 42 C145 36 149 17 151 15 L145 52 C148 44 155 40 160 44 C163 47 162 52 169 49' fill='none' stroke='%231D4ED8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 61 Q92 53 166 51' fill='none' stroke='%231D4ED8' stroke-width='1.5' stroke-linecap='round' opacity='0.85'/%3E%3C/svg%3E"
+                      alt="Authorized Signature"
+                      style="position:absolute;left:0;top:17px;width:118px;height:56px;pointer-events:none;z-index:2;"
+                    />
                   </div>
                 </div>
               </div>
 
               <div class="w-full bg-white">
                 <div id="piRowExec" class="pi-bottom-row">
-                  <div>Executive Name :&nbsp;<span id="piOutExecName"></span></div>
-                  <div>Contact No:&nbsp;<span id="piOutExecMob"></span></div>
+                  <div class="pi-bottom-cell-l">Executive Name :&nbsp;<span id="piOutExecName"></span></div>
+                  <div class="pi-bottom-cell-r">Contact No:&nbsp;<span id="piOutExecMob"></span></div>
                 </div>
                 <div id="piRowTl" class="pi-bottom-row">
-                  <div>Team Leader Name :&nbsp;<span id="piOutTlName"></span></div>
-                  <div>Contact No:&nbsp;<span id="piOutTlMob"></span></div>
+                  <div class="pi-bottom-cell-l">Team Leader Name :&nbsp;<span id="piOutTlName"></span></div>
+                  <div class="pi-bottom-cell-r">Contact No:&nbsp;<span id="piOutTlMob"></span></div>
                 </div>
-                <div id="piRowCm" class="pi-bottom-row" style="border-bottom:none;">
-                  <div>Manager Name :&nbsp;<span id="piOutCmName"></span></div>
-                  <div>Contact No:&nbsp;<span id="piOutCmMob"></span></div>
+                <div id="piRowCm" class="pi-bottom-row" style="border-bottom:1.5px solid #000000;">
+                  <div class="pi-bottom-cell-l">Manager Name :&nbsp;<span id="piOutCmName"></span></div>
+                  <div class="pi-bottom-cell-r">Contact No:&nbsp;<span id="piOutCmMob"></span></div>
                 </div>
               </div>
             </div>
@@ -1053,10 +1034,10 @@
             <div id="vsExtraDetails" class="divide-y divide-blue-100">
               <div id="vsYardStatusBox" class="hidden px-4 py-2.5 bg-emerald-50"><span id="vsYardStatusLabel" class="text-[10px] font-bold uppercase text-emerald-800">Yard Status</span><span id="vsYardLastUpdate" class="hidden ml-2 text-[9px] font-bold bg-amber-100 px-2 py-0.5 rounded-full"></span><p id="vsYardStatusTitle" class="font-black text-emerald-900 text-xs">Vehicle Reached Arumburthy Yard</p><p id="vsYardStatusDate" class="text-[11px] font-extrabold text-emerald-800"></p></div>
               <div id="vsDispatchSubDetails" class="divide-y divide-blue-100">
-                <div class="px-4 py-2"><span class="block text-[10px] font-bold text-blue-800">Dispatch Date &amp; Time</span><div class="flex gap-4 font-black text-slate-900"><span id="vsOutDispatchDate">-</span><span id="vsOutDispatchTime" class="text-blue-700"></span></div></div>
-                <div class="px-4 py-2"><span class="block text-[10px] font-bold text-slate-500">Consignor</span><span class="font-extrabold" id="vsOutConsignor">-</span></div>
-                <div class="flex px-4 py-2"><span class="w-[38%] font-bold text-slate-500">Truck No</span><span class="w-[62%] font-mono font-black" id="vsOutTruckNo">-</span></div>
-                <div class="px-4 py-2"><span class="block text-[10px] font-bold text-slate-500">Location</span><span class="font-extrabold text-emerald-800" id="vsOutLocation">-</span></div>
+                <div id="vsRowDispatchDate" class="px-4 py-2"><span class="block text-[10px] font-bold text-blue-800">Dispatch Date &amp; Time</span><div class="flex gap-4 font-black text-slate-900"><span id="vsOutDispatchDate">-</span><span id="vsOutDispatchTime" class="text-blue-700"></span></div></div>
+                <div id="vsRowConsignor" class="px-4 py-2"><span class="block text-[10px] font-bold text-slate-500">Consignor</span><span class="font-extrabold" id="vsOutConsignor">-</span></div>
+                <div id="vsRowTruckNo" class="flex px-4 py-2"><span class="w-[38%] font-bold text-slate-500">Truck No</span><span class="w-[62%] font-mono font-black" id="vsOutTruckNo">-</span></div>
+                <div id="vsRowLocation" class="px-4 py-2"><span class="block text-[10px] font-bold text-slate-500">Location</span><span class="font-extrabold text-emerald-800" id="vsOutLocation">-</span></div>
               </div>
             </div>
           </div>
@@ -1244,6 +1225,113 @@
       </div>
     </section>
 
+    <!-- ==================== MODULE 13: IBND & VAHAN ==================== -->
+    <section id="view-ibnd" class="hidden space-y-1.5">
+      <div class="bg-white rounded-xl p-2 card-shadow border border-slate-200 space-y-1.5">
+        <div class="flex items-center justify-between gap-1.5 border-b border-slate-100 pb-1.5">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <h2 class="text-xs font-black text-blue-950 truncate">13. IBND &amp; Vahan</h2>
+            <span class="text-[9.5px] font-extrabold text-indigo-800 bg-indigo-50 border border-indigo-200 px-1.5 py-0.5 rounded shrink-0" id="ibndCountBadge">0 Rows</span>
+          </div>
+          <div class="border border-amber-300 bg-amber-50 rounded px-2 py-0.5 text-center leading-tight shrink-0">
+            <div class="text-[7.5px] font-bold text-amber-800 uppercase tracking-wide">Last Update</div>
+            <div class="text-[9px] font-black text-amber-950" id="ibndLastUpdateText">-</div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="resetIbndFilters()" class="text-[9.5px] font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 px-2 py-1 rounded">Reset</button>
+            <button type="button" onclick="syncIbndSheet(true)" class="text-[9.5px] font-extrabold bg-blue-900 hover:bg-blue-800 text-white px-2 py-1 rounded">↻</button>
+          </div>
+        </div>
+
+        <!-- 1-Line Clickable Summary Cards: PART, FULL, DUMMY, TODAY, NEXT -->
+        <div class="grid grid-cols-5 gap-1 text-center">
+          <button type="button" id="ibndCardPart" onclick="setIbndQuickFilter('part')" class="bg-rose-50 border border-rose-300 rounded-lg py-1 px-0.5 transition-all cursor-pointer active:scale-95">
+            <span class="block text-[7.5px] font-bold text-rose-800 leading-tight">PART</span>
+            <span class="block text-xs font-black text-rose-950 leading-tight mt-0.5" id="ibndPartCount">0</span>
+          </button>
+          <button type="button" id="ibndCardFull" onclick="setIbndQuickFilter('full')" class="bg-emerald-50 border border-emerald-300 rounded-lg py-1 px-0.5 transition-all cursor-pointer active:scale-95">
+            <span class="block text-[7.5px] font-bold text-emerald-800 leading-tight">FULL</span>
+            <span class="block text-xs font-black text-emerald-950 leading-tight mt-0.5" id="ibndFullCount">0</span>
+          </button>
+          <button type="button" id="ibndCardDummy" onclick="setIbndQuickFilter('dummy')" class="bg-red-50 border border-red-300 rounded-lg py-1 px-0.5 transition-all cursor-pointer active:scale-95">
+            <span class="block text-[7.5px] font-bold text-red-700 leading-tight">DUMMY</span>
+            <span class="block text-xs font-black text-red-800 leading-tight mt-0.5" id="ibndDummyCount">0</span>
+          </button>
+          <button type="button" id="ibndCardToday" onclick="setIbndQuickFilter('today')" class="bg-emerald-50 border border-emerald-300 rounded-lg py-1 px-0.5 transition-all cursor-pointer active:scale-95">
+            <span class="block text-[7.5px] font-bold text-emerald-800 leading-tight">TODAY</span>
+            <span class="block text-xs font-black text-emerald-950 leading-tight mt-0.5" id="ibndTodayCount">0</span>
+          </button>
+          <button type="button" id="ibndCardNext" onclick="setIbndQuickFilter('next')" class="bg-sky-50 border border-sky-300 rounded-lg py-1 px-0.5 transition-all cursor-pointer active:scale-95">
+            <span class="block text-[7.5px] font-bold text-sky-800 leading-tight" id="ibndNextLabel">NEXT</span>
+            <span class="block text-xs font-black text-sky-950 leading-tight mt-0.5" id="ibndNextCount">0</span>
+          </button>
+        </div>
+
+        <!-- Dependent Multi-Select Filters: TL NAME -> DSE NAME (Executive) -->
+        <div class="grid grid-cols-2 gap-1.5 text-xs">
+          <div class="relative">
+            <button type="button" onclick="toggleIbndDropdown('tl')" class="w-full border border-slate-300 bg-slate-50 rounded-lg px-2 py-1 text-left flex items-center justify-between gap-1">
+              <div class="min-w-0">
+                <span class="block text-[7.5px] font-bold text-slate-500 uppercase leading-none">TL NAME</span>
+                <span class="block text-[10px] font-extrabold text-slate-900 truncate mt-0.5" id="ibndLabelTl">All</span>
+              </div>
+              <span class="text-[8px] text-slate-500">▼</span>
+            </button>
+            <div id="ibndDropTl" class="hidden absolute left-0 top-full mt-1 w-48 bg-white border-2 border-blue-900 rounded-xl shadow-2xl z-30 max-h-52 overflow-y-auto p-1 space-y-0.5"></div>
+          </div>
+          <div class="relative">
+            <button type="button" onclick="toggleIbndDropdown('dse')" class="w-full border border-slate-300 bg-slate-50 rounded-lg px-2 py-1 text-left flex items-center justify-between gap-1">
+              <div class="min-w-0">
+                <span class="block text-[7.5px] font-bold text-slate-500 uppercase leading-none">DSE / EXECUTIVE</span>
+                <span class="block text-[10px] font-extrabold text-slate-900 truncate mt-0.5" id="ibndLabelDse">All</span>
+              </div>
+              <span class="text-[8px] text-slate-500">▼</span>
+            </button>
+            <div id="ibndDropDse" class="hidden absolute right-0 top-full mt-1 w-48 bg-white border-2 border-blue-900 rounded-xl shadow-2xl z-30 max-h-52 overflow-y-auto p-1 space-y-0.5"></div>
+          </div>
+        </div>
+
+        <input type="text" id="ibndSearchInput" oninput="renderIbndTable()" placeholder="Search Chassis No / Customer / Model / Variant / Remarks..." class="w-full border border-slate-300 rounded-lg px-2.5 py-1 text-[11px] bg-white focus:outline-none focus:border-blue-700" />
+      </div>
+
+      <div class="bg-white rounded-xl card-shadow border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto max-h-[70vh]">
+          <table id="ibndExcelTable" class="w-full excel-table border-collapse">
+            <thead>
+              <tr>
+                <th>DMS INV DATE</th>
+                <th>INV AGE</th>
+                <th>MUL INV DATE</th>
+                <th>VEH AGE</th>
+                <th>VEH STATUS</th>
+                <th>PP &amp; FULL</th>
+                <th>TL NAME</th>
+                <th>DSE NAME</th>
+                <th>MODEL</th>
+                <th>VARIANT</th>
+                <th>COLOR</th>
+                <th>CHASSIS NUMBER</th>
+                <th>CUSTOMER NAME</th>
+                <th>VEHICLE COST</th>
+                <th>ON ROAD COST</th>
+                <th>COLLECTED</th>
+                <th>MI</th>
+                <th>REGIST DATE</th>
+                <th>RTO LOCATION</th>
+                <th>REMARKS</th>
+              </tr>
+            </thead>
+            <tbody id="ibndTableBody"><tr><td colspan="20" class="text-center py-6 text-slate-500 font-semibold">Tap ↻ to load IBND data.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="copyIbndTableOnlyPNG()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs py-2.5 rounded-xl shadow">📋 Copy PNG</button>
+        <button type="button" onclick="shareIbndTableOnlyPNG()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">Share to WhatsApp</button>
+      </div>
+    </section>
+
   </main>
 
   <div id="toastBox" class="fixed bottom-12 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 whitespace-nowrap"></div>
@@ -1289,6 +1377,8 @@
     const GCPL_YARD_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${GCPL_YARD_GID}`;
     const MODEL_COLOUR_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=MODEL%20COLOUR`;
     const VAHAN_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Vahan`;
+    const IBND_GID = "1967949529";
+    const IBND_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${IBND_GID}`;
     const ACCESS_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=ACCESS`;
     // IMPORTANT: Paste your deployed Google Apps Script Web App URL below after deploying AccessScript.gs
     const ACCESS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyLEUCNOlckwyWVgffHsdjfi6G0ON5KLs3fyrWM8Z0go_IbxDCFqw5jG1mw4k8O4XgTTg/exec";
@@ -1327,6 +1417,7 @@
     function unlockAppAccess() {
       stopAccessTimer();
       document.getElementById("accessGateOverlay")?.classList.add("hidden");
+      updateIbndButtonVisibility();
     }
     function resetAccessLogin() {
       const user = getSavedAccessUser();
@@ -1415,7 +1506,8 @@
           mobile: mob.slice(-10),
           deviceId: "",
           requestedAt: Date.now(),
-          status: "approved"
+          status: "approved",
+          isAdmin: true
         };
         saveAccessUser(adminUser);
 
@@ -1475,22 +1567,27 @@
       if (!user || !user.mobile) { showAccessLoginView(); return; }
       const targetMob = String(user.mobile).replace(/\D/g, "").slice(-10);
       const myDeviceId = user.deviceId || getOrCreateDeviceId();
-
       try {
         const res = await fetch(`${ACCESS_CSV_URL}&_t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error("fail");
-        const rows = parseCSV(await res.text());
-        if (rows.length >= 2) {
-          // Column D (3) = Mobile No, Column F (5) = Status, Column G (6) = Device ID
+        if (res.ok) {
+          const rows = parseCSV(await res.text());
+          // Column B (1) = Locations, Column D (3) = Mobile No, Column F (5) = Status, Column G (6) = Device ID
           let foundStatus = "";
           let foundDeviceId = "";
+          let foundLocation = "";
           for (let i = rows.length - 1; i >= 1; i--) {
             const rowMob = String(rows[i][3] || "").replace(/\D/g, "").slice(-10);
             if (rowMob && rowMob === targetMob) {
+              foundLocation = String(rows[i][1] || "").trim();
               foundStatus = String(rows[i][5] || "").trim().toLowerCase();
               foundDeviceId = String(rows[i][6] || "").trim();
               break;
             }
+          }
+          if (foundLocation) {
+            user.location = foundLocation;
+            saveAccessUser(user);
+            updateIbndButtonVisibility();
           }
           if (foundDeviceId && myDeviceId && foundDeviceId !== myDeviceId) {
             user.status = "device_mismatch";
@@ -1967,7 +2064,20 @@
       const el = document.getElementById(elementId);
       if (!el) throw new Error("Capture element not found");
       const targetWidth = elementId === "piCaptureCard" ? 620 : el.scrollWidth;
-      return await html2canvas(el, { scale: 2.5, backgroundColor: "#FFFFFF", useCORS: true, logging: false, scrollX: 0, scrollY: 0, width: targetWidth, windowWidth: Math.max(document.documentElement.clientWidth, targetWidth + 40) });
+      const rawCanvas = await html2canvas(el, { scale: 2.5, backgroundColor: "#FFFFFF", useCORS: true, logging: false, scrollX: 0, scrollY: 0, width: targetWidth, windowWidth: Math.max(document.documentElement.clientWidth, targetWidth + 40) });
+      if (elementId === "piCaptureCard" || elementId === "rqCaptureCard") {
+        // Add generous white print margin (~3cm equivalent) on all 4 sides
+        const margin = elementId === "piCaptureCard" ? 120 : 60;
+        const padded = document.createElement("canvas");
+        padded.width = rawCanvas.width + margin * 2;
+        padded.height = rawCanvas.height + margin * 2;
+        const pCtx = padded.getContext("2d");
+        pCtx.fillStyle = "#FFFFFF";
+        pCtx.fillRect(0, 0, padded.width, padded.height);
+        pCtx.drawImage(rawCanvas, margin, margin);
+        return padded;
+      }
+      return rawCanvas;
     }
     async function downloadCardAsPNG(elementId, filePrefix) {
       showToast("Preparing PNG Image...");
@@ -2013,7 +2123,7 @@
     }
 
     // ==================== NAVIGATION ====================
-    const ALL_VIEWS = ["home", "rough", "proforma", "bestcar", "comparison", "brochure", "stock", "about", "history", "vehiclestatus", "knowledge", "greetings", "vahan"];
+    const ALL_VIEWS = ["home", "rough", "proforma", "bestcar", "comparison", "brochure", "stock", "about", "history", "vehiclestatus", "knowledge", "greetings", "vahan", "ibnd"];
     function navigate(viewId) {
       ALL_VIEWS.forEach(v => { const el = document.getElementById("view-" + v); if (el) el.classList.toggle("hidden", v !== viewId); });
       document.getElementById("headerHomeBtn")?.classList.toggle("hidden", viewId === "home");
@@ -2030,6 +2140,7 @@
       if (viewId === "knowledge") initKnowledgeCenterView();
       if (viewId === "greetings") initGreetingsView();
       if (viewId === "vahan") initVahanView();
+      if (viewId === "ibnd") initIbndView();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
@@ -2859,6 +2970,10 @@
       const yardTitle = document.getElementById("vsYardStatusTitle");
       const yardDate = document.getElementById("vsYardStatusDate");
       const subDetails = document.getElementById("vsDispatchSubDetails");
+      const rowDispatchDate = document.getElementById("vsRowDispatchDate");
+      const rowConsignor = document.getElementById("vsRowConsignor");
+      const rowTruckNo = document.getElementById("vsRowTruckNo");
+      const rowLocation = document.getElementById("vsRowLocation");
 
       const fillDispatchSubDetails = () => {
         const parts = String(m.dispatchDT || "-").trim().split(/\s+/);
@@ -2876,22 +2991,28 @@
         document.getElementById("vsOutLocation").textContent = formattedLoc;
       };
 
+      const setAllDispatchRowsVisible = (showAll) => {
+        rowDispatchDate?.classList.toggle("hidden", !showAll);
+        rowConsignor?.classList.toggle("hidden", !showAll);
+        rowTruckNo?.classList.toggle("hidden", !showAll);
+        rowLocation?.classList.remove("hidden");
+      };
+
       if (isTransit) {
-        // 1. In Transit -> hide Yard Status & 4 Dispatch Details
-        extraEl.classList.add("hidden");
+        // 1. In Transit -> hide Yard Status & first 3 Dispatch Details, show ONLY Location
+        extraEl.classList.remove("hidden");
+        yardBox.classList.add("hidden");
+        subDetails.classList.remove("hidden");
+        setAllDispatchRowsVisible(false);
+        fillDispatchSubDetails();
       } else if (isDispatched) {
         extraEl.classList.remove("hidden");
-
-        // Step 1: Check GCPL Yard FIRST (regardless of days)
-        let yardMatch = null;
-        if (gcplYardData.length > 0) {
-          const cleanDispVin = displayVin.toUpperCase().replace(/[^A-Z0-9]/g, "");
-          yardMatch = [...gcplYardData].reverse().find(yr => {
-            const cy = String(yr.chassisNo || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-            return cy && (cy === cleanInputVin || cy === cleanDispVin || cleanDispVin.endsWith(cy) || cy.endsWith(cleanInputVin));
-          });
-        }
-
+        setAllDispatchRowsVisible(true);
+        const cleanDispVin = String(m.vin || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+        const yardMatch = gcplYardData.find(yr => {
+          const cy = String(yr.chassisNo || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+          return cy && (cy === cleanInputVin || cy === cleanDispVin || cleanDispVin.endsWith(cy) || cy.endsWith(cleanInputVin));
+        });
         if (yardMatch) {
           yardBox.className = "px-4 py-2.5 bg-emerald-50 border-b border-emerald-200";
           if (yardLabel) yardLabel.className = "text-[10px] font-bold text-emerald-800 uppercase tracking-wide";
@@ -2938,6 +3059,7 @@
         extraEl.classList.remove("hidden");
         yardBox.classList.add("hidden");
         subDetails.classList.remove("hidden");
+        setAllDispatchRowsVisible(true);
         fillDispatchSubDetails();
       }
 
@@ -3108,22 +3230,53 @@
     async function syncVahanSheet(manual) {
       const lu = document.getElementById("vhLastUpdateText"); if (lu) lu.textContent = "Syncing...";
       try {
-        const res = await fetch(VAHAN_CSV_URL, { cache: "no-store" }); if (!res.ok) throw new Error("fail");
+        const res = await fetch(`${VAHAN_CSV_URL}&_t=${Date.now()}`, { cache: "no-store" }); if (!res.ok) throw new Error("fail");
         const rows = parseCSV(await res.text());
         if (rows.length >= 2) {
-          const h = rows[0].map(x => x.trim().toLowerCase());
+          const h = rows[0].map(x => String(x || "").replace(/\s+/g, " ").trim().toLowerCase());
           const fc = (ps) => h.findIndex(x => ps.some(p => x === p || x.includes(p)));
-          const iD = fc(["date","reg date"]), iC = fc(["cus name","customer"]), iR = fc(["reg no","registration"]), iE = fc(["exu name","executive"]), iT = fc(["tl name","team leader"]), iL = fc(["exu location","location"]), iRt = fc(["reg location","rto"]);
-          vahanData = rows.slice(1).filter(r => (iR>=0 && r[iR]) || (iC>=0 && r[iC])).map(r => ({ regDate: iD>=0?(r[iD]||"").trim():"", cusName: iC>=0?(r[iC]||"").trim():"", regNo: iR>=0?(r[iR]||"").trim():"", exuName: iE>=0?(r[iE]||"").trim():"", tlName: iT>=0?(r[iT]||"").trim():"", exuLocation: iL>=0?(r[iL]||"").trim():"", regLocation: iRt>=0?(r[iRt]||"").trim():"" }));
-          localStorage.setItem("gc_cached_vahan", JSON.stringify(vahanData)); updateVahanLastUpdateBadge(); renderVahanFilterMenus(); renderVahanTable();
-          if (manual) showToast(`Synced ${vahanData.length} Vahan Records!`);
+          const iReg = fc(["reg date", "regist date", "vahan date", "date"]);
+          const iCus = fc(["cus name", "customer name", "customer"]);
+          const iRegNo = fc(["reg no", "registration no", "regn no"]);
+          const iExu = fc(["exu name", "dse name", "executive"]);
+          const iTl = fc(["tl name", "team leader"]);
+          const iLoc = fc(["exu location", "location", "branch"]);
+          const iRto = fc(["reg location", "rto location", "rto"]);
+
+          vahanData = rows.slice(1)
+            .filter(r => r && ((iReg >= 0 && r[iReg]) || (iCus >= 0 && r[iCus]) || (iRegNo >= 0 && r[iRegNo])))
+            .map(r => ({
+              regDate: iReg >= 0 ? String(r[iReg] || "").trim() : "",
+              cusName: iCus >= 0 ? String(r[iCus] || "").trim() : "",
+              regNo: iRegNo >= 0 ? String(r[iRegNo] || "").trim() : "",
+              exuName: iExu >= 0 ? String(r[iExu] || "").trim() : "",
+              tlName: iTl >= 0 ? String(r[iTl] || "").trim() : "",
+              exuLoc: iLoc >= 0 ? String(r[iLoc] || "").trim() : "",
+              regLoc: iRto >= 0 ? String(r[iRto] || "").trim() : ""
+            }));
+          localStorage.setItem("gc_cached_vahan", JSON.stringify(vahanData));
+          updateVahanLastUpdateBadge();
+          renderVahanFilterMenus();
+          renderVahanTable();
+          if (manual) showToast(`Synced ${vahanData.length} VAHAN Records!`);
+        } else {
+          updateVahanLastUpdateBadge();
         }
-      } catch (e) { updateVahanLastUpdateBadge(); if (manual) showToast("Could not sync Vahan tab"); }
+      } catch (e) {
+        updateVahanLastUpdateBadge();
+        if (manual) showToast("VAHAN sync failed / Offline");
+      }
     }
+
     function toggleVhDropdown(type) {
-      const m = { loc:"vhDropLoc", tl:"vhDropTl", exu:"vhDropExu", rto:"vhDropRto" };
-      Object.entries(m).forEach(([k, id]) => { const e = document.getElementById(id); if (!e) return; if (k === type) e.classList.toggle("hidden"); else e.classList.add("hidden"); });
+      const m = { loc: "vhDropLoc", tl: "vhDropTl", exu: "vhDropExu", rto: "vhDropRto" };
+      Object.entries(m).forEach(([k, id]) => {
+        const e = document.getElementById(id);
+        if (!e) return;
+        if (k === type) e.classList.toggle("hidden"); else e.classList.add("hidden");
+      });
     }
+
     function buildVhCheckboxList(elId, items, selectedArr, type) {
       const box = document.getElementById(elId);
       if (!box) return;
@@ -3135,53 +3288,546 @@
         return `<label class="flex items-center gap-1.5 px-2 py-1 rounded-lg hover:bg-blue-50 cursor-pointer text-[10.5px] font-bold text-slate-800"><input type="checkbox" ${chk} onchange="onVhToggle('${type}', '${safe}', this.checked)" class="accent-blue-900 w-3.5 h-3.5" /><span class="truncate">${it}</span></label>`;
       }).join("");
     }
+
     function renderVahanFilterMenus() {
-      const baseRows = getVahanDateFilteredRows();
-      const allLocs = [...new Set(baseRows.map(r => r.exuLocation).filter(Boolean))].sort();
-      const r1 = vhSelectedLocs.length ? baseRows.filter(r => vhSelectedLocs.includes(r.exuLocation)) : baseRows;
-      const validTls = [...new Set(r1.map(r => r.tlName).filter(Boolean))].sort();
-      const r2 = vhSelectedTls.length ? r1.filter(r => vhSelectedTls.includes(r.tlName)) : r1;
-      const validExus = [...new Set(r2.map(r => r.exuName).filter(Boolean))].sort();
-      const r3 = vhSelectedExus.length ? r2.filter(r => vhSelectedExus.includes(r.exuName)) : r2;
-      const validRtos = [...new Set(r3.map(r => r.regLocation).filter(Boolean))].sort();
-      buildVhCheckboxList("vhDropLoc", allLocs, vhSelectedLocs, "loc"); buildVhCheckboxList("vhDropTl", validTls, vhSelectedTls, "tl");
-      buildVhCheckboxList("vhDropExu", validExus, vhSelectedExus, "exu"); buildVhCheckboxList("vhDropRto", validRtos, vhSelectedRtos, "rto");
-      document.getElementById("vhLabelLoc").textContent = vhSelectedLocs.length ? `${vhSelectedLocs.length} Sel` : "All";
-      document.getElementById("vhLabelTl").textContent = vhSelectedTls.length ? `${vhSelectedTls.length} Sel` : "All";
-      document.getElementById("vhLabelExu").textContent = vhSelectedExus.length ? `${vhSelectedExus.length} Sel` : "All";
-      document.getElementById("vhLabelRto").textContent = vhSelectedRtos.length ? `${vhSelectedRtos.length} Sel` : "All";
+      const scoped = getVahanDateFilteredRows();
+      const filterBy = (exclude) => scoped.filter(r =>
+        (exclude === "loc" || !vhSelectedLocs.length || vhSelectedLocs.includes(r.exuLoc)) &&
+        (exclude === "tl" || !vhSelectedTls.length || vhSelectedTls.includes(r.tlName)) &&
+        (exclude === "exu" || !vhSelectedExus.length || vhSelectedExus.includes(r.exuName)) &&
+        (exclude === "rto" || !vhSelectedRtos.length || vhSelectedRtos.includes(r.regLoc))
+      );
+      const uniq = (rows, fn) => [...new Set(rows.map(fn).filter(Boolean))].sort();
+
+      // Calculate cross-dependent valid options for each filter
+      const locOpts = uniq(filterBy("loc"), r => r.exuLoc);
+      const tlOpts = uniq(filterBy("tl"), r => r.tlName);
+      const exuOpts = uniq(filterBy("exu"), r => r.exuName);
+      const rtoOpts = uniq(filterBy("rto"), r => r.regLoc);
+
+      // Auto-clean selections that are no longer valid under current cross-filters
+      vhSelectedLocs = vhSelectedLocs.filter(x => locOpts.includes(x));
+      vhSelectedTls = vhSelectedTls.filter(x => tlOpts.includes(x));
+      vhSelectedExus = vhSelectedExus.filter(x => exuOpts.includes(x));
+      vhSelectedRtos = vhSelectedRtos.filter(x => rtoOpts.includes(x));
+
+      buildVhCheckboxList("vhDropLoc", locOpts, vhSelectedLocs, "loc");
+      buildVhCheckboxList("vhDropTl", tlOpts, vhSelectedTls, "tl");
+      buildVhCheckboxList("vhDropExu", exuOpts, vhSelectedExus, "exu");
+      buildVhCheckboxList("vhDropRto", rtoOpts, vhSelectedRtos, "rto");
+
+      const lbl = (id, arr) => { const el = document.getElementById(id); if (el) el.textContent = arr.length ? `${arr.length} Sel` : "All"; };
+      lbl("vhLabelLoc", vhSelectedLocs);
+      lbl("vhLabelTl", vhSelectedTls);
+      lbl("vhLabelExu", vhSelectedExus);
+      lbl("vhLabelRto", vhSelectedRtos);
     }
+
     function onVhToggle(type, val, chk) {
       const up = (arr) => chk ? [...new Set([...arr, val])] : arr.filter(x => x !== val);
-      if (type==="loc") vhSelectedLocs = up(vhSelectedLocs); if (type==="tl") vhSelectedTls = up(vhSelectedTls); if (type==="exu") vhSelectedExus = up(vhSelectedExus); if (type==="rto") vhSelectedRtos = up(vhSelectedRtos);
-      renderVahanFilterMenus(); renderVahanTable();
+      if (type === "loc") vhSelectedLocs = up(vhSelectedLocs);
+      if (type === "tl") vhSelectedTls = up(vhSelectedTls);
+      if (type === "exu") vhSelectedExus = up(vhSelectedExus);
+      if (type === "rto") vhSelectedRtos = up(vhSelectedRtos);
+      renderVahanFilterMenus();
+      renderVahanTable();
     }
-    function resetVahanFilters() { vhSelectedLocs=[]; vhSelectedTls=[]; vhSelectedExus=[]; vhSelectedRtos=[]; vhActiveDateFilter="total"; updateVahanSummaryCardHighlight(); const q=document.getElementById("vhSearchInput"); if(q) q.value=""; ["vhDropLoc","vhDropTl","vhDropExu","vhDropRto"].forEach(id=>document.getElementById(id)?.classList.add("hidden")); renderVahanFilterMenus(); renderVahanTable(); }
+
+    function resetVahanFilters() {
+      vhSelectedLocs = []; vhSelectedTls = []; vhSelectedExus = []; vhSelectedRtos = [];
+      vhActiveDateFilter = "total";
+      const q = document.getElementById("vhSearchInput"); if (q) q.value = "";
+      closeVhDropdowns();
+      updateVahanSummaryCardHighlight();
+      renderVahanFilterMenus();
+      renderVahanTable();
+    }
+
     function renderVahanTable() {
       const q = (document.getElementById("vhSearchInput")?.value || "").trim().toLowerCase();
-      const fl = vahanData.filter(r => (!vhSelectedLocs.length || vhSelectedLocs.includes(r.exuLocation)) && (!vhSelectedTls.length || vhSelectedTls.includes(r.tlName)) && (!vhSelectedExus.length || vhSelectedExus.includes(r.exuName)) && (!vhSelectedRtos.length || vhSelectedRtos.includes(r.regLocation)) && (!q || `${r.regDate} ${r.cusName} ${r.regNo} ${r.exuName} ${r.tlName} ${r.exuLocation} ${r.regLocation}`.toLowerCase().includes(q)));
-      const hi = getHighestVahanDateObj(vahanData), rm = hi ? hi.getMonth() : new Date().getMonth(), ry = hi ? hi.getFullYear() : new Date().getFullYear(), pm = rm===0?11:rm-1, py = rm===0?ry-1:ry;
-      let ld = 0, mc = 0, lmc = 0;
-      const isLastDayRow = (dt) => !!(dt && hi && dt.getFullYear()===hi.getFullYear() && dt.getMonth()===hi.getMonth() && dt.getDate()===hi.getDate());
-      const isThisMonthRow = (dt) => !!(dt && dt.getFullYear()===ry && dt.getMonth()===rm);
-      const isLastMonthRow = (dt) => !!(dt && dt.getFullYear()===py && dt.getMonth()===pm);
-      fl.forEach(r => { const dt = parseVahanDateObj(r.regDate); if (!dt) return; if (isLastDayRow(dt)) ld++; if (isThisMonthRow(dt)) mc++; if (isLastMonthRow(dt)) lmc++; });
-      document.getElementById("vhYesterdayCount").textContent = ld; document.getElementById("vhMonthCount").textContent = mc; document.getElementById("vhLastMonthCount").textContent = lmc; document.getElementById("vhTotalCount").textContent = fl.length;
-      const tableRows = vhActiveDateFilter === "total" ? fl : fl.filter(r => {
-        const dt = parseVahanDateObj(r.regDate);
-        if (vhActiveDateFilter === "lastDay") return isLastDayRow(dt);
-        if (vhActiveDateFilter === "thisMonth") return isThisMonthRow(dt);
-        if (vhActiveDateFilter === "lastMonth") return isLastMonthRow(dt);
+      const matchAttrs = (r) =>
+        (!vhSelectedLocs.length || vhSelectedLocs.includes(r.exuLoc)) &&
+        (!vhSelectedTls.length || vhSelectedTls.includes(r.tlName)) &&
+        (!vhSelectedExus.length || vhSelectedExus.includes(r.exuName)) &&
+        (!vhSelectedRtos.length || vhSelectedRtos.includes(r.regLoc)) &&
+        (!q || `${r.regDate} ${r.cusName} ${r.regNo} ${r.exuName} ${r.tlName} ${r.exuLoc} ${r.regLoc}`.toLowerCase().includes(q));
+
+      const attrFiltered = vahanData.filter(matchAttrs);
+      const hi = getHighestVahanDateObj(vahanData);
+      const rm = hi ? hi.getMonth() : new Date().getMonth();
+      const ry = hi ? hi.getFullYear() : new Date().getFullYear();
+      const pm = rm === 0 ? 11 : rm - 1;
+      const py = rm === 0 ? ry - 1 : ry;
+
+      const lastDayCnt = attrFiltered.filter(r => { const dt = parseVahanDateObj(r.regDate); return !!(dt && hi && dt.getFullYear() === hi.getFullYear() && dt.getMonth() === hi.getMonth() && dt.getDate() === hi.getDate()); }).length;
+      const thisMonthCnt = attrFiltered.filter(r => { const dt = parseVahanDateObj(r.regDate); return !!(dt && dt.getFullYear() === ry && dt.getMonth() === rm); }).length;
+      const lastMonthCnt = attrFiltered.filter(r => { const dt = parseVahanDateObj(r.regDate); return !!(dt && dt.getFullYear() === py && dt.getMonth() === pm); }).length;
+
+      const sc = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      sc("vhYesterdayCount", lastDayCnt);
+      sc("vhMonthCount", thisMonthCnt);
+      sc("vhLastMonthCount", lastMonthCnt);
+      sc("vhTotalCount", attrFiltered.length);
+
+      const finalRows = getVahanDateFilteredRows().filter(matchAttrs);
+      const tb = document.getElementById("vhTableBody");
+      if (!tb) return;
+      tb.innerHTML = finalRows.length
+        ? finalRows.map((r, i) => `<tr><td class="text-center font-bold">${i + 1}</td><td class="font-semibold">${r.regDate || "-"}</td><td class="font-extrabold">${r.cusName || "-"}</td><td class="font-mono font-bold text-blue-950">${r.regNo || "-"}</td><td class="font-semibold">${r.exuName || "-"}</td><td class="font-semibold">${r.tlName || "-"}</td><td>${r.exuLoc || "-"}</td><td class="font-bold">${r.regLoc || "-"}</td></tr>`).join("")
+        : `<tr><td colspan="8" class="text-center py-6 text-slate-500 font-semibold">${vahanData.length ? "No matching records." : "Tap ↻ to load data."}</td></tr>`;
+    }
+
+    // ==================== MODULE 13: IBND & VAHAN ====================
+    let ibndData = []; try { ibndData = JSON.parse(localStorage.getItem("gc_cached_ibnd") || "[]"); } catch (e) { ibndData = []; }
+    let ibndLastUpdated = localStorage.getItem("gc_ibnd_last_updated") || "";
+    let ibndSelectedTls = [], ibndSelectedDses = [], ibndActiveQuickFilter = "";
+
+    function updateIbndButtonVisibility() {
+      const btn = document.getElementById("homeIbndModuleBtn");
+      if (!btn) return;
+      const user = getSavedAccessUser();
+      const loc = String(user?.location || "").trim().toLowerCase();
+      const isAllowedBranch = loc.includes("vellore") || loc.includes("ranipet") || loc.includes("gudiyatham");
+      const normName = String(user?.name || "").toLowerCase().replace(/[^a-z]/g, "");
+      const mob10 = String(user?.mobile || "").replace(/\D/g, "").slice(-10);
+      const isAdmin = !!(user && (user.isAdmin || ((normName === "ramesh" || normName === "bramesh") && mob10 === "9080314858")));
+      btn.classList.toggle("hidden", !(isAllowedBranch || isAdmin));
+    }
+
+    function initIbndView() {
+      const lu = document.getElementById("ibndLastUpdateText");
+      if (lu) lu.textContent = ibndLastUpdated || "-";
+      updateIbndSummaryCardHighlight();
+      renderIbndFilterMenus();
+      renderIbndTable();
+      if (ibndData.length === 0) syncIbndSheet(false);
+    }
+
+    async function syncIbndSheet(manual = false) {
+      const badge = document.getElementById("ibndCountBadge");
+      const lu = document.getElementById("ibndLastUpdateText");
+      if (badge) badge.textContent = "Syncing...";
+      try {
+        const res = await fetch(`${IBND_CSV_URL}&_t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("fail");
+        const rows = parseCSV(await res.text());
+        if (rows.length >= 2) {
+          const u1 = (rows[0] && rows[0][20]) ? String(rows[0][20]).trim() : "";
+          if (u1) {
+            ibndLastUpdated = u1;
+            localStorage.setItem("gc_ibnd_last_updated", u1);
+            if (lu) lu.textContent = u1;
+          }
+          const h = rows[0].map(x => String(x || "").replace(/\s+/g, " ").trim().toLowerCase());
+          const fc = (ps) => h.findIndex(x => ps.some(p => x === p || x.includes(p)));
+          const iDms = fc(["dms inv date", "dms date"]);
+          const iInvAge = fc(["invoice ageing", "inv age"]);
+          const iMul = fc(["mul inv date", "mul date"]);
+          const iVehAge = fc(["vehicle ageing", "veh age"]);
+          const iVehSt = fc(["veh status"]);
+          const iPp = fc(["pp & full", "pp&full", "part"]);
+          const iTl = fc(["tl name", "team leader"]);
+          const iDse = fc(["dse name", "executive"]);
+          const iModel = fc(["model"]);
+          const iVar = fc(["variant"]);
+          const iCol = fc(["color", "colour"]);
+          const iCh = fc(["chassis", "vin"]);
+          const iCus = fc(["customer name", "cus name"]);
+          const iVCost = fc(["vehicle cost"]);
+          const iOnRd = fc(["on road"]);
+          const iColl = fc(["collected"]);
+          const iMi = fc(["mi", "insurance"]);
+          const iReg = fc(["regist date", "reg date", "vahan date"]);
+          const iRto = fc(["rto location", "rto"]);
+          const iRem = fc(["remarks", "remark"]);
+
+          ibndData = rows.slice(1)
+            .filter(r => r && ((iCh >= 0 && r[iCh]) || (iCus >= 0 && r[iCus])))
+            .map(r => ({
+              dmsInvDate: iDms >= 0 ? String(r[iDms] || "").trim() : "",
+              invoiceAgeing: iInvAge >= 0 ? String(r[iInvAge] || "").trim() : "",
+              mulInvDate: iMul >= 0 ? String(r[iMul] || "").trim() : "",
+              vehicleAgeing: iVehAge >= 0 ? String(r[iVehAge] || "").trim() : "",
+              vehStatus: iVehSt >= 0 ? String(r[iVehSt] || "").trim() : "",
+              ppFull: iPp >= 0 ? String(r[iPp] || "").trim() : "",
+              tlName: iTl >= 0 ? String(r[iTl] || "").trim() : "",
+              dseName: iDse >= 0 ? String(r[iDse] || "").trim() : "",
+              model: iModel >= 0 ? String(r[iModel] || "").trim() : "",
+              variant: iVar >= 0 ? String(r[iVar] || "").trim() : "",
+              color: iCol >= 0 ? String(r[iCol] || "").trim() : "",
+              chassisNo: iCh >= 0 ? String(r[iCh] || "").trim() : "",
+              customerName: iCus >= 0 ? String(r[iCus] || "").trim() : "",
+              vehicleCost: iVCost >= 0 ? String(r[iVCost] || "").trim() : "",
+              onRoadCost: iOnRd >= 0 ? String(r[iOnRd] || "").trim() : "",
+              collected: iColl >= 0 ? String(r[iColl] || "").trim() : "",
+              mi: iMi >= 0 ? String(r[iMi] || "").trim() : "",
+              registDate: iReg >= 0 ? String(r[iReg] || "").trim() : "",
+              rtoLocation: iRto >= 0 ? String(r[iRto] || "").trim() : "",
+              remarks: iRem >= 0 ? String(r[iRem] || "").trim() : ""
+            }));
+          localStorage.setItem("gc_cached_ibnd", JSON.stringify(ibndData));
+          renderIbndFilterMenus();
+          renderIbndTable();
+          if (manual) showToast(`Synced ${ibndData.length} IBND Records!`);
+        } else {
+          if (badge) badge.textContent = "0 Rows";
+        }
+      } catch (e) {
+        if (badge) badge.textContent = `${ibndData.length} Rows`;
+        if (manual) showToast("IBND tab not found / Offline");
+      }
+    }
+
+    // 5-Stage Auto Vehicle Status Resolver (from DISPATCH & GCPL YARD)
+    function resolveIbndVehicleStatus(chassisNo, vehicleAgeing) {
+      const cleanIn = String(chassisNo || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+      const ageNum = cleanNum(vehicleAgeing);
+      const fallbackYardIfOld = () => ageNum > 60
+        ? { label: "GCPL Yard", cls: "bg-emerald-100 text-emerald-900 font-black" }
+        : { label: "-", cls: "bg-slate-50 text-slate-400" };
+
+      if (!cleanIn || dispatchData.length === 0) return fallbackYardIfOld();
+
+      const getStagePriority = (statusStr) => {
+        const s = String(statusStr || "").trim().toLowerCase();
+        if (s.includes("dispatch") || s.includes("despatch")) return 4;
+        if (s.includes("planned")) return 3;
+        if (s.includes("stockyard")) return 2;
+        if (s === "in transit") return 1;
+        return 0;
+      };
+
+      const matches = dispatchData.filter(r => {
+        const rv = String(r.vin || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+        return rv && (rv === cleanIn || rv.endsWith(cleanIn) || cleanIn.endsWith(rv));
+      });
+      if (!matches.length) return fallbackYardIfOld();
+
+      let best = matches[0], bestP = -1;
+      for (let i = 0; i < matches.length; i++) {
+        const p = getStagePriority(matches[i].status);
+        if (p >= bestP) { bestP = p; best = matches[i]; }
+      }
+
+      const stLower = String(best.status || "").trim().toLowerCase();
+      if (stLower === "in transit") return { label: "In Transit", cls: "bg-rose-50 text-rose-800 font-bold" };
+      if (stLower.includes("stockyard")) return { label: "At Stockyard", cls: "bg-amber-50 text-amber-800 font-bold" };
+      if (stLower.includes("planned")) return { label: "Planned", cls: "bg-sky-50 text-sky-800 font-bold" };
+      if (stLower.includes("dispatch") || stLower.includes("despatch")) {
+        const cleanDispVin = String(best.vin || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+        const yardMatch = gcplYardData.find(yr => {
+          const cy = String(yr.chassisNo || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+          return cy && (cy === cleanIn || cy === cleanDispVin || cleanDispVin.endsWith(cy) || cy.endsWith(cleanIn));
+        });
+        if (yardMatch) return { label: "GCPL Yard", cls: "bg-emerald-100 text-emerald-900 font-black" };
+        const dispTs = parseDateOnlyToTimestamp(best.dispatchDT);
+        const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
+        const daysDiff = dispTs > 0 ? Math.floor((todayStart.getTime() - dispTs) / 86400000) : 0;
+        if (daysDiff > 20) return { label: "GCPL Yard", cls: "bg-emerald-100 text-emerald-900 font-black" };
+        return { label: "Dispatched", cls: "bg-teal-50 text-teal-800 font-bold" };
+      }
+      return { label: best.status || "-", cls: "bg-slate-50 text-slate-700 font-semibold" };
+    }
+
+    function getTodayMidnightTs() {
+      const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime();
+    }
+
+    function isIbndTodayReg(raw) {
+      const s = String(raw || "").trim().toLowerCase();
+      if (!s) return false;
+      if (s === "today") return true;
+      const ts = parseDateOnlyToTimestamp(raw);
+      return ts > 0 && ts === getTodayMidnightTs();
+    }
+
+    function getIbndNextRegDateTs(rows) {
+      const todayTs = getTodayMidnightTs();
+      let minNext = null;
+      (rows || []).forEach(r => {
+        const ts = parseDateOnlyToTimestamp(r.registDate);
+        if (ts > todayTs && (minNext === null || ts < minNext)) minNext = ts;
+      });
+      return minNext;
+    }
+
+    function setIbndQuickFilter(mode) {
+      ibndActiveQuickFilter = (ibndActiveQuickFilter === mode) ? "" : mode;
+      updateIbndSummaryCardHighlight();
+      renderIbndTable();
+    }
+
+    function updateIbndSummaryCardHighlight() {
+      const cfg = [
+        { mode: "part", id: "ibndCardPart", base: "bg-rose-50 border border-rose-300 opacity-85", active: "bg-rose-100 border-2 border-rose-700 ring-2 ring-rose-300 shadow-md scale-[1.03]" },
+        { mode: "full", id: "ibndCardFull", base: "bg-emerald-50 border border-emerald-300 opacity-85", active: "bg-emerald-100 border-2 border-emerald-700 ring-2 ring-emerald-300 shadow-md scale-[1.03]" },
+        { mode: "dummy", id: "ibndCardDummy", base: "bg-red-50 border border-red-300 opacity-85", active: "bg-red-100 border-2 border-red-700 ring-2 ring-red-300 shadow-md scale-[1.03]" },
+        { mode: "today", id: "ibndCardToday", base: "bg-emerald-50 border border-emerald-300 opacity-85", active: "bg-emerald-100 border-2 border-emerald-700 ring-2 ring-emerald-300 shadow-md scale-[1.03]" },
+        { mode: "next", id: "ibndCardNext", base: "bg-sky-50 border border-sky-300 opacity-85", active: "bg-sky-100 border-2 border-sky-700 ring-2 ring-sky-300 shadow-md scale-[1.03]" }
+      ];
+      cfg.forEach(c => {
+        const el = document.getElementById(c.id);
+        if (!el) return;
+        const isSel = ibndActiveQuickFilter === c.mode;
+        el.className = `${isSel ? c.active : c.base} rounded-lg py-1 px-0.5 transition-all cursor-pointer active:scale-95`;
+      });
+    }
+
+    function closeIbndDropdowns() {
+      ["ibndDropTl", "ibndDropDse"].forEach(id => document.getElementById(id)?.classList.add("hidden"));
+    }
+
+    function toggleIbndDropdown(type) {
+      const m = { tl: "ibndDropTl", dse: "ibndDropDse" };
+      Object.entries(m).forEach(([k, id]) => {
+        const e = document.getElementById(id);
+        if (!e) return;
+        if (k === type) e.classList.toggle("hidden"); else e.classList.add("hidden");
+      });
+    }
+
+    function buildIbndCheckboxList(elId, items, selectedArr, type) {
+      const box = document.getElementById(elId);
+      if (!box) return;
+      const headerHtml = `<div class="sticky top-0 bg-white border-b border-slate-200 px-1.5 py-1 mb-0.5 flex items-center justify-between z-10"><span class="text-[9px] font-bold text-slate-500 uppercase">Select Multiple</span><button type="button" onclick="closeIbndDropdowns()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[10px] px-2 py-0.5 rounded-md shadow-sm">✓ Done</button></div>`;
+      if (!items.length) { box.innerHTML = headerHtml + `<p class="text-[10px] text-slate-400 text-center py-2">No options</p>`; return; }
+      box.innerHTML = headerHtml + items.map(it => {
+        const chk = selectedArr.includes(it) ? "checked" : "";
+        const safe = String(it).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        return `<label class="flex items-center gap-1.5 px-2 py-1 rounded-lg hover:bg-blue-50 cursor-pointer text-[10.5px] font-bold text-slate-800"><input type="checkbox" ${chk} onchange="onIbndToggle('${type}', '${safe}', this.checked)" class="accent-blue-900 w-3.5 h-3.5" /><span class="truncate">${it}</span></label>`;
+      }).join("");
+    }
+
+    // Dependent Filter: DSE (Executive) list strictly depends on selected TL NAME(s)
+    function renderIbndFilterMenus() {
+      const allTls = [...new Set(ibndData.map(r => r.tlName).filter(Boolean))].sort();
+      const tlScoped = ibndSelectedTls.length ? ibndData.filter(r => ibndSelectedTls.includes(r.tlName)) : ibndData;
+      const validDses = [...new Set(tlScoped.map(r => r.dseName).filter(Boolean))].sort();
+      // Remove any previously selected DSE that no longer belongs to the selected TL(s)
+      ibndSelectedDses = ibndSelectedDses.filter(d => validDses.includes(d));
+
+      buildIbndCheckboxList("ibndDropTl", allTls, ibndSelectedTls, "tl");
+      buildIbndCheckboxList("ibndDropDse", validDses, ibndSelectedDses, "dse");
+
+      document.getElementById("ibndLabelTl").textContent = ibndSelectedTls.length ? `${ibndSelectedTls.length} Sel` : "All";
+      document.getElementById("ibndLabelDse").textContent = ibndSelectedDses.length ? `${ibndSelectedDses.length} Sel` : "All";
+    }
+
+    function onIbndToggle(type, val, chk) {
+      const up = (arr) => chk ? [...new Set([...arr, val])] : arr.filter(x => x !== val);
+      if (type === "tl") ibndSelectedTls = up(ibndSelectedTls);
+      if (type === "dse") ibndSelectedDses = up(ibndSelectedDses);
+      renderIbndFilterMenus();
+      renderIbndTable();
+    }
+
+    function resetIbndFilters() {
+      ibndSelectedTls = []; ibndSelectedDses = []; ibndActiveQuickFilter = "";
+      updateIbndSummaryCardHighlight();
+      const q = document.getElementById("ibndSearchInput"); if (q) q.value = "";
+      closeIbndDropdowns();
+      renderIbndFilterMenus();
+      renderIbndTable();
+    }
+
+    function renderIbndTable() {
+      const q = (document.getElementById("ibndSearchInput")?.value || "").trim().toLowerCase();
+      const base = ibndData.filter(r =>
+        (!ibndSelectedTls.length || ibndSelectedTls.includes(r.tlName)) &&
+        (!ibndSelectedDses.length || ibndSelectedDses.includes(r.dseName)) &&
+        (!q || `${r.chassisNo} ${r.customerName} ${r.model} ${r.variant} ${r.color} ${r.tlName} ${r.dseName} ${r.remarks} ${r.rtoLocation}`.toLowerCase().includes(q))
+      );
+
+      const nextTs = getIbndNextRegDateTs(base);
+      const nextLbl = document.getElementById("ibndNextLabel");
+      if (nextLbl) {
+        if (nextTs) {
+          const d = new Date(nextTs);
+          nextLbl.textContent = `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}`;
+        } else {
+          nextLbl.textContent = "NEXT";
+        }
+      }
+
+      const isPart = (r) => String(r.ppFull || "").trim().toUpperCase().includes("PART");
+      const isFull = (r) => String(r.ppFull || "").trim().toUpperCase().includes("FULL");
+      const isDummy = (r) => { const u = String(r.ppFull || "").trim().toUpperCase(); return u.includes("DUMMY") || u.includes("CANCEL"); };
+      const isToday = (r) => isIbndTodayReg(r.registDate);
+      const isNext = (r) => nextTs !== null && parseDateOnlyToTimestamp(r.registDate) === nextTs;
+
+      document.getElementById("ibndPartCount").textContent = base.filter(isPart).length;
+      document.getElementById("ibndFullCount").textContent = base.filter(isFull).length;
+      document.getElementById("ibndDummyCount").textContent = base.filter(isDummy).length;
+      document.getElementById("ibndTodayCount").textContent = base.filter(isToday).length;
+      document.getElementById("ibndNextCount").textContent = base.filter(isNext).length;
+
+      const fl = !ibndActiveQuickFilter ? base : base.filter(r => {
+        if (ibndActiveQuickFilter === "part") return isPart(r);
+        if (ibndActiveQuickFilter === "full") return isFull(r);
+        if (ibndActiveQuickFilter === "dummy") return isDummy(r);
+        if (ibndActiveQuickFilter === "today") return isToday(r);
+        if (ibndActiveQuickFilter === "next") return isNext(r);
         return true;
       });
-      const tb = document.getElementById("vhTableBody"); if (!tb) return;
-      tb.innerHTML = tableRows.length ? tableRows.map((r, i) => `<tr><td class="text-center font-bold">${i+1}</td><td class="font-semibold">${r.regDate||"-"}</td><td class="font-extrabold">${r.cusName||"-"}</td><td class="font-mono font-black text-blue-950">${r.regNo||"-"}</td><td>${r.exuName||"-"}</td><td>${r.tlName||"-"}</td><td><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-teal-900 border border-teal-200">${r.exuLocation||"-"}</span></td><td class="font-bold">${r.regLocation||"-"}</td></tr>`).join("") : `<tr><td colspan="8" class="text-center py-6 text-rose-700 font-black">No Data</td></tr>`;
+
+      const badge = document.getElementById("ibndCountBadge");
+      if (badge) badge.textContent = `${fl.length} Rows`;
+
+      const now = new Date();
+      const currMonthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+      const todayTs = getTodayMidnightTs();
+
+      const tb = document.getElementById("ibndTableBody");
+      if (!tb) return;
+
+      if (!fl.length) {
+        tb.innerHTML = `<tr><td colspan="20" class="text-center py-6 text-rose-700 font-black">No IBND Data</td></tr><tr><td colspan="20" class="h-10 bg-white">&nbsp;</td></tr>`;
+        return;
+      }
+
+      const rowsHtml = fl.map(r => {
+        // 1. DMS INV DATE -> Previous month or earlier = Light Rose
+        const dmsTs = parseDateOnlyToTimestamp(r.dmsInvDate);
+        const dmsCls = (dmsTs > 0 && dmsTs < currMonthStart) ? "bg-rose-50 text-rose-900 font-bold" : "font-semibold";
+
+        // 5. VEH STATUS -> Auto-filled from DISPATCH & GCPL YARD (+ >60 days fallback)
+        const vs = resolveIbndVehicleStatus(r.chassisNo, r.vehicleAgeing);
+
+        // 6. PP & FULL -> FULL=Light Green, PART=Light Rose (Black Text), DUMMY/CANCEL=Light Red + Red Text
+        const ppU = String(r.ppFull || "").trim().toUpperCase();
+        const ppCls = ppU.includes("FULL")
+          ? "bg-emerald-100 text-emerald-900 font-black"
+          : ppU.includes("PART")
+            ? "bg-rose-50 text-slate-900 font-bold"
+            : (ppU.includes("DUMMY") || ppU.includes("CANCEL"))
+              ? "bg-red-100 text-red-700 font-black"
+              : "";
+
+        // 10. VARIANT -> contains "TOUR" = Light Lemon Yellow
+        const varCls = String(r.variant || "").toUpperCase().includes("TOUR") ? "bg-yellow-100 text-slate-900 font-extrabold" : "font-semibold";
+
+        // 16. COLLECTED > VEHICLE COST = Light Green
+        const vCost = cleanNum(r.vehicleCost);
+        const coll = cleanNum(r.collected);
+        const collCls = (vCost > 0 && coll > vCost) ? "bg-emerald-100 text-emerald-900 font-black" : "font-bold";
+
+        // 17. MI -> Done=Light Green, Not Done=Light Rose
+        const miL = String(r.mi || "").trim().toLowerCase();
+        const miCls = miL === "done"
+          ? "bg-emerald-100 text-emerald-900 font-black"
+          : miL.includes("not")
+            ? "bg-rose-50 text-rose-800 font-bold"
+            : "";
+
+        // 18. REGIST DATE -> Today/today's date = Light Green, Previous date = Light Rose
+        const regTs = parseDateOnlyToTimestamp(r.registDate);
+        const regCls = isIbndTodayReg(r.registDate)
+          ? "bg-emerald-100 text-emerald-900 font-black"
+          : (regTs > 0 && regTs < todayTs)
+            ? "bg-rose-50 text-rose-800 font-bold"
+            : "font-semibold";
+
+        return `<tr>
+          <td class="${dmsCls}">${r.dmsInvDate || "-"}</td>
+          <td class="text-center font-bold">${r.invoiceAgeing || "-"}</td>
+          <td>${r.mulInvDate || "-"}</td>
+          <td class="text-center font-bold">${r.vehicleAgeing || "-"}</td>
+          <td class="${vs.cls} text-center">${vs.label}</td>
+          <td class="${ppCls} text-center">${r.ppFull || "-"}</td>
+          <td class="font-semibold">${r.tlName || "-"}</td>
+          <td class="font-semibold">${r.dseName || "-"}</td>
+          <td class="font-bold text-blue-950">${r.model || "-"}</td>
+          <td class="${varCls}">${r.variant || "-"}</td>
+          <td>${r.color || "-"}</td>
+          <td class="font-mono font-bold">${r.chassisNo || "-"}</td>
+          <td class="font-extrabold">${r.customerName || "-"}</td>
+          <td class="text-right font-semibold">${r.vehicleCost || "-"}</td>
+          <td class="text-right font-semibold">${r.onRoadCost || "-"}</td>
+          <td class="text-right ${collCls}">${r.collected || "-"}</td>
+          <td class="${miCls} text-center">${r.mi || "-"}</td>
+          <td class="${regCls} text-center">${r.registDate || "-"}</td>
+          <td class="font-bold">${r.rtoLocation || "-"}</td>
+          <td>${r.remarks || ""}</td>
+        </tr>`;
+      }).join("");
+
+      // 1 Empty Spacer Row at the bottom for easy scrolling visibility
+      tb.innerHTML = rowsHtml + `<tr><td colspan="20" class="h-10 bg-white border-t border-slate-200">&nbsp;</td></tr>`;
+    }
+
+    async function captureIbndTableOnlyCanvas() {
+      const table = document.getElementById("ibndExcelTable");
+      if (!table) throw new Error("IBND table not found");
+      const cloneWrap = document.createElement("div");
+      cloneWrap.style.position = "fixed";
+      cloneWrap.style.left = "-99999px";
+      cloneWrap.style.top = "0";
+      cloneWrap.style.backgroundColor = "#FFFFFF";
+      cloneWrap.style.padding = "0";
+      cloneWrap.style.margin = "0";
+      const cloneTable = table.cloneNode(true);
+      cloneTable.style.width = "auto";
+      cloneTable.style.maxHeight = "none";
+      cloneWrap.appendChild(cloneTable);
+      document.body.appendChild(cloneWrap);
+      try {
+        const w = cloneTable.scrollWidth;
+        const h = cloneTable.scrollHeight;
+        return await html2canvas(cloneWrap, {
+          scale: 2,
+          backgroundColor: "#FFFFFF",
+          useCORS: true,
+          logging: false,
+          width: w,
+          height: h,
+          windowWidth: w + 40
+        });
+      } finally {
+        document.body.removeChild(cloneWrap);
+      }
+    }
+
+    async function copyIbndTableOnlyPNG() {
+      showToast("Copying Excel Table PNG...");
+      try {
+        const canvas = await captureIbndTableOnlyCanvas();
+        const blob = await canvasToPngBlob(canvas);
+        if (navigator.clipboard && window.ClipboardItem) {
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          showToast("✅ Excel PNG Copied!");
+          return;
+        }
+        triggerBlobDownload(blob, `IBND_Report_${getTodayFormatted().replace(/\//g, "-")}.png`);
+        showToast("Excel PNG Saved!");
+      } catch (e) {
+        showToast("Could not copy PNG");
+      }
+    }
+
+    async function shareIbndTableOnlyPNG() {
+      showToast("Preparing Excel Table PNG...");
+      try {
+        const canvas = await captureIbndTableOnlyCanvas();
+        const blob = await canvasToPngBlob(canvas);
+        const fileName = `IBND_Report_${getTodayFormatted().replace(/\//g, "-")}.png`;
+        const file = new File([blob], fileName, { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file] });
+          showToast("Excel PNG Shared!");
+        } else {
+          triggerBlobDownload(blob, fileName);
+          showToast("Excel PNG Downloaded!");
+        }
+      } catch (e) {
+        if (e && e.name !== "AbortError") showToast("Could not share PNG");
+      }
     }
 
     // ==================== INIT ====================
     window.addEventListener("DOMContentLoaded", () => {
       try {
         initAccessGate();
+        updateIbndButtonVisibility();
         buildQuoteInputs("rq"); buildQuoteInputs("pi"); loadExecProfileUI(); updateHistoryBadge();
         updateStockLastUpdatedBadge(); updatePriceLastUpdatedBadges(); updateVsLastUpdateBadge();
         populateModelDropdowns(); populateKnowledgeModules(); initGreetingsView();
