@@ -1102,7 +1102,7 @@
         <div id="kcExplanationBox" class="hidden rounded-xl bg-amber-50 border border-amber-300 p-3 space-y-2">
           <p class="text-[10.5px] font-black text-amber-950 uppercase">💡 Explanation / விளக்கம்</p>
           <ul id="kcExplanationList" class="space-y-1 text-[11px] font-semibold text-slate-800 list-disc pl-4"></ul>
-          <div id="kcSpecialHighlightWrap" class="hidden pt-2 border-t border-amber-300"><p class="text-[10.5px] font-black text-blue-950 bg-blue-100 rounded-lg px-2.5 py-1.5">★ Special: <span id="kcSpecialHighlightText" class="font-bold"></span></p></div>
+          <div id="kcSpecialHighlightWrap" class="hidden pt-2 border-t border-amber-300"><p class="text-[10px] font-black text-blue-950 bg-blue-100 rounded-lg px-2.5 py-1.5">★ Special: <span id="kcSpecialHighlightText" class="font-bold"></span></p></div>
         </div>
       </div>
       <div id="kcSavedListWrap" class="hidden bg-white rounded-2xl p-3.5 card-shadow border space-y-2">
@@ -1283,13 +1283,15 @@
     const STOCK_GID = "1371000695";
     const PRICE_LIST_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=PRICE%20LIST`;
     const STOCK_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${STOCK_GID}`;
-    const DISPATCH_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=DISPATCH`;
-    const GCPL_YARD_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=GCPL%20YARD`;
+    const DISPATCH_GID = "1176659665";
+    const DISPATCH_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${DISPATCH_GID}`;
+    const GCPL_YARD_GID = "616174838";
+    const GCPL_YARD_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${GCPL_YARD_GID}`;
     const MODEL_COLOUR_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=MODEL%20COLOUR`;
     const VAHAN_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Vahan`;
     const ACCESS_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=ACCESS`;
     // IMPORTANT: Paste your deployed Google Apps Script Web App URL below after deploying AccessScript.gs
-    const ACCESS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbywQdcdNeLP44mPIE0QcUmE-r-gDk2WIXim1wG4SUsETqJ1rUVKgWaEtpVg54ZjgxIMTA/exec";
+    const ACCESS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyLEUCNOlckwyWVgffHsdjfi6G0ON5KLs3fyrWM8Z0go_IbxDCFqw5jG1mw4k8O4XgTTg/exec";
     const ACCESS_COMMON_PASSWORD = "Gcpl@2027";
     const ACCESS_STORAGE_KEY = "gc_user_access_v1";
     const ACCESS_DEVICE_KEY = "gc_device_id_v1";
@@ -1401,6 +1403,44 @@
       const showErr = (m) => { err.textContent = m; err.classList.remove("hidden"); };
 
       err.classList.add("hidden");
+
+      // Admin Direct Entry Shortcut (B. Ramesh / Ramesh + 9080314858 — No Password / No Location required)
+      const normName = name.toLowerCase().replace(/[^a-z]/g, "");
+      const isAdminShortcut = (normName === "ramesh" || normName === "bramesh") && mob.slice(-10) === "9080314858";
+      if (isAdminShortcut) {
+        const adminLoc = loc || "Vellore";
+        const adminUser = {
+          location: adminLoc,
+          name: name,
+          mobile: mob.slice(-10),
+          deviceId: "",
+          requestedAt: Date.now(),
+          status: "approved"
+        };
+        saveAccessUser(adminUser);
+
+        if (ACCESS_SCRIPT_URL) {
+          try {
+            fetch(ACCESS_SCRIPT_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                location: adminLoc,
+                name: name,
+                mobile: mob.slice(-10),
+                deviceId: "",
+                isAdminShortcut: true
+              })
+            }).catch(() => {});
+          } catch (e) {}
+        }
+
+        unlockAppAccess();
+        showToast("✅ Welcome Admin!");
+        return;
+      }
+
       if (!loc) return showErr("Please enter your Branch Location.");
       if (!name) return showErr("Please enter your Name.");
       if (mob.length !== 10) return showErr("Please enter a valid 10-digit Mobile Number.");
@@ -2513,7 +2553,21 @@
     }
 
     // ==================== E-BROCHURE ====================
-    function getBrochureUrlForModel(m) { return customBrochureLinks[m] || "https://www.marutisuzuki.com/"; }
+    const DEFAULT_OFFICIAL_BROCHURE_LINKS = {
+      "DAZZLING NEW DZIRE": "https://www.marutisuzuki.com/arena/car-brochure",
+      "SWIFT": "https://www.marutisuzuki.com/content/dam/msil/arena/in/en/assets/cars/swift/brochures/Swift%20Brochure%20-%20Vertical%20-%205th%20Oct.pdf",
+      "BREZZA": "https://www.marutisuzuki.com/arena/car-brochure",
+      "ERTIGA": "https://www.marutisuzuki.com/content/dam/msil/arena/in/en/assets/cars/ertiga/document/Arena-Ertiga-Brochure.pdf",
+      "VICTORIS": "https://www.marutisuzuki.com/content/dam/msil/arena/in/en/assets/cars/victoris/documents/Arena-Victoris-Brochure.pdf",
+      "WAGON-R": "https://www.marutisuzuki.com/arena/car-brochure",
+      "CELERIO": "https://www.marutisuzuki.com/arena/celerio/price?city=surat",
+      "S-PRESSO": "https://www.marutisuzuki.com/arena/s-presso",
+      "ALTO K10": "https://www.marutisuzuki.com/arena/car-brochure",
+      "EECO": "https://www.marutisuzuki.com/arena/eeco"
+    };
+    function getBrochureUrlForModel(m) {
+      return customBrochureLinks[m] || DEFAULT_OFFICIAL_BROCHURE_LINKS[m] || "https://www.marutisuzuki.com/arena/car-brochure";
+    }
     function renderBrochureDirectory() {
       const el = document.getElementById("ebBrochureDirectoryList"); if (!el) return;
       document.getElementById("ebBranchFooter").textContent = `Ganesh Cars • ${getBranchLocationLabel()}`;
@@ -2646,62 +2700,78 @@
       if (info) info.textContent = "Syncing Dispatch & Yard sheets...";
       try {
         const [res, yardRes, mcRes] = await Promise.all([
-          fetch(DISPATCH_CSV_URL, { cache: "no-store" }),
-          fetch(GCPL_YARD_CSV_URL, { cache: "no-store" }).catch(() => null),
-          fetch(MODEL_COLOUR_CSV_URL, { cache: "no-store" }).catch(() => null)
+          fetch(`${DISPATCH_CSV_URL}&_t=${Date.now()}`, { cache: "no-store" }),
+          fetch(`${GCPL_YARD_CSV_URL}&_t=${Date.now()}`, { cache: "no-store" }).catch(() => null),
+          fetch(`${MODEL_COLOUR_CSV_URL}&_t=${Date.now()}`, { cache: "no-store" }).catch(() => null)
         ]);
         if (!res.ok) throw new Error("fail");
+
+        // 1. DISPATCH Tab (Direct Column Index — gid=1176659665)
+        // Col A(0)=MODEL, B(1)=VIN, D(3)=INVOICED ON, E(4)=COLOUR, G(6)=FOR,
+        // H(7)=VEHICLE STATUS, I(8)=DESPATCHED DATE, J(9)=CONSIGNER, M(12)=TRUCK NO, P(15)=VEHICLE LOCATION
         const rows = parseCSV(await res.text());
         if (rows.length >= 2) {
           let hIdx = 0;
           for (let i = 0; i < Math.min(rows.length, 10); i++) {
-            const lower = rows[i].map(x => x.trim().toLowerCase());
+            const lower = rows[i].map(x => String(x || "").trim().toLowerCase());
             if (lower.some(x => x === "vin" || x.includes("chassis"))) { hIdx = i; break; }
           }
-          const h = rows[hIdx].map(x => x.trim().toLowerCase());
-          const fc = (ps) => h.findIndex(x => ps.some(p => x === p || x.includes(p)));
-          const iv = fc(["vin","chassis"]), im = fc(["model"]), ic = fc(["colour","color"]), ifo = fc(["for"]), ii = fc(["invoiced on","invoice date","invoiced"]), is = fc(["vehicle status","status"]), id = fc(["dispatch date","despatch date","disp date","date & time"]), ico = fc(["consignor","truck name"]), it = fc(["truck no","truck"]), il = fc(["vehicle location","location"]);
-          dispatchData = rows.slice(hIdx + 1).filter(r => iv >= 0 && r[iv]).map(r => ({
-            vin: (r[iv]||"").trim(), model: im>=0?(r[im]||"").trim():"", colour: ic>=0?(r[ic]||"").trim():"",
-            forCode: ifo>=0?(r[ifo]||"").trim():"", invoicedOn: ii>=0?(r[ii]||"").trim():"", status: is>=0?(r[is]||"").trim():"",
-            dispatchDT: id>=0?(r[id]||"").trim():"", consignor: ico>=0?(r[ico]||"").trim():"", truckNo: it>=0?(r[it]||"").trim():"", location: il>=0?(r[il]||"").trim():""
-          }));
+          dispatchData = rows.slice(hIdx + 1)
+            .filter(r => r && String(r[1] || "").trim() !== "")
+            .map(r => ({
+              model: String(r[0] || "").trim(),
+              vin: String(r[1] || "").trim(),
+              invoicedOn: String(r[3] || "").trim(),
+              colour: String(r[4] || "").trim(),
+              forCode: String(r[6] || "").trim(),
+              status: String(r[7] || "").trim(),
+              dispatchDT: String(r[8] || "").trim(),
+              consignor: String(r[9] || "").trim(),
+              truckNo: String(r[12] || "").trim(),
+              location: String(r[15] || "").trim()
+            }));
           localStorage.setItem("gc_cached_dispatch", JSON.stringify(dispatchData));
         }
+
+        // 2. GCPL Yard Tab (Direct Column Index — gid=616174838)
+        // Col B(1)=DATE, Col F(5)=CHASSIS NO
         if (yardRes && yardRes.ok) {
           const yRows = parseCSV(await yardRes.text());
           if (yRows.length >= 2) {
             let yIdx = 0;
             for (let i = 0; i < Math.min(yRows.length, 10); i++) {
-              const lower = yRows[i].map(x => x.trim().toLowerCase());
+              const lower = yRows[i].map(x => String(x || "").trim().toLowerCase());
               if (lower.some(x => x.includes("chassis") || x === "vin")) { yIdx = i; break; }
             }
-            const yh = yRows[yIdx].map(x => x.trim().toLowerCase());
-            const fyc = (ps) => yh.findIndex(x => ps.some(p => x === p || x.includes(p)));
-            const iyc = fyc(["chassis no","chassis","vin"]), iyd = fyc(["date","dly.dt","dly dt"]);
-            gcplYardData = yRows.slice(yIdx + 1).filter(r => iyc >= 0 && r[iyc]).map(r => ({ chassisNo: (r[iyc]||"").trim(), dlyDt: iyd>=0?(r[iyd]||"").trim():"" }));
+            gcplYardData = yRows.slice(yIdx + 1)
+              .filter(r => r && String(r[5] || "").trim() !== "")
+              .map(r => ({
+                dlyDt: String(r[1] || "").trim(),
+                chassisNo: String(r[5] || "").trim()
+              }));
             localStorage.setItem("gc_cached_gcpl_yard", JSON.stringify(gcplYardData));
           }
         }
+
+        // 3. MODEL COLOUR Tab
         if (mcRes && mcRes.ok) {
           const mcRows = parseCSV(await mcRes.text());
           if (mcRows.length >= 2) {
             const models = {};
             const colours = {};
-            // Column A (0) = MODEL CODE, Column B (1) = MODEL NAME
-            // Column D (3) = COLOUR CODE, Column E (4) = COLOUR NAME
             mcRows.slice(1).forEach(r => {
-              const mc = (r[0] || "").trim().toUpperCase();
-              const mn = (r[1] || "").trim();
+              const mc = String(r[0] || "").trim().toUpperCase();
+              const mn = String(r[1] || "").trim();
               if (mc && mn) models[mc] = mn;
-              const cc = (r[3] || "").trim().toUpperCase();
-              const cn = (r[4] || "").trim();
+              const cc = String(r[3] || "").trim().toUpperCase();
+              const cn = String(r[4] || "").trim();
               if (cc && cn) colours[cc] = cn;
             });
             modelColorMap = { models, colours };
             localStorage.setItem("gc_cached_model_colour", JSON.stringify(modelColorMap));
           }
         }
+
         updateVsLastUpdateBadge();
         const mCnt = Object.keys(modelColorMap.models || {}).length;
         const cCnt = Object.keys(modelColorMap.colours || {}).length;
@@ -2713,35 +2783,74 @@
       }
     }
 
+    function formatVehicleForLabel(rawFor) {
+      const val = String(rawFor || "").trim();
+      if (!val) return "-";
+      if (val.toUpperCase() === "5P") return `${val}  Avadi`;
+      return `${val}  Vellore`;
+    }
+
     function checkVehicleStatus() {
       const cleanInputVin = (document.getElementById("vsVinInput").value || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
       if (!cleanInputVin) { showToast("Enter VIN"); return; }
-      const m = [...dispatchData].reverse().find(r => (r.vin||"").toUpperCase().replace(/[^A-Z0-9]/g,"").endsWith(cleanInputVin));
+
+      // 4-Stage Priority Rule for Duplicate Chassis Numbers:
+      // Stage 1: In Transit (1) < Stage 2: At Stockyard (2) < Stage 3: Planned (3) < Stage 4: Dispatched (4)
+      const getStagePriority = (statusStr) => {
+        const s = String(statusStr || "").trim().toLowerCase();
+        if (s.includes("dispatch") || s.includes("despatch")) return 4;
+        if (s.includes("planned")) return 3;
+        if (s.includes("stockyard")) return 2;
+        if (s === "in transit") return 1;
+        return 0;
+      };
+
+      const matches = dispatchData.filter(r =>
+        String(r.vin || "").toUpperCase().replace(/[^A-Z0-9]/g, "").endsWith(cleanInputVin)
+      );
+
+      let m = null;
+      if (matches.length > 0) {
+        let bestPriority = -1;
+        for (let i = 0; i < matches.length; i++) {
+          const p = getStagePriority(matches[i].status);
+          // Pick highest stage; if tied, prefer the later row in the sheet
+          if (p >= bestPriority) {
+            bestPriority = p;
+            m = matches[i];
+          }
+        }
+      }
+
       document.getElementById("vsNotFoundBox").classList.toggle("hidden", !!m);
       document.getElementById("vsReportWrap").classList.toggle("hidden", !m);
       if (!m) return;
 
       const displayVin = m.vin || cleanInputVin;
-      const modelCodeUpper = (m.model || "").trim().toUpperCase();
-      const colourCodeUpper = (m.colour || "").trim().toUpperCase();
+      const modelCodeUpper = String(m.model || "").trim().toUpperCase();
+      const colourCodeUpper = String(m.colour || "").trim().toUpperCase();
       const mappedModel = (modelColorMap.models && modelColorMap.models[modelCodeUpper]) || m.model || "-";
       const mappedColour = (modelColorMap.colours && modelColorMap.colours[colourCodeUpper]) || m.colour || "-";
+
       document.getElementById("vsHeaderVinText").textContent = `VIN: ${displayVin}`;
       document.getElementById("vsOutVin").textContent = displayVin;
       document.getElementById("vsOutModel").textContent = mappedModel;
       document.getElementById("vsOutColour").textContent = mappedColour;
-      document.getElementById("vsOutFor").textContent = m.forCode || "-";
+      document.getElementById("vsOutFor").textContent = formatVehicleForLabel(m.forCode);
       document.getElementById("vsOutMulInvDate").textContent = m.invoicedOn || "-";
 
-      const st = (m.status || "-").trim();
+      const st = String(m.status || "-").trim();
       const stLower = st.toLowerCase();
-      const isTransit = stLower === "in transit" || stLower === "transit";
+      const isTransit = stLower === "in transit";
       const isDispatched = stLower.includes("dispatch") || stLower.includes("despatch");
+
       const badgeEl = document.getElementById("vsOutStatusBadge");
       badgeEl.textContent = st;
       badgeEl.className = isTransit
         ? "inline-block font-black px-2.5 py-0.5 rounded-full text-[11px] bg-amber-100 text-amber-900 border border-amber-300"
-        : "inline-block font-black px-2.5 py-0.5 rounded-full text-[11px] bg-emerald-100 text-emerald-900 border border-emerald-300";
+        : isDispatched
+          ? "inline-block font-black px-2.5 py-0.5 rounded-full text-[11px] bg-emerald-100 text-emerald-900 border border-emerald-300"
+          : "inline-block font-black px-2.5 py-0.5 rounded-full text-[11px] bg-sky-100 text-sky-900 border border-sky-300";
 
       const extraEl = document.getElementById("vsExtraDetails");
       const yardBox = document.getElementById("vsYardStatusBox");
@@ -2751,20 +2860,39 @@
       const yardDate = document.getElementById("vsYardStatusDate");
       const subDetails = document.getElementById("vsDispatchSubDetails");
 
+      const fillDispatchSubDetails = () => {
+        const parts = String(m.dispatchDT || "-").trim().split(/\s+/);
+        document.getElementById("vsOutDispatchDate").textContent = parts[0] || "-";
+        document.getElementById("vsOutDispatchTime").textContent = parts.slice(1).join(" ") || "";
+        document.getElementById("vsOutConsignor").textContent = m.consignor || "-";
+        document.getElementById("vsOutTruckNo").textContent = m.truckNo || "-";
+        const rawLoc = String(m.location || "").trim();
+        const locUpper = rawLoc.toUpperCase();
+        const formattedLoc = locUpper === "CHENNAI"
+          ? `${rawLoc}  (Arakkonam - Train)`
+          : locUpper === "TVPB"
+            ? `${rawLoc}  (Bangalore)`
+            : rawLoc;
+        document.getElementById("vsOutLocation").textContent = formattedLoc;
+      };
+
       if (isTransit) {
+        // 1. In Transit -> hide Yard Status & 4 Dispatch Details
         extraEl.classList.add("hidden");
-      } else {
+      } else if (isDispatched) {
         extraEl.classList.remove("hidden");
+
+        // Step 1: Check GCPL Yard FIRST (regardless of days)
         let yardMatch = null;
-        if (isDispatched && gcplYardData.length > 0) {
+        if (gcplYardData.length > 0) {
           const cleanDispVin = displayVin.toUpperCase().replace(/[^A-Z0-9]/g, "");
           yardMatch = [...gcplYardData].reverse().find(yr => {
-            const cy = (yr.chassisNo || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+            const cy = String(yr.chassisNo || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
             return cy && (cy === cleanInputVin || cy === cleanDispVin || cleanDispVin.endsWith(cy) || cy.endsWith(cleanInputVin));
           });
         }
 
-        if (isDispatched && yardMatch) {
+        if (yardMatch) {
           yardBox.className = "px-4 py-2.5 bg-emerald-50 border-b border-emerald-200";
           if (yardLabel) yardLabel.className = "text-[10px] font-bold text-emerald-800 uppercase tracking-wide";
           if (yardLastUpdate) { yardLastUpdate.textContent = ""; yardLastUpdate.classList.add("hidden"); }
@@ -2773,7 +2901,8 @@
           yardDate.textContent = yardMatch.dlyDt ? `Date: ${yardMatch.dlyDt}` : "";
           yardDate.classList.toggle("hidden", !yardMatch.dlyDt);
           subDetails.classList.add("hidden");
-        } else if (isDispatched) {
+        } else {
+          // Step 2: Not in GCPL Yard -> check 20 days above dispatch norms
           const dispTs = parseDateOnlyToTimestamp(m.dispatchDT);
           const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
           const daysDiff = dispTs > 0 ? Math.floor((todayStart.getTime() - dispTs) / (1000 * 60 * 60 * 24)) : 0;
@@ -2788,6 +2917,7 @@
             yardDate.classList.toggle("hidden", !m.dispatchDT);
             subDetails.classList.add("hidden");
           } else {
+            // Step 3: Not in GCPL Yard AND <= 20 days -> show yellow box + 4 Dispatch Details
             yardBox.className = "px-4 py-2 bg-amber-50 border-b border-amber-200";
             if (yardLabel) yardLabel.className = "text-[10px] font-bold text-amber-800 uppercase tracking-wide";
             const latestYardDt = getLatestYardDate(gcplYardData);
@@ -2800,24 +2930,17 @@
             yardDate.textContent = "";
             yardDate.classList.add("hidden");
             subDetails.classList.remove("hidden");
-            const parts = (m.dispatchDT || "-").trim().split(/\s+/);
-            document.getElementById("vsOutDispatchDate").textContent = parts[0] || "-";
-            document.getElementById("vsOutDispatchTime").textContent = parts.slice(1).join(" ") || "";
-            document.getElementById("vsOutConsignor").textContent = m.consignor || "-";
-            document.getElementById("vsOutTruckNo").textContent = m.truckNo || "-";
-            document.getElementById("vsOutLocation").textContent = m.location || "-";
+            fillDispatchSubDetails();
           }
-        } else {
-          yardBox.classList.add("hidden");
-          subDetails.classList.remove("hidden");
-          const parts = (m.dispatchDT || "-").trim().split(/\s+/);
-          document.getElementById("vsOutDispatchDate").textContent = parts[0] || "-";
-          document.getElementById("vsOutDispatchTime").textContent = parts.slice(1).join(" ") || "";
-          document.getElementById("vsOutConsignor").textContent = m.consignor || "-";
-          document.getElementById("vsOutTruckNo").textContent = m.truckNo || "-";
-          document.getElementById("vsOutLocation").textContent = m.location || "-";
         }
+      } else {
+        // 3. Any other status (At Stockyard, Planned, etc.) -> Light Blue Badge + Hide Yard + Show 4 Dispatch Details
+        extraEl.classList.remove("hidden");
+        yardBox.classList.add("hidden");
+        subDetails.classList.remove("hidden");
+        fillDispatchSubDetails();
       }
+
       document.getElementById("vsBranchFooter").textContent = `Ganesh Cars • ${getBranchLocationLabel()}`;
     }
 
